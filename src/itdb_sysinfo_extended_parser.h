@@ -1,7 +1,7 @@
 /*
 |  Copyright (C) 2008 Christophe Fergeau <teuf@gnome.org>
 |  Part of the gtkpod project.
-| 
+|
 |  URL: http://www.gtkpod.org/
 |  URL: http://gtkpod.sourceforge.net/
 |
@@ -35,45 +35,45 @@ G_BEGIN_DECLS
 typedef struct _SysInfoIpodProperties SysInfoIpodProperties;
 
 G_GNUC_INTERNAL void
-itdb_sysinfo_properties_dump (SysInfoIpodProperties *props);
+itdb_sysinfo_properties_dump( SysInfoIpodProperties * props );
 
 G_GNUC_INTERNAL
-SysInfoIpodProperties *itdb_sysinfo_extended_parse (const char *filename,
-                                                    GError **error);
+SysInfoIpodProperties * itdb_sysinfo_extended_parse( const char * filename,
+                                                     GError **    error );
 
 G_GNUC_INTERNAL
-SysInfoIpodProperties *itdb_sysinfo_extended_parse_from_xml (const char *xml,
-							     GError **error);
+SysInfoIpodProperties * itdb_sysinfo_extended_parse_from_xml( const char * xml,
+                                                              GError **    error );
 
 G_GNUC_INTERNAL
-void itdb_sysinfo_properties_free (SysInfoIpodProperties *props);
+void itdb_sysinfo_properties_free( SysInfoIpodProperties * props );
 
 G_GNUC_INTERNAL const char *
-itdb_sysinfo_properties_get_serial_number (const SysInfoIpodProperties *props);
+itdb_sysinfo_properties_get_serial_number( const SysInfoIpodProperties * props );
 
 G_GNUC_INTERNAL const char *
-itdb_sysinfo_properties_get_firewire_id (const SysInfoIpodProperties *props);
+itdb_sysinfo_properties_get_firewire_id( const SysInfoIpodProperties * props );
 
 G_GNUC_INTERNAL const GList *
-itdb_sysinfo_properties_get_cover_art_formats (const SysInfoIpodProperties *);
+itdb_sysinfo_properties_get_cover_art_formats( const SysInfoIpodProperties * );
 G_GNUC_INTERNAL const GList *
-itdb_sysinfo_properties_get_photo_formats (const SysInfoIpodProperties *);
+itdb_sysinfo_properties_get_photo_formats( const SysInfoIpodProperties * );
 G_GNUC_INTERNAL const GList *
-itdb_sysinfo_properties_get_chapter_image_formats (const SysInfoIpodProperties *);
+itdb_sysinfo_properties_get_chapter_image_formats( const SysInfoIpodProperties * );
 G_GNUC_INTERNAL gboolean
-itdb_sysinfo_properties_supports_sparse_artwork (const SysInfoIpodProperties *);
+itdb_sysinfo_properties_supports_sparse_artwork( const SysInfoIpodProperties * );
 G_GNUC_INTERNAL gboolean
-itdb_sysinfo_properties_supports_podcast (const SysInfoIpodProperties *);
+itdb_sysinfo_properties_supports_podcast( const SysInfoIpodProperties * );
 G_GNUC_INTERNAL const char *
-itdb_sysinfo_properties_get_firmware_version (const SysInfoIpodProperties *);
+itdb_sysinfo_properties_get_firmware_version( const SysInfoIpodProperties * );
 G_GNUC_INTERNAL gboolean
-itdb_sysinfo_properties_supports_sqlite (const SysInfoIpodProperties *props);
+itdb_sysinfo_properties_supports_sqlite( const SysInfoIpodProperties * props );
 G_GNUC_INTERNAL gint
-itdb_sysinfo_properties_get_family_id (const SysInfoIpodProperties *props);
+itdb_sysinfo_properties_get_family_id( const SysInfoIpodProperties * props );
 G_GNUC_INTERNAL gint
-itdb_sysinfo_properties_get_db_version (const SysInfoIpodProperties *props);
+itdb_sysinfo_properties_get_db_version( const SysInfoIpodProperties * props );
 G_GNUC_INTERNAL gint
-itdb_sysinfo_properties_get_shadow_db_version (const SysInfoIpodProperties *props);
+itdb_sysinfo_properties_get_shadow_db_version( const SysInfoIpodProperties * props );
 
 G_END_DECLS
 

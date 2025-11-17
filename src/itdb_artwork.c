@@ -28,19 +28,19 @@
 
 #include <config.h>
 
+#include "db-image-parser.h"
 #include "itdb_device.h"
+#include "itdb_endianness.h"
 #include "itdb_private.h"
 #include "itdb_thumb.h"
-#include "db-image-parser.h"
-#include "itdb_endianness.h"
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
 #if HAVE_GDKPIXBUF
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #endif
+#include <glib.h>
 #include <glib/gi18n-lib.h>
-#include <glib/gstdio.h>
 #include <stdlib.h>
 
 /**
@@ -53,9 +53,9 @@
  *
  * Since: 0.3.0
  */
-Itdb_Artwork *itdb_artwork_new (void)
+Itdb_Artwork * itdb_artwork_new( void )
 {
-    Itdb_Artwork *artwork = g_new0 (Itdb_Artwork, 1);
+    Itdb_Artwork * artwork = g_new0( Itdb_Artwork, 1 );
     return artwork;
 }
 
@@ -67,13 +67,13 @@ Itdb_Artwork *itdb_artwork_new (void)
  *
  * Since: 0.3.0
  */
-void itdb_artwork_free (Itdb_Artwork *artwork)
+void itdb_artwork_free( Itdb_Artwork * artwork )
 {
-    g_return_if_fail (artwork);
-    itdb_artwork_remove_thumbnails (artwork);
-    if (artwork->userdata && artwork->userdata_destroy)
-	(*artwork->userdata_destroy) (artwork->userdata);
-    g_free (artwork);
+    g_return_if_fail( artwork );
+    itdb_artwork_remove_thumbnails( artwork );
+    if( artwork->userdata && artwork->userdata_destroy )
+        ( *artwork->userdata_destroy )( artwork->userdata );
+    g_free( artwork );
 }
 
 /**
@@ -86,17 +86,18 @@ void itdb_artwork_free (Itdb_Artwork *artwork)
  *
  * Since: 0.3.0
  */
-Itdb_Artwork *itdb_artwork_duplicate (Itdb_Artwork *artwork)
+Itdb_Artwork * itdb_artwork_duplicate( Itdb_Artwork * artwork )
 {
-    Itdb_Artwork *dup;
-    g_return_val_if_fail (artwork, NULL);
+    Itdb_Artwork * dup;
+    g_return_val_if_fail( artwork, NULL );
 
-    dup = g_new0 (Itdb_Artwork, 1);
+    dup = g_new0( Itdb_Artwork, 1 );
 
-    memcpy (dup, artwork, sizeof (Itdb_Artwork));
+    memcpy( dup, artwork, sizeof( Itdb_Artwork ) );
 
-    if (artwork->thumbnail != NULL) {
-        dup->thumbnail = itdb_thumb_duplicate (artwork->thumbnail);
+    if( artwork->thumbnail != NULL )
+    {
+        dup->thumbnail = itdb_thumb_duplicate( artwork->thumbnail );
     }
 
     return dup;
@@ -110,17 +111,17 @@ Itdb_Artwork *itdb_artwork_duplicate (Itdb_Artwork *artwork)
  *
  * Since: 0.3.0
  */
-void
-itdb_artwork_remove_thumbnails (Itdb_Artwork *artwork)
+void itdb_artwork_remove_thumbnails( Itdb_Artwork * artwork )
 {
-    g_return_if_fail (artwork);
+    g_return_if_fail( artwork );
 
-    if (artwork->thumbnail != NULL) {
-        itdb_thumb_free (artwork->thumbnail);
+    if( artwork->thumbnail != NULL )
+    {
+        itdb_thumb_free( artwork->thumbnail );
     }
-    artwork->thumbnail = NULL;
+    artwork->thumbnail    = NULL;
     artwork->artwork_size = 0;
-    artwork->id = 0;
+    artwork->id           = 0;
 }
 
 /**
@@ -144,41 +145,39 @@ itdb_artwork_remove_thumbnails (Itdb_Artwork *artwork)
  *
  * Since: 0.7.0
  */
-gboolean
-itdb_artwork_set_thumbnail (Itdb_Artwork *artwork,
-			    const gchar *filename,
-			    gint rotation,
-			    GError **error)
+gboolean itdb_artwork_set_thumbnail( Itdb_Artwork * artwork,
+                                     const gchar *  filename,
+                                     gint           rotation,
+                                     GError **      error )
 {
 #ifdef HAVE_GDKPIXBUF
-/* This operation doesn't make sense when we can't save thumbnail files */
-    struct stat statbuf;
-    Itdb_Thumb *thumb;
+    /* This operation doesn't make sense when we can't save thumbnail files */
+    struct stat  statbuf;
+    Itdb_Thumb * thumb;
 
-    g_return_val_if_fail (artwork, FALSE);
-    g_return_val_if_fail (filename, FALSE);
+    g_return_val_if_fail( artwork, FALSE );
+    g_return_val_if_fail( filename, FALSE );
 
-    if (g_stat  (filename, &statbuf) != 0) {
-	g_set_error (error, 0, -1,
-		     _("Could not access file '%s'."),
-		     filename);
-	return FALSE;
+    if( g_stat( filename, &statbuf ) != 0 )
+    {
+        g_set_error( error, 0, -1, _( "Could not access file '%s'." ), filename );
+        return FALSE;
     }
 
     artwork->artwork_size  = statbuf.st_size;
     artwork->creation_date = statbuf.st_mtime;
 
-    thumb = itdb_thumb_new_from_file (filename);
-    itdb_thumb_set_rotation (thumb, rotation);
-    if (artwork->thumbnail != NULL) {
-        itdb_thumb_free (artwork->thumbnail);
+    thumb                  = itdb_thumb_new_from_file( filename );
+    itdb_thumb_set_rotation( thumb, rotation );
+    if( artwork->thumbnail != NULL )
+    {
+        itdb_thumb_free( artwork->thumbnail );
     }
     artwork->thumbnail = thumb;
 
     return TRUE;
 #else
-    g_set_error (error, 0, -1,
-		 _("Artwork support not compiled into libgpod."));
+    g_set_error( error, 0, -1, _( "Artwork support not compiled into libgpod." ) );
     return FALSE;
 #endif
 }
@@ -204,41 +203,37 @@ itdb_artwork_set_thumbnail (Itdb_Artwork *artwork,
  *
  * Since: 0.7.0
  */
-gboolean
-itdb_artwork_set_thumbnail_from_pixbuf (Itdb_Artwork *artwork,
-                                        gpointer pixbuf,
-                                        gint rotation,
-                                        GError **error)
+gboolean itdb_artwork_set_thumbnail_from_pixbuf( Itdb_Artwork * artwork,
+                                                 gpointer       pixbuf,
+                                                 gint           rotation,
+                                                 GError **      error )
 {
 #ifdef HAVE_GDKPIXBUF
-/* This operation doesn't make sense when we can't save thumbnail files */
-    Itdb_Thumb *thumb;
-    GTimeVal time;
-    gint rowstride;
-    gint height;
+    /* This operation doesn't make sense when we can't save thumbnail files */
+    Itdb_Thumb * thumb;
+    GTimeVal     time;
+    gint         rowstride;
+    gint         height;
 
-    g_return_val_if_fail (artwork, FALSE);
-    g_return_val_if_fail (GDK_IS_PIXBUF (pixbuf), FALSE);
+    g_return_val_if_fail( artwork, FALSE );
+    g_return_val_if_fail( GDK_IS_PIXBUF( pixbuf ), FALSE );
 
-    g_get_current_time (&time);
-    g_object_get (G_OBJECT (pixbuf),
-                  "height", &height,
-                  "rowstride", &rowstride,
-                  NULL);
+    g_get_current_time( &time );
+    g_object_get( G_OBJECT( pixbuf ), "height", &height, "rowstride", &rowstride, NULL );
     artwork->artwork_size  = rowstride * height;
     artwork->creation_date = time.tv_sec;
 
-    thumb = itdb_thumb_new_from_pixbuf (pixbuf);
-    itdb_thumb_set_rotation (thumb, rotation);
-    if (artwork->thumbnail != NULL) {
-        itdb_thumb_free (artwork->thumbnail);
+    thumb                  = itdb_thumb_new_from_pixbuf( pixbuf );
+    itdb_thumb_set_rotation( thumb, rotation );
+    if( artwork->thumbnail != NULL )
+    {
+        itdb_thumb_free( artwork->thumbnail );
     }
     artwork->thumbnail = thumb;
 
     return TRUE;
 #else
-    g_set_error (error, 0, -1,
-		 _("Artwork support not compiled into libgpod."));
+    g_set_error( error, 0, -1, _( "Artwork support not compiled into libgpod." ) );
     return FALSE;
 #endif
 }
@@ -265,451 +260,447 @@ itdb_artwork_set_thumbnail_from_pixbuf (Itdb_Artwork *artwork,
  *
  * Since: 0.7.0
  */
-gboolean
-itdb_artwork_set_thumbnail_from_data (Itdb_Artwork *artwork,
-				      const guchar *image_data,
-				      gsize image_data_len,
-				      gint rotation,
-				      GError **error)
+gboolean itdb_artwork_set_thumbnail_from_data( Itdb_Artwork * artwork,
+                                               const guchar * image_data,
+                                               gsize          image_data_len,
+                                               gint           rotation,
+                                               GError **      error )
 {
 #ifdef HAVE_GDKPIXBUF
-/* This operation doesn't make sense when we can't save thumbnail files */
-    Itdb_Thumb *thumb;
-    GTimeVal time;
+    /* This operation doesn't make sense when we can't save thumbnail files */
+    Itdb_Thumb * thumb;
+    GTimeVal     time;
 
-    g_return_val_if_fail (artwork, FALSE);
-    g_return_val_if_fail (image_data, FALSE);
+    g_return_val_if_fail( artwork, FALSE );
+    g_return_val_if_fail( image_data, FALSE );
 
-    g_get_current_time (&time);
+    g_get_current_time( &time );
 
     artwork->artwork_size  = image_data_len;
     artwork->creation_date = time.tv_sec;
 
-    thumb = itdb_thumb_new_from_data (image_data, image_data_len);
-    itdb_thumb_set_rotation (thumb, rotation);
-    if (artwork->thumbnail != NULL) {
-        itdb_thumb_free (artwork->thumbnail);
+    thumb                  = itdb_thumb_new_from_data( image_data, image_data_len );
+    itdb_thumb_set_rotation( thumb, rotation );
+    if( artwork->thumbnail != NULL )
+    {
+        itdb_thumb_free( artwork->thumbnail );
     }
     artwork->thumbnail = thumb;
 
     return TRUE;
 #else
-    g_set_error (error, 0, -1,
-		 _("Artwork support not compiled into libgpod."));
+    g_set_error( error, 0, -1, _( "Artwork support not compiled into libgpod." ) );
     return FALSE;
 #endif
 }
 
 #if HAVE_GDKPIXBUF
-static guchar *
-unpack_RGB_565 (guint16 *pixels, guint bytes_len, guint byte_order)
+static guchar * unpack_RGB_565( guint16 * pixels, guint bytes_len, guint byte_order )
 {
-	guchar *result;
-	guint i;
+    guchar * result;
+    guint    i;
 
-	g_return_val_if_fail (bytes_len < 2*(G_MAXUINT/3), NULL);
+    g_return_val_if_fail( bytes_len < 2 * ( G_MAXUINT / 3 ), NULL );
 
-	result = g_malloc ((bytes_len/2) * 3);
+    result = g_malloc( ( bytes_len / 2 ) * 3 );
 
-	for (i = 0; i < bytes_len/2; i++) {
-		guint16 cur_pixel;
-		/* FIXME: endianness */
-		cur_pixel = get_gint16 (pixels[i], byte_order);
-		/* Unpack pixels */
-		result[3*i] = (cur_pixel & RED_MASK_565) >> RED_SHIFT_565;
-		result[3*i+1] = (cur_pixel & GREEN_MASK_565) >> GREEN_SHIFT_565;
-		result[3*i+2] = (cur_pixel & BLUE_MASK_565) >> BLUE_SHIFT_565;
-
-		/* Normalize color values so that they use a [0..255] range */
-		result[3*i] <<= (8 - RED_BITS_565);
-		result[3*i+1] <<= (8 - GREEN_BITS_565);
-		result[3*i+2] <<= (8 - BLUE_BITS_565);
-	}
-
-	return result;
-}
-
-static guchar *
-unpack_RGB_555 (guint16 *pixels, guint bytes_len, guint byte_order)
-{
-	guchar *result;
-	guint i;
-
-	g_return_val_if_fail (bytes_len < 2*(G_MAXUINT/3), NULL);
-
-	result = g_malloc ((bytes_len/2) * 3);
-
-	for (i = 0; i < bytes_len/2; i++) {
-		guint16 cur_pixel;
-		/* FIXME: endianness */
-		cur_pixel = get_gint16 (pixels[i], byte_order);
-		/* Unpack pixels */
-		result[3*i] = (cur_pixel & RED_MASK_555) >> RED_SHIFT_555;
-		result[3*i+1] = (cur_pixel & GREEN_MASK_555) >> GREEN_SHIFT_555;
-		result[3*i+2] = (cur_pixel & BLUE_MASK_555) >> BLUE_SHIFT_555;
-
-		/* Normalize color values so that they use a [0..255] range */
-		result[3*i] <<= (8 - RED_BITS_555);
-		result[3*i+1] <<= (8 - GREEN_BITS_555);
-		result[3*i+2] <<= (8 - BLUE_BITS_555);
-	}
-
-	return result;
-}
-
-static guchar *
-unpack_RGB_888 (guint16 *pixels, guint bytes_len, guint byte_order)
-{
-	guchar *result;
-	guint i;
-	guint32 *pixels32;
-
-	result = g_malloc ((bytes_len/4) * 3);
-
-	pixels32 = (guint32 *)pixels;
-
-	for (i = 0; i < bytes_len/4; i++) {
-		guint32 cur_pixel;
-		/* FIXME: endianness */
-		cur_pixel = get_gint32 (pixels32[i], byte_order);
-		/* Unpack pixels */
-		result[3*i] = (cur_pixel & RED_MASK_888) >> RED_SHIFT_888;
-		result[3*i+1] = (cur_pixel & GREEN_MASK_888) >> GREEN_SHIFT_888;
-		result[3*i+2] = (cur_pixel & BLUE_MASK_888) >> BLUE_SHIFT_888;
-
-		/* Normalize color values so that they use a [0..255] range */
-		/* (not necessary for 888 encoding) */
-/* 		result[3*i] <<= (8 - RED_BITS_888); */
-/* 		result[3*i+1] <<= (8 - GREEN_BITS_888); */
-/* 		result[3*i+2] <<= (8 - BLUE_BITS_888); */
-	}
-
-	return result;
-}
-
-
-static guint16 *rearrange_pixels (guint16 *pixels_s, guint16 *pixels_d,
-				  gint width, gint height, gint row_stride)
-{
-    g_return_val_if_fail (width == height, pixels_d);
-
-    if (pixels_d == NULL)
+    for( i = 0; i < bytes_len / 2; i++ )
     {
-	pixels_d = g_malloc0 (sizeof (guint16)*width*height);
+        guint16 cur_pixel;
+        /* FIXME: endianness */
+        cur_pixel           = get_gint16( pixels[ i ], byte_order );
+        /* Unpack pixels */
+        result[ 3 * i ]     = ( cur_pixel & RED_MASK_565 ) >> RED_SHIFT_565;
+        result[ 3 * i + 1 ] = ( cur_pixel & GREEN_MASK_565 ) >> GREEN_SHIFT_565;
+        result[ 3 * i + 2 ] = ( cur_pixel & BLUE_MASK_565 ) >> BLUE_SHIFT_565;
+
+        /* Normalize color values so that they use a [0..255] range */
+        result[ 3 * i ] <<= ( 8 - RED_BITS_565 );
+        result[ 3 * i + 1 ] <<= ( 8 - GREEN_BITS_565 );
+        result[ 3 * i + 2 ] <<= ( 8 - BLUE_BITS_565 );
     }
 
-    if (width == 1)
+    return result;
+}
+
+static guchar * unpack_RGB_555( guint16 * pixels, guint bytes_len, guint byte_order )
+{
+    guchar * result;
+    guint    i;
+
+    g_return_val_if_fail( bytes_len < 2 * ( G_MAXUINT / 3 ), NULL );
+
+    result = g_malloc( ( bytes_len / 2 ) * 3 );
+
+    for( i = 0; i < bytes_len / 2; i++ )
     {
-	*pixels_d = *pixels_s;
+        guint16 cur_pixel;
+        /* FIXME: endianness */
+        cur_pixel           = get_gint16( pixels[ i ], byte_order );
+        /* Unpack pixels */
+        result[ 3 * i ]     = ( cur_pixel & RED_MASK_555 ) >> RED_SHIFT_555;
+        result[ 3 * i + 1 ] = ( cur_pixel & GREEN_MASK_555 ) >> GREEN_SHIFT_555;
+        result[ 3 * i + 2 ] = ( cur_pixel & BLUE_MASK_555 ) >> BLUE_SHIFT_555;
+
+        /* Normalize color values so that they use a [0..255] range */
+        result[ 3 * i ] <<= ( 8 - RED_BITS_555 );
+        result[ 3 * i + 1 ] <<= ( 8 - GREEN_BITS_555 );
+        result[ 3 * i + 2 ] <<= ( 8 - BLUE_BITS_555 );
+    }
+
+    return result;
+}
+
+static guchar * unpack_RGB_888( guint16 * pixels, guint bytes_len, guint byte_order )
+{
+    guchar *  result;
+    guint     i;
+    guint32 * pixels32;
+
+    result   = g_malloc( ( bytes_len / 4 ) * 3 );
+
+    pixels32 = ( guint32 * )pixels;
+
+    for( i = 0; i < bytes_len / 4; i++ )
+    {
+        guint32 cur_pixel;
+        /* FIXME: endianness */
+        cur_pixel           = get_gint32( pixels32[ i ], byte_order );
+        /* Unpack pixels */
+        result[ 3 * i ]     = ( cur_pixel & RED_MASK_888 ) >> RED_SHIFT_888;
+        result[ 3 * i + 1 ] = ( cur_pixel & GREEN_MASK_888 ) >> GREEN_SHIFT_888;
+        result[ 3 * i + 2 ] = ( cur_pixel & BLUE_MASK_888 ) >> BLUE_SHIFT_888;
+
+        /* Normalize color values so that they use a [0..255] range */
+        /* (not necessary for 888 encoding) */
+        /* 		result[3*i] <<= (8 - RED_BITS_888); */
+        /* 		result[3*i+1] <<= (8 - GREEN_BITS_888); */
+        /* 		result[3*i+2] <<= (8 - BLUE_BITS_888); */
+    }
+
+    return result;
+}
+
+static guint16 * rearrange_pixels( guint16 * pixels_s, guint16 * pixels_d, gint width, gint height, gint row_stride )
+{
+    g_return_val_if_fail( width == height, pixels_d );
+
+    if( pixels_d == NULL )
+    {
+        pixels_d = g_malloc0( sizeof( guint16 ) * width * height );
+    }
+
+    if( width == 1 )
+    {
+        *pixels_d = *pixels_s;
     }
     else
     {
-	rearrange_pixels (pixels_s + 0,
-			  pixels_d + 0 + 0,
-			  width/2, height/2,
-			  row_stride);
-	rearrange_pixels (pixels_s + (width/2)*(height/2),
-			  pixels_d + (height/2)*row_stride + 0,
-			  width/2, height/2,
-			  row_stride);
-	rearrange_pixels (pixels_s + 2*(width/2)*(height/2),
-			  pixels_d + width/2,
-			  width/2, height/2,
-			  row_stride);
-	rearrange_pixels (pixels_s + 3*(width/2)*(height/2),
-			  pixels_d + (height/2)*row_stride + width/2,
-			  width/2, height/2,
-			  row_stride);
+        rearrange_pixels( pixels_s + 0, pixels_d + 0 + 0, width / 2, height / 2, row_stride );
+        rearrange_pixels( pixels_s + ( width / 2 ) * ( height / 2 ),
+                          pixels_d + ( height / 2 ) * row_stride + 0,
+                          width / 2,
+                          height / 2,
+                          row_stride );
+        rearrange_pixels( pixels_s + 2 * ( width / 2 ) * ( height / 2 ),
+                          pixels_d + width / 2,
+                          width / 2,
+                          height / 2,
+                          row_stride );
+        rearrange_pixels( pixels_s + 3 * ( width / 2 ) * ( height / 2 ),
+                          pixels_d + ( height / 2 ) * row_stride + width / 2,
+                          width / 2,
+                          height / 2,
+                          row_stride );
     }
 
     return pixels_d;
 }
 
-
-static guchar *
-unpack_rec_RGB_555 (guint16 *pixels, guint bytes_len, guint byte_order,
-		    gint width, gint height)
+static guchar * unpack_rec_RGB_555( guint16 * pixels, guint bytes_len, guint byte_order, gint width, gint height )
 {
-	guchar *result;
-	guint16 *use_pixels;
-	gboolean free_use_pixels = FALSE;
-	guint16 *pixels_arranged;
+    guchar *  result;
+    guint16 * use_pixels;
+    gboolean  free_use_pixels = FALSE;
+    guint16 * pixels_arranged;
 
-	g_return_val_if_fail (bytes_len < 2*(G_MAXUINT/3), NULL);
-	g_return_val_if_fail (2*width*height < G_MAXUINT, NULL);
-	g_return_val_if_fail (width==height, NULL);
+    g_return_val_if_fail( bytes_len < 2 * ( G_MAXUINT / 3 ), NULL );
+    g_return_val_if_fail( 2 * width * height < G_MAXUINT, NULL );
+    g_return_val_if_fail( width == height, NULL );
 
-	if (2*width*height > bytes_len)
-	{
-	    use_pixels = g_malloc0 (2*width*height);
-	    g_memmove (use_pixels, pixels, bytes_len);
-	    free_use_pixels = TRUE;
-	}
-	else
-	{
-	    use_pixels = pixels;
-	}
+    if( 2 * width * height > bytes_len )
+    {
+        use_pixels = g_malloc0( 2 * width * height );
+        g_memmove( use_pixels, pixels, bytes_len );
+        free_use_pixels = TRUE;
+    }
+    else
+    {
+        use_pixels = pixels;
+    }
 
-	pixels_arranged = rearrange_pixels (use_pixels, NULL,
-					    width, height, width);
+    pixels_arranged = rearrange_pixels( use_pixels, NULL, width, height, width );
 
-	if (pixels_arranged == NULL)
-	{
-	    return NULL;
-	}
+    if( pixels_arranged == NULL )
+    {
+        return NULL;
+    }
 
-	result = unpack_RGB_555 (pixels_arranged, bytes_len, byte_order);
+    result = unpack_RGB_555( pixels_arranged, bytes_len, byte_order );
 
-	g_free (pixels_arranged);
-	if (free_use_pixels)
-	{
-	    g_free (use_pixels);
-	}
+    g_free( pixels_arranged );
+    if( free_use_pixels )
+    {
+        g_free( use_pixels );
+    }
 
-	return result;
+    return result;
 }
 
-
 #if DEBUG_ARTWORK
-static guchar *
-unpack_experimental (guint16 *pixels, guint bytes_len, guint byte_order,
-		     gint width, gint height)
+static guchar * unpack_experimental( guint16 * pixels, guint bytes_len, guint byte_order, gint width, gint height )
 {
-	guchar *result;
-	guint i;
-	guint32 *rpixels;
+    guchar *  result;
+    guint     i;
+    guint32 * rpixels;
 
-	g_return_val_if_fail (bytes_len < (G_MAXUINT/3), NULL);
+    g_return_val_if_fail( bytes_len < ( G_MAXUINT / 3 ), NULL );
 
-	result = g_malloc ((bytes_len/4) * 3);
+    result  = g_malloc( ( bytes_len / 4 ) * 3 );
 
-	rpixels = (guint32 *)pixels;
+    rpixels = ( guint32 * )pixels;
 
-	for (i = 0; i < bytes_len/4; i++) {
-		guint32 cur_pixel;
-		/* FIXME: endianness */
-		cur_pixel = get_gint32 (rpixels[i], byte_order);
-printf ("%8x\n", cur_pixel);
-		/* Unpack pixels */
-		result[3*i] = (cur_pixel & RED_MASK_888) >> RED_SHIFT_888;
-		result[3*i+1] = (cur_pixel & GREEN_MASK_888) >> GREEN_SHIFT_888;
-		result[3*i+2] = (cur_pixel & BLUE_MASK_888) >> BLUE_SHIFT_888;
+    for( i = 0; i < bytes_len / 4; i++ )
+    {
+        guint32 cur_pixel;
+        /* FIXME: endianness */
+        cur_pixel = get_gint32( rpixels[ i ], byte_order );
+        printf( "%8x\n", cur_pixel );
+        /* Unpack pixels */
+        result[ 3 * i ]     = ( cur_pixel & RED_MASK_888 ) >> RED_SHIFT_888;
+        result[ 3 * i + 1 ] = ( cur_pixel & GREEN_MASK_888 ) >> GREEN_SHIFT_888;
+        result[ 3 * i + 2 ] = ( cur_pixel & BLUE_MASK_888 ) >> BLUE_SHIFT_888;
 
-		/* Normalize color values so that they use a [0..255] range */
-		/* (not really necessary for 888 encoding) */
-/* 		result[3*i] <<= (8 - RED_BITS_888); */
-/* 		result[3*i+1] <<= (8 - GREEN_BITS_888); */
-/* 		result[3*i+2] <<= (8 - BLUE_BITS_888); */
-	}
+        /* Normalize color values so that they use a [0..255] range */
+        /* (not really necessary for 888 encoding) */
+        /* 		result[3*i] <<= (8 - RED_BITS_888); */
+        /* 		result[3*i+1] <<= (8 - GREEN_BITS_888); */
+        /* 		result[3*i+2] <<= (8 - BLUE_BITS_888); */
+    }
 
-	return result;
+    return result;
 }
 #endif
 
-
 /* limit8bit() and unpack_UYVY() adapted from imgconvert.c from the
  * GPixPod project (www.gpixpod.org) */
-static gint limit8bit (float x)
+static gint limit8bit( float x )
 {
-    if(x >= 255)
+    if( x >= 255 )
     {
-	return 255;
+        return 255;
     }
-    if(x <= 0)
+    if( x <= 0 )
     {
-	return 0;
+        return 0;
     }
     return x;
 }
 
 /* swapping U and V planes this unpacks YV12 */
-static guchar *
-unpack_I420 (guchar *yuvdata, gint bytes_len, guint byte_order,
-		gint width, gint height)
+static guchar * unpack_I420( guchar * yuvdata, gint bytes_len, guint byte_order, gint width, gint height )
 {
-	gint imgsize = width*3*height;
-	gint yuvdim = width*height;
-	guchar* rgbdata;
-	gint row, col;
-	gint z = 0;
-	gint h = 0;
-	gint y, u, v;
-	gint ustart = yuvdim;
-	gint vstart = yuvdim + yuvdim / 4;
+    gint     imgsize = width * 3 * height;
+    gint     yuvdim  = width * height;
+    guchar * rgbdata;
+    gint     row, col;
+    gint     z = 0;
+    gint     h = 0;
+    gint     y, u, v;
+    gint     ustart = yuvdim;
+    gint     vstart = yuvdim + yuvdim / 4;
 
-	g_return_val_if_fail (bytes_len < 2*(G_MAXUINT/3), NULL);
-	g_return_val_if_fail (width * height * 2 == bytes_len, NULL);
+    g_return_val_if_fail( bytes_len < 2 * ( G_MAXUINT / 3 ), NULL );
+    g_return_val_if_fail( width * height * 2 == bytes_len, NULL );
 
-	rgbdata = g_malloc(imgsize);
+    rgbdata = g_malloc( imgsize );
 
-	/* FIXME could be faster */
-	while(h < yuvdim){
-		y = yuvdata[h];
-
-		row = h / width;
-		col = h % width;
-
-		u = yuvdata[ustart + (row/2)*(width/2) + col/2];
-		v = yuvdata[vstart + (row/2)*(width/2) + col/2];
-
-		rgbdata[z] = limit8bit((y-16)*1.164 + (v-128)*1.596);
-		rgbdata[z+1] = limit8bit((y-16)*1.164 - (v-128)*0.813 - (u-128)*0.391);
-		rgbdata[z+2] = limit8bit((y-16)*1.164 + (u-128)*2.018);
-
-		z+=3;
-		h++;
-	}
-	return rgbdata;
-}
-
-static guchar *
-unpack_UYVY (guchar *yuvdata, gint bytes_len, guint byte_order,
-	     gint width, gint height)
-{
-    gint imgsize = width*3*height;
-    guchar* rgbdata;
-    gint halfimgsize = imgsize/2;
-    gint halfyuv = halfimgsize/3*2;
-    gint x = 0;
-    gint z = 0;
-    gint z2 = 0;
-    gint u0, y0, v0, y1, u1, y2, v1, y3;
-    gint h = 0;
-
-    g_return_val_if_fail (bytes_len < 2*(G_MAXUINT/3), NULL);
-/*     printf ("w=%d h=%d s=%d\n", width, height, bytes_len); */
-    g_return_val_if_fail (width * height * 2 == bytes_len, NULL);
-
-    rgbdata =  g_malloc(imgsize);
-
-    while(h < height)
+    /* FIXME could be faster */
+    while( h < yuvdim )
     {
-	gint w = 0;
-	if((h % 2) == 0)
-	{
-	    while(w < width)
-	    {
-		u0 = yuvdata[z];
-		y0 = yuvdata[z+1];
-		v0 = yuvdata[z+2];
-		y1 = yuvdata[z+3];
-		rgbdata[x] = limit8bit((y0-16)*1.164 + (v0-128)*1.596);/*R0*/
-		rgbdata[x+1] = limit8bit((y0-16)*1.164 - (v0-128)*0.813 - (u0-128)*0.391);/*G0*/
-		rgbdata[x+2] = limit8bit((y0-16)*1.164 + (u0-128)*2.018);/*B0*/
-		rgbdata[x+3] = limit8bit((y0-16)*1.164 + (v0-128)*1.596);/*R1*/
-		rgbdata[x+4] = limit8bit((y1-16)*1.164 - (v0-128)*0.813 - (u0-128)*0.391);/*G1*/
-		rgbdata[x+5] = limit8bit((y1-16)*1.164 + (u0-128)*2.018);/*B1*/
-		w += 2;
-		z += 4;
-		x += 6;
-	    }
-	}
-	else
-	{
-	    while(w < width)
-	    {
-		u1 = yuvdata[halfyuv+z2];
-		y2 = yuvdata[halfyuv+z2+1];
-		v1 = yuvdata[halfyuv+z2+2];
-		y3 = yuvdata[halfyuv+z2+3];
-		rgbdata[x] = limit8bit((y2-16)*1.164 + (v1-128)*1.596);
-		rgbdata[x+1] = limit8bit((y2-16)*1.164 - (v1-128)*0.813 - (u1-128)*0.391);
-		rgbdata[x+2] = limit8bit((y2-16)*1.164 + (u1-128)*2.018);
-		rgbdata[x+3] = limit8bit((y2-16)*1.164 + (v1-128)*1.596);
-		rgbdata[x+4] = limit8bit((y3-16)*1.164 - (v1-128)*0.813 - (u1-128)*0.391);
-		rgbdata[x+5] = limit8bit((y3-16)*1.164 + (u1-128)*2.018);
-		w += 2;
-		z2 += 4;
-		x += 6;
-	    }
-	}
-	h++;
+        y            = yuvdata[ h ];
+
+        row          = h / width;
+        col          = h % width;
+
+        u            = yuvdata[ ustart + ( row / 2 ) * ( width / 2 ) + col / 2 ];
+        v            = yuvdata[ vstart + ( row / 2 ) * ( width / 2 ) + col / 2 ];
+
+        rgbdata[ z ] = limit8bit( ( y - 16 ) * 1.164 + ( v - 128 ) * 1.596 );
+        rgbdata[ z + 1 ] =
+            limit8bit( ( y - 16 ) * 1.164 - ( v - 128 ) * 0.813 - ( u - 128 ) * 0.391 );
+        rgbdata[ z + 2 ] = limit8bit( ( y - 16 ) * 1.164 + ( u - 128 ) * 2.018 );
+
+        z += 3;
+        h++;
     }
     return rgbdata;
 }
 
-static guchar *
-get_pixel_data (Itdb_Device *device, Itdb_Thumb_Ipod_Item *thumb)
+static guchar * unpack_UYVY( guchar * yuvdata, gint bytes_len, guint byte_order, gint width, gint height )
 {
-	gchar *filename = NULL;
-	guchar *result = NULL;
-	FILE *f = NULL;
-	gint res;
+    gint     imgsize = width * 3 * height;
+    guchar * rgbdata;
+    gint     halfimgsize = imgsize / 2;
+    gint     halfyuv     = halfimgsize / 3 * 2;
+    gint     x           = 0;
+    gint     z           = 0;
+    gint     z2          = 0;
+    gint     u0, y0, v0, y1, u1, y2, v1, y3;
+    gint     h = 0;
 
-	g_return_val_if_fail (thumb, NULL);
-	g_return_val_if_fail (thumb->filename, NULL);
+    g_return_val_if_fail( bytes_len < 2 * ( G_MAXUINT / 3 ), NULL );
+    /*     printf ("w=%d h=%d s=%d\n", width, height, bytes_len); */
+    g_return_val_if_fail( width * height * 2 == bytes_len, NULL );
 
-	/* thumb->size is read as a guint32 from the iPod, so no overflow
-	 * can occur here
-	 */
-	result = g_malloc (thumb->size);
+    rgbdata = g_malloc( imgsize );
 
-	filename = itdb_thumb_ipod_get_filename (device, thumb);
-
-	if (!filename)
-	{
-	    g_print (_("Could not find on iPod: '%s'\n"),
-		     thumb->filename);
-	    goto error;
-	}
-
-	f = fopen (filename, "r");
-	if (f == NULL) {
-		g_print ("Failed to open %s: %s\n",
-			 filename, strerror (errno));
-		goto error;
-	}
-
-	res = fseek (f, thumb->offset, SEEK_SET);
-	if (res != 0) {
-		g_print ("Seek to %d failed on %s: %s\n",
-			 thumb->offset, thumb->filename, strerror (errno));
-		goto error;
-	}
-
-	res = fread (result, thumb->size, 1, f);
-	if (res != 1) {
-		g_print ("Failed to read %u bytes from %s: %s\n",
-			 thumb->size, thumb->filename, strerror (errno));
-		goto error;
-	}
-
-	goto cleanup;
-
-  error:
-	g_free (result);
-	result = NULL;
-  cleanup:
-	if (f != NULL) {
-		fclose (f);
-	}
-	g_free (filename);
-
-	return result;
+    while( h < height )
+    {
+        gint w = 0;
+        if( ( h % 2 ) == 0 )
+        {
+            while( w < width )
+            {
+                u0               = yuvdata[ z ];
+                y0               = yuvdata[ z + 1 ];
+                v0               = yuvdata[ z + 2 ];
+                y1               = yuvdata[ z + 3 ];
+                rgbdata[ x ]     = limit8bit( ( y0 - 16 ) * 1.164 + ( v0 - 128 ) * 1.596 ); /*R0*/
+                rgbdata[ x + 1 ] = limit8bit( ( y0 - 16 ) * 1.164 - ( v0 - 128 ) * 0.813 -
+                                              ( u0 - 128 ) * 0.391 ); /*G0*/
+                rgbdata[ x + 2 ] =
+                    limit8bit( ( y0 - 16 ) * 1.164 + ( u0 - 128 ) * 2.018 ); /*B0*/
+                rgbdata[ x + 3 ] =
+                    limit8bit( ( y0 - 16 ) * 1.164 + ( v0 - 128 ) * 1.596 ); /*R1*/
+                rgbdata[ x + 4 ] = limit8bit( ( y1 - 16 ) * 1.164 - ( v0 - 128 ) * 0.813 -
+                                              ( u0 - 128 ) * 0.391 ); /*G1*/
+                rgbdata[ x + 5 ] =
+                    limit8bit( ( y1 - 16 ) * 1.164 + ( u0 - 128 ) * 2.018 ); /*B1*/
+                w += 2;
+                z += 4;
+                x += 6;
+            }
+        }
+        else
+        {
+            while( w < width )
+            {
+                u1               = yuvdata[ halfyuv + z2 ];
+                y2               = yuvdata[ halfyuv + z2 + 1 ];
+                v1               = yuvdata[ halfyuv + z2 + 2 ];
+                y3               = yuvdata[ halfyuv + z2 + 3 ];
+                rgbdata[ x ]     = limit8bit( ( y2 - 16 ) * 1.164 + ( v1 - 128 ) * 1.596 );
+                rgbdata[ x + 1 ] = limit8bit( ( y2 - 16 ) * 1.164 - ( v1 - 128 ) * 0.813 -
+                                              ( u1 - 128 ) * 0.391 );
+                rgbdata[ x + 2 ] = limit8bit( ( y2 - 16 ) * 1.164 + ( u1 - 128 ) * 2.018 );
+                rgbdata[ x + 3 ] = limit8bit( ( y2 - 16 ) * 1.164 + ( v1 - 128 ) * 1.596 );
+                rgbdata[ x + 4 ] = limit8bit( ( y3 - 16 ) * 1.164 - ( v1 - 128 ) * 0.813 -
+                                              ( u1 - 128 ) * 0.391 );
+                rgbdata[ x + 5 ] = limit8bit( ( y3 - 16 ) * 1.164 + ( u1 - 128 ) * 2.018 );
+                w += 2;
+                z2 += 4;
+                x += 6;
+            }
+        }
+        h++;
+    }
+    return rgbdata;
 }
 
-static guchar *
-itdb_thumb_get_rgb_data (Itdb_Device *device, Itdb_Thumb_Ipod_Item *item)
+static guchar * get_pixel_data( Itdb_Device *          device,
+                                Itdb_Thumb_Ipod_Item * thumb )
+{
+    gchar *  filename = NULL;
+    guchar * result   = NULL;
+    FILE *   f        = NULL;
+    gint     res;
+
+    g_return_val_if_fail( thumb, NULL );
+    g_return_val_if_fail( thumb->filename, NULL );
+
+    /* thumb->size is read as a guint32 from the iPod, so no overflow
+     * can occur here
+     */
+    result   = g_malloc( thumb->size );
+
+    filename = itdb_thumb_ipod_get_filename( device, thumb );
+
+    if( !filename )
+    {
+        g_print( _( "Could not find on iPod: '%s'\n" ), thumb->filename );
+        goto error;
+    }
+
+    f = fopen( filename, "r" );
+    if( f == NULL )
+    {
+        g_print( "Failed to open %s: %s\n", filename, strerror( errno ) );
+        goto error;
+    }
+
+    res = fseek( f, thumb->offset, SEEK_SET );
+    if( res != 0 )
+    {
+        g_print( "Seek to %d failed on %s: %s\n", thumb->offset, thumb->filename, strerror( errno ) );
+        goto error;
+    }
+
+    res = fread( result, thumb->size, 1, f );
+    if( res != 1 )
+    {
+        g_print( "Failed to read %u bytes from %s: %s\n", thumb->size, thumb->filename, strerror( errno ) );
+        goto error;
+    }
+
+    goto cleanup;
+
+error:
+    g_free( result );
+    result = NULL;
+cleanup:
+    if( f != NULL )
+    {
+        fclose( f );
+    }
+    g_free( filename );
+
+    return result;
+}
+
+static guchar * itdb_thumb_get_rgb_data( Itdb_Device *          device,
+                                         Itdb_Thumb_Ipod_Item * item )
 {
 #if 0
-    #include <unistd.h>
-    #include <fcntl.h>
+#include <fcntl.h>
+#include <unistd.h>
     static gint i=0;
     int fd;
     gchar *name;
 #endif
-	void *pixels_raw;
-	guchar *pixels=NULL;
+    void *   pixels_raw;
+    guchar * pixels = NULL;
 
-	g_return_val_if_fail (device, NULL);
-	g_return_val_if_fail (item, NULL);
-	g_return_val_if_fail (item->size != 0, NULL);
+    g_return_val_if_fail( device, NULL );
+    g_return_val_if_fail( item, NULL );
+    g_return_val_if_fail( item->size != 0, NULL );
 
-        if (item->format == NULL) {
-            return NULL;
-        }
+    if( item->format == NULL )
+    {
+        return NULL;
+    }
 
-	pixels_raw = get_pixel_data (device, item);
+    pixels_raw = get_pixel_data( device, item );
 
 #if 0
     name = g_strdup_printf ("thumb_%03d.raw", i++);
@@ -718,178 +709,169 @@ itdb_thumb_get_rgb_data (Itdb_Device *device, Itdb_Thumb_Ipod_Item *item)
     close (fd);
     g_free (name);
 #endif
-	if (pixels_raw == NULL) {
-		return NULL;
-	}
+    if( pixels_raw == NULL )
+    {
+        return NULL;
+    }
 
-	switch (item->format->format)
-	{
-	case THUMB_FORMAT_RGB565_LE_90:
-	case THUMB_FORMAT_RGB565_BE_90:
-	    /* FIXME: actually the previous two might require
-	       different treatment (used on iPod Photo for the full
-	       screen photo thumbnail) */
-	case THUMB_FORMAT_RGB565_LE:
-	case THUMB_FORMAT_RGB565_BE:
-	    pixels = unpack_RGB_565 (pixels_raw, item->size,
-				     itdb_thumb_get_byteorder (item->format->format));
-	    break;
-	case THUMB_FORMAT_RGB555_LE_90:
-	case THUMB_FORMAT_RGB555_BE_90:
-	    /* FIXME: actually the previous two might require
-	       different treatment (used on iPod Photo for the full
-	       screen photo thumbnail) */
-	case THUMB_FORMAT_RGB555_LE:
-	case THUMB_FORMAT_RGB555_BE:
-	    pixels = unpack_RGB_555 (pixels_raw, item->size,
-				     itdb_thumb_get_byteorder (item->format->format));
-	    break;
-	case THUMB_FORMAT_RGB888_LE_90:
-	case THUMB_FORMAT_RGB888_BE_90:
-	    /* FIXME: actually the previous two might require
-	       different treatment */
-	case THUMB_FORMAT_RGB888_LE:
-	case THUMB_FORMAT_RGB888_BE:
-	    pixels = unpack_RGB_888 (pixels_raw, item->size,
-				     itdb_thumb_get_byteorder (item->format->format));
-	    break;
-	case THUMB_FORMAT_REC_RGB555_LE_90:
-	case THUMB_FORMAT_REC_RGB555_BE_90:
-	    /* FIXME: actually the previous two might require
-	       different treatment (used on iPod Photo for the full
-	       screen photo thumbnail) */
-	case THUMB_FORMAT_REC_RGB555_LE:
-	case THUMB_FORMAT_REC_RGB555_BE:
-	    pixels = unpack_rec_RGB_555 (pixels_raw, item->size,
-					 itdb_thumb_get_byteorder (item->format->format),
-					 item->format->width, item->format->height);
-	    break;
-	case THUMB_FORMAT_EXPERIMENTAL_LE:
-	case THUMB_FORMAT_EXPERIMENTAL_BE:
+    switch( item->format->format )
+    {
+    case THUMB_FORMAT_RGB565_LE_90:
+    case THUMB_FORMAT_RGB565_BE_90:
+        /* FIXME: actually the previous two might require
+           different treatment (used on iPod Photo for the full
+           screen photo thumbnail) */
+    case THUMB_FORMAT_RGB565_LE:
+    case THUMB_FORMAT_RGB565_BE:
+        pixels = unpack_RGB_565( pixels_raw, item->size, itdb_thumb_get_byteorder( item->format->format ) );
+        break;
+    case THUMB_FORMAT_RGB555_LE_90:
+    case THUMB_FORMAT_RGB555_BE_90:
+        /* FIXME: actually the previous two might require
+           different treatment (used on iPod Photo for the full
+           screen photo thumbnail) */
+    case THUMB_FORMAT_RGB555_LE:
+    case THUMB_FORMAT_RGB555_BE:
+        pixels = unpack_RGB_555( pixels_raw, item->size, itdb_thumb_get_byteorder( item->format->format ) );
+        break;
+    case THUMB_FORMAT_RGB888_LE_90:
+    case THUMB_FORMAT_RGB888_BE_90:
+        /* FIXME: actually the previous two might require
+           different treatment */
+    case THUMB_FORMAT_RGB888_LE:
+    case THUMB_FORMAT_RGB888_BE:
+        pixels = unpack_RGB_888( pixels_raw, item->size, itdb_thumb_get_byteorder( item->format->format ) );
+        break;
+    case THUMB_FORMAT_REC_RGB555_LE_90:
+    case THUMB_FORMAT_REC_RGB555_BE_90:
+        /* FIXME: actually the previous two might require
+           different treatment (used on iPod Photo for the full
+           screen photo thumbnail) */
+    case THUMB_FORMAT_REC_RGB555_LE:
+    case THUMB_FORMAT_REC_RGB555_BE:
+        pixels = unpack_rec_RGB_555( pixels_raw, item->size, itdb_thumb_get_byteorder( item->format->format ), item->format->width, item->format->height );
+        break;
+    case THUMB_FORMAT_EXPERIMENTAL_LE:
+    case THUMB_FORMAT_EXPERIMENTAL_BE:
 #if DEBUG_ARTWORK
-	    pixels = unpack_experimental (pixels_raw, item->size,
-					  itdb_thumb_get_byteorder (item->format->format),
-					  item->format->width, item->format->height);
-	    break;
+        pixels = unpack_experimental( pixels_raw, item->size, itdb_thumb_get_byteorder( item->format->format ), item->format->width, item->format->height );
+        break;
 #endif
-	case THUMB_FORMAT_UYVY_LE:
-	case THUMB_FORMAT_UYVY_BE:
-	    pixels = unpack_UYVY (pixels_raw, item->size,
-				  itdb_thumb_get_byteorder (item->format->format),
-				  item->format->width, item->format->height);
-	    break;
-	case THUMB_FORMAT_I420_LE:
-	case THUMB_FORMAT_I420_BE:
-	    pixels = unpack_I420 (pixels_raw, item->size,
-				  itdb_thumb_get_byteorder (item->format->format),
-				  item->format->width, item->format->height);
-	    break;
-	}
-	g_free (pixels_raw);
+    case THUMB_FORMAT_UYVY_LE:
+    case THUMB_FORMAT_UYVY_BE:
+        pixels = unpack_UYVY( pixels_raw, item->size, itdb_thumb_get_byteorder( item->format->format ), item->format->width, item->format->height );
+        break;
+    case THUMB_FORMAT_I420_LE:
+    case THUMB_FORMAT_I420_BE:
+        pixels = unpack_I420( pixels_raw, item->size, itdb_thumb_get_byteorder( item->format->format ), item->format->width, item->format->height );
+        break;
+    }
+    g_free( pixels_raw );
 
-	return pixels;
-
+    return pixels;
 }
 
-static guint get_aligned_width (const Itdb_ArtworkFormat *img_info,
-                                gsize pixel_size)
+static guint get_aligned_width( const Itdb_ArtworkFormat * img_info,
+                                gsize                      pixel_size )
 {
     guint width;
-    guint alignment = img_info->row_bytes_alignment/pixel_size;
+    guint alignment = img_info->row_bytes_alignment / pixel_size;
 
-    if (alignment * pixel_size != img_info->row_bytes_alignment) {
-        g_warning ("RowBytesAlignment (%d) not a multiple of pixel size (%"G_GSIZE_FORMAT")",
-                   img_info->row_bytes_alignment, pixel_size);
+    if( alignment * pixel_size != img_info->row_bytes_alignment )
+    {
+        g_warning(
+            "RowBytesAlignment (%d) not a multiple of pixel size (%" G_GSIZE_FORMAT
+            ")",
+            img_info->row_bytes_alignment,
+            pixel_size );
     }
 
     width = img_info->width;
-    if ((alignment != 0) && ((img_info->width % alignment) != 0)) {
-        width += alignment - (img_info->width % alignment);
+    if( ( alignment != 0 ) && ( ( img_info->width % alignment ) != 0 ) )
+    {
+        width += alignment - ( img_info->width % alignment );
     }
     return width;
 }
 
-gpointer itdb_thumb_ipod_item_to_pixbuf (Itdb_Device *device,
-                                         Itdb_Thumb_Ipod_Item *item)
+gpointer itdb_thumb_ipod_item_to_pixbuf( Itdb_Device *          device,
+                                         Itdb_Thumb_Ipod_Item * item )
 {
-	/* pixbuf is already on the iPod -> read from there */
-	GdkPixbuf *pixbuf_full;
-	GdkPixbuf *pixbuf_sub;
-        GdkPixbuf *pixbuf;
-	gint pad_x = item->horizontal_padding;
-	gint pad_y = item->vertical_padding;
-	gint width = item->width;
-	gint height = item->height;
-	guint rowstride;
-        const Itdb_ArtworkFormat *img_info = item->format;
-        guchar *pixels;
+    /* pixbuf is already on the iPod -> read from there */
+    GdkPixbuf *                pixbuf_full;
+    GdkPixbuf *                pixbuf_sub;
+    GdkPixbuf *                pixbuf;
+    gint                       pad_x  = item->horizontal_padding;
+    gint                       pad_y  = item->vertical_padding;
+    gint                       width  = item->width;
+    gint                       height = item->height;
+    guint                      rowstride;
+    const Itdb_ArtworkFormat * img_info = item->format;
+    guchar *                   pixels;
 
-/*	printf ("hp%d vp%d w%d h%d\n",
-	       pad_x, pad_y, width, height);*/
-        if (item->format == NULL) {
-	    g_warning (_("Unable to retrieve thumbnail (appears to be on iPod, but no image info available): filename: '%s'\n"),
-		       item->filename);
-            return NULL;
-        }
-	pixels = itdb_thumb_get_rgb_data (device, item);
-	if (pixels == NULL)
-	{
-	    return NULL;
-	}
+    /*	printf ("hp%d vp%d w%d h%d\n",
+                   pad_x, pad_y, width, height);*/
+    if( item->format == NULL )
+    {
+        g_warning( _( "Unable to retrieve thumbnail (appears to be on iPod, but no "
+                      "image info available): filename: '%s'\n" ),
+                   item->filename );
+        return NULL;
+    }
+    pixels = itdb_thumb_get_rgb_data( device, item );
+    if( pixels == NULL )
+    {
+        return NULL;
+    }
 
-	/* FIXME: this is broken for non-16bpp image formats :-/ */
-	rowstride = get_aligned_width (img_info, sizeof(guint16))*3;
-	pixbuf_full =
-	    gdk_pixbuf_new_from_data (pixels,
-				      GDK_COLORSPACE_RGB,
-				      FALSE, 8,
-				      img_info->width, img_info->height,
-				      rowstride,
-				      (GdkPixbufDestroyNotify)g_free,
-				      NULL);
+    /* FIXME: this is broken for non-16bpp image formats :-/ */
+    rowstride   = get_aligned_width( img_info, sizeof( guint16 ) ) * 3;
+    pixbuf_full = gdk_pixbuf_new_from_data(
+        pixels, GDK_COLORSPACE_RGB, FALSE, 8, img_info->width, img_info->height, rowstride, ( GdkPixbufDestroyNotify )g_free, NULL );
 
-	/* !! do not g_free(pixels) here: it will be freed when doing a
-	 * gdk_pixbuf_unref() on the GdkPixbuf !! */
+    /* !! do not g_free(pixels) here: it will be freed when doing a
+     * gdk_pixbuf_unref() on the GdkPixbuf !! */
 
-	/* Remove padding from the pixmap and/or cut the pixmap to the
-	   right size. */
+    /* Remove padding from the pixmap and/or cut the pixmap to the
+       right size. */
 
-	/* Negative offsets indicate that part of the image was cut
-	   off at the left/top. thumb->width/height include that part
-	   of the image. Positive offsets indicate that part of the
-	   thumbnail are padded in black. thumb->width/height also
-	   include that part of the image -> reduce width and height
-	   by the absolute value of the padding */
-	width = width - abs (pad_x);
-	height = height - abs (pad_y);
-	/* And throw out "negative" padding */
-	if (pad_x < 0)		pad_x = 0;
-	if (pad_y < 0)		pad_y = 0;
-	/* Width/height might still be larger than
-	   img_info->width/height, indicating that part of the image
-	   was cut off at the right/bottom (similar to negative
-	   padding above). Adjust width/height accordingly. */
-	if (pad_x + width > img_info->width)
-	    width = img_info->width - pad_x;
-	if (pad_y + height > img_info->height)
-	    height = img_info->height - pad_y;
+    /* Negative offsets indicate that part of the image was cut
+       off at the left/top. thumb->width/height include that part
+       of the image. Positive offsets indicate that part of the
+       thumbnail are padded in black. thumb->width/height also
+       include that part of the image -> reduce width and height
+       by the absolute value of the padding */
+    width  = width - abs( pad_x );
+    height = height - abs( pad_y );
+    /* And throw out "negative" padding */
+    if( pad_x < 0 )
+        pad_x = 0;
+    if( pad_y < 0 )
+        pad_y = 0;
+    /* Width/height might still be larger than
+       img_info->width/height, indicating that part of the image
+       was cut off at the right/bottom (similar to negative
+       padding above). Adjust width/height accordingly. */
+    if( pad_x + width > img_info->width )
+        width = img_info->width - pad_x;
+    if( pad_y + height > img_info->height )
+        height = img_info->height - pad_y;
 
 #if DEBUG_ARTWORK
- 	printf ("px=%2d py=%2d x=%3d y=%3d\n", pad_x, pad_y, width, height);
+    printf( "px=%2d py=%2d x=%3d y=%3d\n", pad_x, pad_y, width, height );
 #endif
 
-	pixbuf_sub = gdk_pixbuf_new_subpixbuf (pixbuf_full,
-					       pad_x, pad_y,
-					       width, height);
-	pixbuf = gdk_pixbuf_copy (pixbuf_sub);
-	gdk_pixbuf_unref (pixbuf_full);
-	gdk_pixbuf_unref (pixbuf_sub);
+    pixbuf_sub =
+        gdk_pixbuf_new_subpixbuf( pixbuf_full, pad_x, pad_y, width, height );
+    pixbuf = gdk_pixbuf_copy( pixbuf_sub );
+    gdk_pixbuf_unref( pixbuf_full );
+    gdk_pixbuf_unref( pixbuf_sub );
 
-        return pixbuf;
+    return pixbuf;
 }
 #else
-gpointer itdb_thumb_ipod_item_to_pixbuf (Itdb_Device *device,
-                                         Itdb_Thumb_Ipod_Item *item)
+gpointer itdb_thumb_ipod_item_to_pixbuf( Itdb_Device *          device,
+                                         Itdb_Thumb_Ipod_Item * item )
 {
     return NULL;
 }
@@ -915,13 +897,12 @@ gpointer itdb_thumb_ipod_item_to_pixbuf (Itdb_Device *device,
  *
  * Since: 0.7.0
  */
-gpointer itdb_artwork_get_pixbuf (Itdb_Device *device, Itdb_Artwork *artwork,
-                                  gint width, gint height)
+gpointer itdb_artwork_get_pixbuf( Itdb_Device * device, Itdb_Artwork * artwork, gint width, gint height )
 {
-    g_return_val_if_fail (artwork != NULL, NULL);
-    if (artwork->thumbnail == NULL) {
+    g_return_val_if_fail( artwork != NULL, NULL );
+    if( artwork->thumbnail == NULL )
+    {
         return NULL;
     }
-    return itdb_thumb_to_pixbuf_at_size (device, artwork->thumbnail,
-                                         width, height);
+    return itdb_thumb_to_pixbuf_at_size( device, artwork->thumbnail, width, height );
 }

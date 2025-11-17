@@ -28,15 +28,15 @@
 */
 #include <config.h>
 
-#include "itdb_private.h"
-#include "itdb_device.h"
 #include "db-artwork-parser.h"
-#include "db-image-parser.h"
+#include "itdb_device.h"
+#include "itdb_private.h"
 #include <errno.h>
-#include <stdio.h>
-#include <string.h>
+#include <glib.h>
 #include <glib/gi18n-lib.h>
 #include <glib/gstdio.h>
+#include <stdio.h>
+#include <string.h>
 #ifdef HAVE_GDKPIXBUF
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #endif
@@ -91,24 +91,20 @@
    saved (itdb_device_write_sysinfo() is called).
 */
 
-static Itdb_PhotoDB *itdb_photodb_new (void);
+static Itdb_PhotoDB * itdb_photodb_new( void );
 
 /* Set @error with standard error message */
-static void error_no_photos_dir (const gchar *mp, GError **error)
+static void           error_no_photos_dir( const gchar * mp, GError ** error )
 {
-    gchar *str;
+    gchar * str;
 
-    g_return_if_fail (mp);
+    g_return_if_fail( mp );
 
-    if (error)
+    if( error )
     {
-	str = g_build_filename (mp, "iPod_Control", "Photos", NULL);
-	g_set_error (error,
-		     ITDB_FILE_ERROR,
-		     ITDB_FILE_ERROR_NOTFOUND,
-		     _("Photos directory not found: '%s' (or similar)."),
-		     str);
-	g_free (str);
+        str = g_build_filename( mp, "iPod_Control", "Photos", NULL );
+        g_set_error( error, ITDB_FILE_ERROR, ITDB_FILE_ERROR_NOTFOUND, _( "Photos directory not found: '%s' (or similar)." ), str );
+        g_free( str );
     }
 }
 
@@ -124,24 +120,24 @@ static void error_no_photos_dir (const gchar *mp, GError **error)
  *
  * Since: 0.4.0
  */
-gchar *itdb_get_photos_dir (const gchar *mountpoint)
-{
-    gchar *p_ipod[] = {"Photos", NULL};
-    /* Use an array with all possibilities, so further extension will
-       be easy */
-    gchar **paths[] = {p_ipod, NULL};
-    gchar ***ptr;
-    gchar *result = NULL;
-
-    g_return_val_if_fail (mountpoint, NULL);
-
-    for (ptr=paths; *ptr && !result; ++ptr)
-    {
-        g_free (result);
-	result = itdb_resolve_path (mountpoint, (const gchar **)*ptr);
-    }
-    return result;
-}
+// gchar * itdb_get_photos_dir( const gchar * mountpoint )
+// {
+//     gchar *   p_ipod[] = { "Photos", NULL };
+//     /* Use an array with all possibilities, so further extension will
+//        be easy */
+//     gchar **  paths[]  = { p_ipod, NULL };
+//     gchar *** ptr;
+//     gchar *   result = NULL;
+//
+//     g_return_val_if_fail( mountpoint, NULL );
+//
+//     for( ptr = paths; *ptr && !result; ++ptr )
+//     {
+//         g_free( result );
+//         result = itdb_resolve_path( mountpoint, ( const gchar ** )*ptr );
+//     }
+//     return result;
+// }
 
 /**
  * itdb_get_photodb_path:
@@ -154,18 +150,18 @@ gchar *itdb_get_photos_dir (const gchar *mountpoint)
  *
  * Since: 0.4.0
  */
-gchar *itdb_get_photodb_path (const gchar *mountpoint)
+gchar * itdb_get_photodb_path( const gchar * mountpoint )
 {
-    gchar *photo_dir, *path=NULL;
+    gchar *photo_dir, *path = NULL;
 
-    g_return_val_if_fail (mountpoint, NULL);
+    g_return_val_if_fail( mountpoint, NULL );
 
-    photo_dir = itdb_get_photos_dir (mountpoint);
+    photo_dir = itdb_get_photos_dir( mountpoint );
 
-    if (photo_dir)
+    if( photo_dir )
     {
-	path = itdb_get_path (photo_dir, "Photo Database");
-	g_free (photo_dir);
+        path = itdb_get_path( photo_dir, "Photo Database" );
+        g_free( photo_dir );
     }
 
     return path;
@@ -183,22 +179,22 @@ gchar *itdb_get_photodb_path (const gchar *mountpoint)
  *
  * Since: 0.4.0
  */
-gchar *itdb_get_photos_thumb_dir (const gchar *mountpoint)
+gchar * itdb_get_photos_thumb_dir( const gchar * mountpoint )
 {
-    gchar *control_dir;
-    gchar *result = NULL;
-    gchar *dir = "Thumbs";
+    gchar * control_dir;
+    gchar * result = NULL;
+    gchar * dir    = "Thumbs";
 
-    g_return_val_if_fail (mountpoint, NULL);
-    g_return_val_if_fail (dir, NULL);
+    g_return_val_if_fail( mountpoint, NULL );
+    g_return_val_if_fail( dir, NULL );
 
-    control_dir = itdb_get_photos_dir (mountpoint);
-    if (control_dir)
+    control_dir = itdb_get_photos_dir( mountpoint );
+    if( control_dir )
     {
-	const gchar *p_dir[] = {NULL, NULL};
-	p_dir[0] = dir;
-	result = itdb_resolve_path (control_dir, p_dir);
-	g_free (control_dir);
+        const gchar * p_dir[] = { NULL, NULL };
+        p_dir[ 0 ]            = dir;
+        result                = itdb_resolve_path( control_dir, p_dir );
+        g_free( control_dir );
     }
     return result;
 }
@@ -214,30 +210,30 @@ gchar *itdb_get_photos_thumb_dir (const gchar *mountpoint)
  *
  * Since: 0.4.0
  */
-Itdb_PhotoDB *itdb_photodb_parse (const gchar *mp, GError **error)
+Itdb_PhotoDB * itdb_photodb_parse( const gchar * mp, GError ** error )
 {
-    gchar *photos_dir;
-    Itdb_PhotoDB *photodb = NULL;
+    gchar *        photos_dir;
+    Itdb_PhotoDB * photodb = NULL;
 
-    photos_dir = itdb_get_photos_dir (mp);
+    photos_dir             = itdb_get_photos_dir( mp );
 
-    if (!photos_dir)
+    if( !photos_dir )
     {
-	error_no_photos_dir (mp, error);
-	return NULL;
+        error_no_photos_dir( mp, error );
+        return NULL;
     }
-    g_free (photos_dir);
+    g_free( photos_dir );
 
-    photodb = itdb_photodb_new ();
-    itdb_device_set_mountpoint (photodb->device, mp);
-    ipod_parse_photo_db (photodb);
+    photodb = itdb_photodb_new();
+    itdb_device_set_mountpoint( photodb->device, mp );
+    ipod_parse_photo_db( photodb );
 
     /* if photodb is empty, create a valid photodb including the main
        Photo Library album */
-    if (!photodb->photos && !photodb->photoalbums)
+    if( !photodb->photos && !photodb->photoalbums )
     {
-	itdb_photodb_free (photodb);
-	photodb = itdb_photodb_create (mp);
+        itdb_photodb_free( photodb );
+        photodb = itdb_photodb_create( mp );
     }
 
     return photodb;
@@ -256,29 +252,28 @@ Itdb_PhotoDB *itdb_photodb_parse (const gchar *mp, GError **error)
  *
  * Since: 0.4.2
  */
-Itdb_PhotoDB *itdb_photodb_create (const gchar *mountpoint)
+Itdb_PhotoDB * itdb_photodb_create( const gchar * mountpoint )
 {
-    Itdb_PhotoDB *photodb = itdb_photodb_new ();
-    Itdb_PhotoAlbum *album;
+    Itdb_PhotoDB *    photodb = itdb_photodb_new();
+    Itdb_PhotoAlbum * album;
 
-    album = itdb_photodb_photoalbum_create (photodb, _("Photo Library"), -1);
+    album             = itdb_photodb_photoalbum_create( photodb, _( "Photo Library" ), -1 );
     album->album_type = 1; /* Photo Library */
 
-    if (mountpoint)
+    if( mountpoint )
     {
-	itdb_device_set_mountpoint (photodb->device, mountpoint);
+        itdb_device_set_mountpoint( photodb->device, mountpoint );
     }
 
     return photodb;
 }
 
-
-static Itdb_PhotoDB *itdb_photodb_new (void)
+static Itdb_PhotoDB * itdb_photodb_new( void )
 {
-    Itdb_PhotoDB *photodb;
+    Itdb_PhotoDB * photodb;
 
-    photodb = g_new0 (Itdb_PhotoDB, 1);
-    photodb->device = itdb_device_new ();
+    photodb         = g_new0( Itdb_PhotoDB, 1 );
+    photodb->device = itdb_device_new();
 
     return photodb;
 }
@@ -291,48 +286,44 @@ static Itdb_PhotoDB *itdb_photodb_new (void)
  *
  * Since: 0.4.0
  */
-void itdb_photodb_free (Itdb_PhotoDB *photodb)
+void itdb_photodb_free( Itdb_PhotoDB * photodb )
 {
-	if (photodb)
-	{
-		g_list_foreach (photodb->photoalbums,
-				(GFunc)(itdb_photodb_photoalbum_free), NULL);
-		g_list_free (photodb->photoalbums);
-		g_list_foreach (photodb->photos,
-				(GFunc)(itdb_artwork_free), NULL);
-		g_list_free (photodb->photos);
-		itdb_device_free (photodb->device);
+    if( photodb )
+    {
+        g_list_foreach( photodb->photoalbums, ( GFunc )( itdb_photodb_photoalbum_free ), NULL );
+        g_list_free( photodb->photoalbums );
+        g_list_foreach( photodb->photos, ( GFunc )( itdb_artwork_free ), NULL );
+        g_list_free( photodb->photos );
+        itdb_device_free( photodb->device );
 
-		if (photodb->userdata && photodb->userdata_destroy)
-		    (*photodb->userdata_destroy) (photodb->userdata);
+        if( photodb->userdata && photodb->userdata_destroy )
+            ( *photodb->userdata_destroy )( photodb->userdata );
 
-		g_free (photodb);
-	}
+        g_free( photodb );
+    }
 }
 
-
-
-
-G_GNUC_INTERNAL gint itdb_get_max_photo_id ( Itdb_PhotoDB *db )
+G_GNUC_INTERNAL gint itdb_get_max_photo_id( Itdb_PhotoDB * db )
 {
-	gint max_seen_id = 0;
-	GList *it;
+    gint    max_seen_id = 0;
+    GList * it;
 
-	for (it = db->photos; it != NULL; it = it->next) {
-		Itdb_Artwork *artwork;
+    for( it = db->photos; it != NULL; it = it->next )
+    {
+        Itdb_Artwork * artwork;
 
-		artwork = (Itdb_Artwork *)it->data;
-		if( artwork->id > max_seen_id )
-			max_seen_id = artwork->id;
-	}
-        for (it = db->photoalbums; it != NULL; it = it->next) {
-		Itdb_PhotoAlbum *album;
-		album = (Itdb_PhotoAlbum *)it->data;
-		if ( album->album_id > max_seen_id )
-			max_seen_id = album->album_id;
-		
-	}
-	return max_seen_id;
+        artwork = ( Itdb_Artwork * )it->data;
+        if( artwork->id > max_seen_id )
+            max_seen_id = artwork->id;
+    }
+    for( it = db->photoalbums; it != NULL; it = it->next )
+    {
+        Itdb_PhotoAlbum * album;
+        album = ( Itdb_PhotoAlbum * )it->data;
+        if( album->album_id > max_seen_id )
+            max_seen_id = album->album_id;
+    }
+    return max_seen_id;
 }
 
 /**
@@ -341,135 +332,127 @@ G_GNUC_INTERNAL gint itdb_get_max_photo_id ( Itdb_PhotoDB *db )
  *
  * Frees the memory used by @album
  */
-void itdb_photodb_photoalbum_free (Itdb_PhotoAlbum *album)
+void itdb_photodb_photoalbum_free( Itdb_PhotoAlbum * album )
 {
-    if (album)
+    if( album )
     {
-	album->photodb = NULL;
-	g_free (album->name);
-	g_list_free (album->members);
+        album->photodb = NULL;
+        g_free( album->name );
+        g_list_free( album->members );
 
-	if (album->userdata && album->userdata_destroy)
-	    (*album->userdata_destroy) (album->userdata);
+        if( album->userdata && album->userdata_destroy )
+            ( *album->userdata_destroy )( album->userdata );
 
-	g_free (album);
+        g_free( album );
     }
 }
 
-
 /* called by itdb_photodb_add_photo() and
    itdb_photodb_add_photo_from_data() */
-static Itdb_Artwork *itdb_photodb_add_photo_internal (Itdb_PhotoDB *db,
-						      const gchar *filename,
-						      const guchar *image_data,
-						      gsize image_data_len,
-						      gpointer pixbuf,
-						      gint position,
-						      gint rotation,
-						      GError **error)
+static Itdb_Artwork *
+itdb_photodb_add_photo_internal( Itdb_PhotoDB * db, const gchar * filename, const guchar * image_data, gsize image_data_len, gpointer pixbuf, gint position, gint rotation, GError ** error )
 {
 #ifdef HAVE_GDKPIXBUF
-    gboolean result=FALSE;
-    Itdb_Artwork *artwork;
-    Itdb_PhotoAlbum *album;
+    gboolean          result = FALSE;
+    Itdb_Artwork *    artwork;
+    Itdb_PhotoAlbum * album;
 
-    g_return_val_if_fail (db, NULL);
-    g_return_val_if_fail (db->device, NULL);
-    g_return_val_if_fail (filename || image_data, NULL);
-    g_return_val_if_fail (!(image_data && (image_data_len == 0)), NULL);
-    g_return_val_if_fail (!(pixbuf && (!GDK_IS_PIXBUF (pixbuf))), NULL);
+    g_return_val_if_fail( db, NULL );
+    g_return_val_if_fail( db->device, NULL );
+    g_return_val_if_fail( filename || image_data, NULL );
+    g_return_val_if_fail( !( image_data && ( image_data_len == 0 ) ), NULL );
+    g_return_val_if_fail( !( pixbuf && ( !GDK_IS_PIXBUF( pixbuf ) ) ), NULL );
 
-    if (!itdb_device_supports_photo (db->device))
+    if( !itdb_device_supports_photo( db->device ) )
     {
-	const Itdb_IpodInfo *ipodinfo = itdb_device_get_ipod_info (db->device);
-	const gchar *model, *generation;
+        const Itdb_IpodInfo * ipodinfo = itdb_device_get_ipod_info( db->device );
+        const gchar *         model, *generation;
 
-	if (!ipodinfo)
-	{
-	    g_set_error (error, 0, -1,
-			 _("You need to specify the iPod model used before photos can be added."));
-	    return NULL;
-	    /* For information: The model is set by calling the rather
-	       unintuitive function itdb_device_set_sysinfo as
-	       follows:
+        if( !ipodinfo )
+        {
+            g_set_error( error, 0, -1, _( "You need to specify the iPod model used before photos can "
+                                          "be added." ) );
+            return NULL;
+            /* For information: The model is set by calling the rather
+               unintuitive function itdb_device_set_sysinfo as
+               follows:
 
-	       itdb_device_set_sysinfo (db->device, "ModelNumStr", model);
+               itdb_device_set_sysinfo (db->device, "ModelNumStr", model);
 
-	       For example, "MA450" would stand for an 80 GB 6th
-	       generation iPod Video. See itdb_device.c for a list of
-	       supported models.
+               For example, "MA450" would stand for an 80 GB 6th
+               generation iPod Video. See itdb_device.c for a list of
+               supported models.
 
-	       This information will be written to the iPod when the
-	       PhotoDB is saved (itdb_device_write_sysinfo() is called).
-	    */
-	}
+               This information will be written to the iPod when the
+               PhotoDB is saved (itdb_device_write_sysinfo() is called).
+            */
+        }
 
-	model = itdb_info_get_ipod_model_name_string (ipodinfo->ipod_model);
-	generation = itdb_info_get_ipod_generation_string (ipodinfo->ipod_generation);
-	g_return_val_if_fail (model && generation, NULL);
-	g_set_error (error, 0, -1,
-		     _("Your iPod does not seem to support photos. Maybe you need to specify the correct iPod model number? It is currently set to 'x%s' (%s/%s)."),
-		     ipodinfo->model_number, generation, model);
-	return NULL;
+        model = itdb_info_get_ipod_model_name_string( ipodinfo->ipod_model );
+        generation =
+            itdb_info_get_ipod_generation_string( ipodinfo->ipod_generation );
+        g_return_val_if_fail( model && generation, NULL );
+        g_set_error( error, 0, -1, _( "Your iPod does not seem to support photos. Maybe you need "
+                                      "to specify the correct iPod model number? It is currently "
+                                      "set to 'x%s' (%s/%s)." ),
+                     ipodinfo->model_number,
+                     generation,
+                     model );
+        return NULL;
     }
 
     /* check if filename is valid */
-    if (filename)
+    if( filename )
     {
-	struct stat statbuf;
-	if (g_stat  (filename, &statbuf) != 0)
-	{
-	    g_set_error (error, 0, -1,
-			 _("Could not access file '%s'. Photo not added."),
-			 filename);
-	    return NULL;
-	}
+        struct stat statbuf;
+        if( g_stat( filename, &statbuf ) != 0 )
+        {
+            g_set_error( error, 0, -1, _( "Could not access file '%s'. Photo not added." ), filename );
+            return NULL;
+        }
     }
 
-    artwork = itdb_artwork_new ();
+    artwork = itdb_artwork_new();
 
-    if (filename)
+    if( filename )
     {
-        result = itdb_artwork_set_thumbnail (artwork, filename,
-                                             rotation, error);
+        result = itdb_artwork_set_thumbnail( artwork, filename, rotation, error );
     }
-    if (image_data)
+    if( image_data )
     {
-        result = itdb_artwork_set_thumbnail_from_data (artwork, image_data,
-                                                       image_data_len,
-                                                       rotation, error);
+        result = itdb_artwork_set_thumbnail_from_data(
+            artwork, image_data, image_data_len, rotation, error );
     }
-    if (pixbuf) 
+    if( pixbuf )
     {
-        result = itdb_artwork_set_thumbnail_from_pixbuf (artwork, pixbuf,
-                                                         rotation, error);
+        result = itdb_artwork_set_thumbnail_from_pixbuf( artwork, pixbuf, rotation, error );
     }
 
-    if (result != TRUE)
+    if( result != TRUE )
     {
-	itdb_artwork_free (artwork);
-	g_set_error (error, 0, -1,
-		     _("Unexpected error in itdb_photodb_add_photo_internal() while adding photo, please report."));
-	return NULL;
+        itdb_artwork_free( artwork );
+        g_set_error( error, 0, -1, _( "Unexpected error in itdb_photodb_add_photo_internal() while "
+                                      "adding photo, please report." ) );
+        return NULL;
     }
 
     /* Add artwork to the list of photos */
     /* (it would be sufficient to append to the end) */
-    db->photos = g_list_insert (db->photos, artwork, position);
+    db->photos = g_list_insert( db->photos, artwork, position );
 
     /* Add artwork to the first album */
-    album = itdb_photodb_photoalbum_by_name (db, NULL);
-    if (!album)
+    album      = itdb_photodb_photoalbum_by_name( db, NULL );
+    if( !album )
     {
-	album = itdb_photodb_photoalbum_create (db, _("Photo Library"), -1);
-	album->album_type = 1; /* Photo Library */
+        album             = itdb_photodb_photoalbum_create( db, _( "Photo Library" ), -1 );
+        album->album_type = 1; /* Photo Library */
     }
-    itdb_photodb_photoalbum_add_photo (db, album, artwork, position);
+    itdb_photodb_photoalbum_add_photo( db, album, artwork, position );
 
     return artwork;
 #else
-    g_set_error (error, 0, -1,
-		 _("Library compiled without gdk-pixbuf support. Picture support is disabled."));
+    g_set_error( error, 0, -1, _( "Library compiled without gdk-pixbuf support. Picture support "
+                                  "is disabled." ) );
     return NULL;
 #endif
 }
@@ -496,17 +479,12 @@ static Itdb_Artwork *itdb_photodb_add_photo_internal (Itdb_PhotoDB *db,
  *
  * Since: 0.4.0
  */
-Itdb_Artwork *itdb_photodb_add_photo (Itdb_PhotoDB *db,
-				      const gchar *filename,
-				      gint position,
-				      gint rotation,
-				      GError **error)
+Itdb_Artwork * itdb_photodb_add_photo( Itdb_PhotoDB * db, const gchar * filename, gint position, gint rotation, GError ** error )
 {
-    g_return_val_if_fail (db, FALSE);
-    g_return_val_if_fail (filename, FALSE);
+    g_return_val_if_fail( db, FALSE );
+    g_return_val_if_fail( filename, FALSE );
 
-    return itdb_photodb_add_photo_internal (db, filename, NULL, 0, NULL,
-					    position, rotation, error);
+    return itdb_photodb_add_photo_internal( db, filename, NULL, 0, NULL, position, rotation, error );
 }
 
 /**
@@ -533,19 +511,17 @@ Itdb_Artwork *itdb_photodb_add_photo (Itdb_PhotoDB *db,
  *
  * Since: 0.4.0
  */
-Itdb_Artwork *itdb_photodb_add_photo_from_data (Itdb_PhotoDB *db,
-						const guchar *image_data,
-						gsize image_data_len,
-						gint position,
-						gint rotation,
-						GError **error)
+Itdb_Artwork * itdb_photodb_add_photo_from_data( Itdb_PhotoDB * db,
+                                                 const guchar * image_data,
+                                                 gsize          image_data_len,
+                                                 gint           position,
+                                                 gint           rotation,
+                                                 GError **      error )
 {
-    g_return_val_if_fail (db, FALSE);
-    g_return_val_if_fail (image_data, FALSE);
+    g_return_val_if_fail( db, FALSE );
+    g_return_val_if_fail( image_data, FALSE );
 
-    return itdb_photodb_add_photo_internal (db, NULL, 
-					    image_data, image_data_len,
-					    NULL, position, rotation, error);
+    return itdb_photodb_add_photo_internal( db, NULL, image_data, image_data_len, NULL, position, rotation, error );
 }
 
 /**
@@ -570,17 +546,16 @@ Itdb_Artwork *itdb_photodb_add_photo_from_data (Itdb_PhotoDB *db,
  *
  * Since: 0.5.0
  */
-Itdb_Artwork *itdb_photodb_add_photo_from_pixbuf (Itdb_PhotoDB *db,
-						  gpointer pixbuf,
-						  gint position,
-						  gint rotation,
-						  GError **error)
+Itdb_Artwork * itdb_photodb_add_photo_from_pixbuf( Itdb_PhotoDB * db,
+                                                   gpointer       pixbuf,
+                                                   gint           position,
+                                                   gint           rotation,
+                                                   GError **      error )
 {
-    g_return_val_if_fail (db, FALSE);
-    g_return_val_if_fail (pixbuf, FALSE);
+    g_return_val_if_fail( db, FALSE );
+    g_return_val_if_fail( pixbuf, FALSE );
 
-    return itdb_photodb_add_photo_internal (db, NULL, NULL, 0, pixbuf,
-					    position, rotation, error);
+    return itdb_photodb_add_photo_internal( db, NULL, NULL, 0, pixbuf, position, rotation, error );
 }
 
 /**
@@ -603,33 +578,31 @@ Itdb_Artwork *itdb_photodb_add_photo_from_pixbuf (Itdb_PhotoDB *db,
  *
  * Since: 0.4.0
  */
-void itdb_photodb_remove_photo (Itdb_PhotoDB *db,
-				Itdb_PhotoAlbum *album,
-				Itdb_Artwork *photo)
+void itdb_photodb_remove_photo( Itdb_PhotoDB * db, Itdb_PhotoAlbum * album, Itdb_Artwork * photo )
 {
-    GList *it;
+    GList * it;
 
-    g_return_if_fail (db);
+    g_return_if_fail( db );
 
     /* If album==NULL, or album is the master album, remove from all
      * albums */
-    if ((album == NULL) || (album == g_list_nth_data (db->photoalbums, 0)))
+    if( ( album == NULL ) || ( album == g_list_nth_data( db->photoalbums, 0 ) ) )
     {
         /* Remove the photo from any albums containing it */
-        for (it = db->photoalbums; it != NULL; it = it->next)
-	{
-            Itdb_PhotoAlbum *_album = it->data;
-            _album->members = g_list_remove_all (_album->members, photo);
+        for( it = db->photoalbums; it != NULL; it = it->next )
+        {
+            Itdb_PhotoAlbum * _album = it->data;
+            _album->members          = g_list_remove_all( _album->members, photo );
         }
         /* Remove the photo from the image list */
-	db->photos = g_list_remove (db->photos, photo);
-	/* Free the photo */
-	itdb_artwork_free (photo);
+        db->photos = g_list_remove( db->photos, photo );
+        /* Free the photo */
+        itdb_artwork_free( photo );
     }
     /* If album is specified, only remove it from that album */
     else
     {
-        album->members = g_list_remove (album->members, photo);
+        album->members = g_list_remove( album->members, photo );
     }
 }
 
@@ -647,21 +620,23 @@ void itdb_photodb_remove_photo (Itdb_PhotoDB *db,
  *
  * Since: 0.4.2
  */
-Itdb_PhotoAlbum *itdb_photodb_photoalbum_by_name (Itdb_PhotoDB *db, const gchar *albumname)
+Itdb_PhotoAlbum * itdb_photodb_photoalbum_by_name( Itdb_PhotoDB * db,
+                                                   const gchar *  albumname )
 {
-	GList *it;
+    GList * it;
 
-	if( albumname == NULL )
-	    return g_list_nth_data (db->photoalbums, 0);
+    if( albumname == NULL )
+        return g_list_nth_data( db->photoalbums, 0 );
 
-	for (it = db->photoalbums; it != NULL; it = it->next) {
-		Itdb_PhotoAlbum *album;
+    for( it = db->photoalbums; it != NULL; it = it->next )
+    {
+        Itdb_PhotoAlbum * album;
 
-		album = (Itdb_PhotoAlbum *)it->data;
-		if( strcmp(album->name, albumname) == 0 )
-			return album;
-	}
-	return NULL;
+        album = ( Itdb_PhotoAlbum * )it->data;
+        if( strcmp( album->name, albumname ) == 0 )
+            return album;
+    }
+    return NULL;
 }
 
 /**
@@ -681,31 +656,29 @@ Itdb_PhotoAlbum *itdb_photodb_photoalbum_by_name (Itdb_PhotoDB *db, const gchar 
  *
  * Since: 0.4.2
  */
-void itdb_photodb_photoalbum_remove (Itdb_PhotoDB *db,
-				     Itdb_PhotoAlbum *album,
-				     gboolean remove_pics)
+void itdb_photodb_photoalbum_remove( Itdb_PhotoDB * db, Itdb_PhotoAlbum * album, gboolean remove_pics )
 {
-        g_return_if_fail (album);
-        g_return_if_fail (album->photodb);
-        g_return_if_fail (db == NULL || album->photodb == db);
+    g_return_if_fail( album );
+    g_return_if_fail( album->photodb );
+    g_return_if_fail( db == NULL || album->photodb == db );
 
-        /* if remove_pics, iterate over the photos within that album
-	 * and remove them from the database */
-        if (remove_pics)
-	{
-	    /* we can't iterate over album->members because
-	       itdb_photodb_remove_photo() modifies album->members in
-	       a not easily predicable way (e.g. @photo may exist in the
-	       album several times). Therefore we remove photos until
-	       album->members is empty. */
-	    while (album->members)
-	    {
-		Itdb_Artwork *photo = album->members->data;
-		itdb_photodb_remove_photo (album->photodb, NULL, photo);
-	    }
+    /* if remove_pics, iterate over the photos within that album
+     * and remove them from the database */
+    if( remove_pics )
+    {
+        /* we can't iterate over album->members because
+           itdb_photodb_remove_photo() modifies album->members in
+           a not easily predicable way (e.g. @photo may exist in the
+           album several times). Therefore we remove photos until
+           album->members is empty. */
+        while( album->members )
+        {
+            Itdb_Artwork * photo = album->members->data;
+            itdb_photodb_remove_photo( album->photodb, NULL, photo );
         }
-	itdb_photodb_photoalbum_unlink (album);
-	itdb_photodb_photoalbum_free (album);
+    }
+    itdb_photodb_photoalbum_unlink( album );
+    itdb_photodb_photoalbum_free( album );
 }
 
 /**
@@ -716,13 +689,14 @@ void itdb_photodb_photoalbum_remove (Itdb_PhotoDB *db,
  * memory.
  * @album->photodb is set to NULL.
  */
-void itdb_photodb_photoalbum_unlink (Itdb_PhotoAlbum *album)
+void itdb_photodb_photoalbum_unlink( Itdb_PhotoAlbum * album )
 {
-	g_return_if_fail (album);
-	g_return_if_fail (album->photodb);
+    g_return_if_fail( album );
+    g_return_if_fail( album->photodb );
 
-	album->photodb->photoalbums = g_list_remove (album->photodb->photoalbums, album);
-	album->photodb = NULL;
+    album->photodb->photoalbums =
+        g_list_remove( album->photodb->photoalbums, album );
+    album->photodb = NULL;
 }
 
 /**
@@ -742,16 +716,13 @@ void itdb_photodb_photoalbum_unlink (Itdb_PhotoAlbum *album)
  *
  * Since: 0.4.2
  */
-void itdb_photodb_photoalbum_add_photo (Itdb_PhotoDB *db,
-					Itdb_PhotoAlbum *album,
-					Itdb_Artwork *photo,
-					gint position)
+void itdb_photodb_photoalbum_add_photo( Itdb_PhotoDB * db, Itdb_PhotoAlbum * album, Itdb_Artwork * photo, gint position )
 {
-    g_return_if_fail (db);
-    g_return_if_fail (album);
-    g_return_if_fail (photo);
+    g_return_if_fail( db );
+    g_return_if_fail( album );
+    g_return_if_fail( photo );
 
-    album->members = g_list_insert (album->members, photo, position);
+    album->members = g_list_insert( album->members, photo, position );
 }
 
 /**
@@ -767,20 +738,20 @@ void itdb_photodb_photoalbum_add_photo (Itdb_PhotoDB *db,
  *
  * Since: 0.4.2
  */
-Itdb_PhotoAlbum *itdb_photodb_photoalbum_create (Itdb_PhotoDB *db,
-						 const gchar *albumname,
-						 gint pos)
+Itdb_PhotoAlbum * itdb_photodb_photoalbum_create( Itdb_PhotoDB * db,
+                                                  const gchar *  albumname,
+                                                  gint           pos )
 {
-	Itdb_PhotoAlbum *album;
+    Itdb_PhotoAlbum * album;
 
-	g_return_val_if_fail (db, NULL);
-	g_return_val_if_fail (albumname, NULL);
+    g_return_val_if_fail( db, NULL );
+    g_return_val_if_fail( albumname, NULL );
 
-	album = itdb_photodb_photoalbum_new (albumname);
-	g_return_val_if_fail (album, NULL);
+    album = itdb_photodb_photoalbum_new( albumname );
+    g_return_val_if_fail( album, NULL );
 
-	itdb_photodb_photoalbum_add(db, album, pos);
-	return album;
+    itdb_photodb_photoalbum_add( db, album, pos );
+    return album;
 }
 
 /**
@@ -792,17 +763,17 @@ Itdb_PhotoAlbum *itdb_photodb_photoalbum_create (Itdb_PhotoDB *db,
  * Returns: the new #Itdb_PhotoAlbum, free it with
  * itdb_photodb_photoalbum_free () when no longer needed
  */
-Itdb_PhotoAlbum *itdb_photodb_photoalbum_new (const gchar *albumname)
+Itdb_PhotoAlbum * itdb_photodb_photoalbum_new( const gchar * albumname )
 {
-	Itdb_PhotoAlbum *album;
+    Itdb_PhotoAlbum * album;
 
-	g_return_val_if_fail (albumname, NULL);
+    g_return_val_if_fail( albumname, NULL );
 
-	album = g_new0 (Itdb_PhotoAlbum, 1);
-	album->album_type = 2; /* normal album, set to 1 for Photo Library */
-	album->name = g_strdup(albumname);
+    album             = g_new0( Itdb_PhotoAlbum, 1 );
+    album->album_type = 2; /* normal album, set to 1 for Photo Library */
+    album->name       = g_strdup( albumname );
 
-	return album;
+    return album;
 }
 
 /**
@@ -815,10 +786,10 @@ Itdb_PhotoAlbum *itdb_photodb_photoalbum_new (const gchar *albumname)
  * is -1).The @ib gets ownership of the @album and will take care of
  * freeing the memory it uses when it's no longer necessary.
  */
-void itdb_photodb_photoalbum_add (Itdb_PhotoDB *db, Itdb_PhotoAlbum *album, gint pos)
+void itdb_photodb_photoalbum_add( Itdb_PhotoDB * db, Itdb_PhotoAlbum * album, gint pos )
 {
-	album->photodb = db;
-	db->photoalbums = g_list_insert (db->photoalbums, album, pos);
+    album->photodb  = db;
+    db->photoalbums = g_list_insert( db->photoalbums, album, pos );
 }
 
 /**
@@ -835,57 +806,57 @@ void itdb_photodb_photoalbum_add (Itdb_PhotoDB *db, Itdb_PhotoAlbum *album, gint
  *
  * Since: 0.4.0
  */
-gboolean itdb_photodb_write (Itdb_PhotoDB *photodb, GError **error)
+gboolean itdb_photodb_write( Itdb_PhotoDB * photodb, GError ** error )
 {
-    gint result;
-    GList *gl;
-    gint32 id, prev_id;
+    gint    result;
+    GList * gl;
+    gint32  id, prev_id;
 
-    g_return_val_if_fail (photodb, FALSE);
-    g_return_val_if_fail (photodb->device, FALSE);
+    g_return_val_if_fail( photodb, FALSE );
+    g_return_val_if_fail( photodb->device, FALSE );
 
-    if (photodb->device->byte_order == 0)
-	itdb_device_autodetect_endianess (photodb->device);
+    if( photodb->device->byte_order == 0 )
+        itdb_device_autodetect_endianess( photodb->device );
 
     /* set up photo_ids */
     id = 0x40;
-    for (gl=photodb->photos; gl; gl=gl->next)
+    for( gl = photodb->photos; gl; gl = gl->next )
     {
-	Itdb_Artwork *photo = gl->data;
-	g_return_val_if_fail (photo, FALSE);
-	photo->id = id;
-	++id;
+        Itdb_Artwork * photo = gl->data;
+        g_return_val_if_fail( photo, FALSE );
+        photo->id = id;
+        ++id;
     }
     /* set up album_ids -- this is how my iPod Nano does it... */
     prev_id = 0x64;
-    id = prev_id + g_list_length (photodb->photos);
-    for (gl=photodb->photoalbums; gl; gl=gl->next)
+    id      = prev_id + g_list_length( photodb->photos );
+    for( gl = photodb->photoalbums; gl; gl = gl->next )
     {
-	Itdb_PhotoAlbum *album = gl->data;
-	g_return_val_if_fail (album, FALSE);
-	album->album_id = id;
-	album->prev_album_id = prev_id;
-	++id;
-	++prev_id;
-	if (gl != photodb->photoalbums)
-	{   /* except for the first album */
-	    prev_id += g_list_length (album->members);
-	}
+        Itdb_PhotoAlbum * album = gl->data;
+        g_return_val_if_fail( album, FALSE );
+        album->album_id      = id;
+        album->prev_album_id = prev_id;
+        ++id;
+        ++prev_id;
+        if( gl != photodb->photoalbums )
+        { /* except for the first album */
+            prev_id += g_list_length( album->members );
+        }
     }
 
-    result = ipod_write_photo_db (photodb);
+    result = ipod_write_photo_db( photodb );
 
     /* Write SysInfo file if it has changed */
-    if (!error || !(*error))
+    if( !error || !( *error ) )
     {
-	if (photodb->device->sysinfo_changed)
-	{
-	    itdb_device_write_sysinfo (photodb->device, error);
-	}
+        if( photodb->device->sysinfo_changed )
+        {
+            itdb_device_write_sysinfo( photodb->device, error );
+        }
     }
 
-    if (result == -1)
-	return FALSE;
+    if( result == -1 )
+        return FALSE;
     else
-	return TRUE;
+        return TRUE;
 }

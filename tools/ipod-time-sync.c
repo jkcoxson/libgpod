@@ -26,19 +26,18 @@
 #include <stdlib.h>
 
 #include <glib.h>
-#include <glib/gi18n.h>
 
-extern void sync_time (const char *dev, struct tm *tm);
+extern void sync_time( const char * dev, struct tm * tm );
 
-int
-main (int argc, char **argv)
+int         main( int argc, char ** argv )
 {
-    if (argc < 2) {
-        g_print (_("usage: %s <device> [timezone]\n"), g_basename (argv[0]));
-	return 1;
+    if( argc < 2 )
+    {
+        g_print( _( "usage: %s <device> [timezone]\n" ), g_basename( argv[ 0 ] ) );
+        return 1;
     }
 
-    sync_time (argv[1], NULL);
+    sync_time( argv[ 1 ], NULL );
 
     return 0;
 }

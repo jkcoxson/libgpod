@@ -30,9 +30,9 @@
 #include <config.h>
 
 #include "itdb_device.h"
+#include <glib.h>
 #include <stdio.h>
 #include <string.h>
-#include <glib/gi18n-lib.h>
 
 /**
  * itdb_chapterdata_new:
@@ -44,9 +44,9 @@
  *
  * Since: 0.7.0
  */
-Itdb_Chapterdata *itdb_chapterdata_new (void)
+Itdb_Chapterdata * itdb_chapterdata_new( void )
 {
-    Itdb_Chapterdata *chapterdata = g_new0 (Itdb_Chapterdata, 1);
+    Itdb_Chapterdata * chapterdata = g_new0( Itdb_Chapterdata, 1 );
     return chapterdata;
 }
 
@@ -58,34 +58,34 @@ Itdb_Chapterdata *itdb_chapterdata_new (void)
  *
  * Since: 0.7.0
  */
-void itdb_chapterdata_free (Itdb_Chapterdata *chapterdata)
+void itdb_chapterdata_free( Itdb_Chapterdata * chapterdata )
 {
-    g_return_if_fail (chapterdata);
-    itdb_chapterdata_remove_chapters (chapterdata);
-    g_free (chapterdata);
+    g_return_if_fail( chapterdata );
+    itdb_chapterdata_remove_chapters( chapterdata );
+    g_free( chapterdata );
 }
 
-static GList *dup_chapters (GList *chapters)
+static GList * dup_chapters( GList * chapters )
 {
-    GList *it;
-    GList *result;
+    GList * it;
+    GList * result;
 
-    g_return_val_if_fail (chapters, NULL);
+    g_return_val_if_fail( chapters, NULL );
     result = NULL;
-    for (it = chapters; it != NULL; it = it->next)
+    for( it = chapters; it != NULL; it = it->next )
     {
-	Itdb_Chapter *new_chapter;
-	Itdb_Chapter *chapter;
+        Itdb_Chapter * new_chapter;
+        Itdb_Chapter * chapter;
 
-	chapter = (Itdb_Chapter *)(it->data);
-	g_return_val_if_fail (chapter, NULL);
+        chapter = ( Itdb_Chapter * )( it->data );
+        g_return_val_if_fail( chapter, NULL );
 
-	new_chapter = itdb_chapter_duplicate (chapter);
+        new_chapter = itdb_chapter_duplicate( chapter );
 
-	result = g_list_prepend (result, new_chapter);
+        result      = g_list_prepend( result, new_chapter );
     }
 
-    return g_list_reverse (result);
+    return g_list_reverse( result );
 }
 
 /**
@@ -98,21 +98,21 @@ static GList *dup_chapters (GList *chapters)
  *
  * Since: 0.7.0
  */
-Itdb_Chapterdata *itdb_chapterdata_duplicate (Itdb_Chapterdata *chapterdata)
+Itdb_Chapterdata * itdb_chapterdata_duplicate( Itdb_Chapterdata * chapterdata )
 {
-    Itdb_Chapterdata *dup;
-    int numchapters;
-    g_return_val_if_fail (chapterdata, NULL);
+    Itdb_Chapterdata * dup;
+    int                numchapters;
+    g_return_val_if_fail( chapterdata, NULL );
 
-    dup = g_new0 (Itdb_Chapterdata, 1);
+    dup = g_new0( Itdb_Chapterdata, 1 );
 
-    memcpy (dup, chapterdata, sizeof (Itdb_Chapterdata));
+    memcpy( dup, chapterdata, sizeof( Itdb_Chapterdata ) );
 
-    numchapters = g_list_length (chapterdata->chapters);
-    if (chapterdata->chapters)
-	dup->chapters = dup_chapters (chapterdata->chapters);
+    numchapters = g_list_length( chapterdata->chapters );
+    if( chapterdata->chapters )
+        dup->chapters = dup_chapters( chapterdata->chapters );
     else
-	dup->chapters = NULL;
+        dup->chapters = NULL;
 
     return dup;
 }
@@ -126,20 +126,20 @@ Itdb_Chapterdata *itdb_chapterdata_duplicate (Itdb_Chapterdata *chapterdata)
  *
  * Since: 0.7.0
  */
-void
-itdb_chapterdata_remove_chapter (Itdb_Chapterdata *chapterdata, Itdb_Chapter *chapter)
+void itdb_chapterdata_remove_chapter( Itdb_Chapterdata * chapterdata,
+                                      Itdb_Chapter *     chapter )
 {
-    itdb_chapterdata_unlink_chapter(chapterdata, chapter);
-    itdb_chapter_free (chapter);
+    itdb_chapterdata_unlink_chapter( chapterdata, chapter );
+    itdb_chapter_free( chapter );
 }
 
-void
-itdb_chapterdata_unlink_chapter (Itdb_Chapterdata *chapterdata, Itdb_Chapter *chapter)
+void itdb_chapterdata_unlink_chapter( Itdb_Chapterdata * chapterdata,
+                                      Itdb_Chapter *     chapter )
 {
-    g_return_if_fail (chapterdata);
-    g_return_if_fail (chapter);
+    g_return_if_fail( chapterdata );
+    g_return_if_fail( chapter );
 
-    chapterdata->chapters = g_list_remove (chapterdata->chapters, chapter);
+    chapterdata->chapters = g_list_remove( chapterdata->chapters, chapter );
 }
 
 /**
@@ -150,16 +150,15 @@ itdb_chapterdata_unlink_chapter (Itdb_Chapterdata *chapterdata, Itdb_Chapter *ch
  *
  * Since: 0.7.0
  */
-void
-itdb_chapterdata_remove_chapters (Itdb_Chapterdata *chapterdata)
+void itdb_chapterdata_remove_chapters( Itdb_Chapterdata * chapterdata )
 {
-    g_return_if_fail (chapterdata);
+    g_return_if_fail( chapterdata );
 
-    while (chapterdata->chapters)
+    while( chapterdata->chapters )
     {
-	Itdb_Chapter *chapter = chapterdata->chapters->data;
-	g_return_if_fail (chapter);
-	itdb_chapterdata_remove_chapter (chapterdata, chapter);
+        Itdb_Chapter * chapter = chapterdata->chapters->data;
+        g_return_if_fail( chapter );
+        itdb_chapterdata_remove_chapter( chapterdata, chapter );
     }
 }
 
@@ -173,9 +172,9 @@ itdb_chapterdata_remove_chapters (Itdb_Chapterdata *chapterdata)
  *
  * Since: 0.7.0
  */
-Itdb_Chapter *itdb_chapter_new (void)
+Itdb_Chapter * itdb_chapter_new( void )
 {
-    Itdb_Chapter *chapter = g_new0 (Itdb_Chapter, 1);
+    Itdb_Chapter * chapter = g_new0( Itdb_Chapter, 1 );
     return chapter;
 }
 
@@ -187,12 +186,12 @@ Itdb_Chapter *itdb_chapter_new (void)
  *
  * Since: 0.7.0
  */
-void itdb_chapter_free (Itdb_Chapter *chapter)
+void itdb_chapter_free( Itdb_Chapter * chapter )
 {
-    g_return_if_fail (chapter);
+    g_return_if_fail( chapter );
 
-    g_free (chapter->chaptertitle);
-    g_free (chapter);
+    g_free( chapter->chaptertitle );
+    g_free( chapter );
 }
 
 /**
@@ -206,15 +205,15 @@ void itdb_chapter_free (Itdb_Chapter *chapter)
  *
  * Since: 0.7.0
  */
-Itdb_Chapter *itdb_chapter_duplicate (Itdb_Chapter *chapter)
+Itdb_Chapter * itdb_chapter_duplicate( Itdb_Chapter * chapter )
 {
-    Itdb_Chapter *new_chapter;
+    Itdb_Chapter * new_chapter;
 
-    g_return_val_if_fail (chapter, NULL);
+    g_return_val_if_fail( chapter, NULL );
 
-    new_chapter = itdb_chapter_new ();
-    memcpy (new_chapter, chapter, sizeof (Itdb_Chapter));
-    new_chapter->chaptertitle = g_strdup (chapter->chaptertitle);
+    new_chapter = itdb_chapter_new();
+    memcpy( new_chapter, chapter, sizeof( Itdb_Chapter ) );
+    new_chapter->chaptertitle = g_strdup( chapter->chaptertitle );
 
     return new_chapter;
 }
@@ -232,23 +231,22 @@ Itdb_Chapter *itdb_chapter_duplicate (Itdb_Chapter *chapter)
  *
  * Since: 0.7.0
  */
-gboolean
-itdb_chapterdata_add_chapter (Itdb_Chapterdata *chapterdata,
-			      guint32 startpos,
-			      gchar *chaptertitle)
+gboolean itdb_chapterdata_add_chapter( Itdb_Chapterdata * chapterdata,
+                                       guint32            startpos,
+                                       gchar *            chaptertitle )
 {
-    Itdb_Chapter *chapter;
+    Itdb_Chapter * chapter;
 
-    g_return_val_if_fail (chapterdata, FALSE);
-    g_return_val_if_fail (chaptertitle, FALSE);
+    g_return_val_if_fail( chapterdata, FALSE );
+    g_return_val_if_fail( chaptertitle, FALSE );
 
-    chapter = itdb_chapter_new ();
-    if (startpos == 0)
-	chapter->startpos = 1; /* first chapter should have startpos of 1 */
+    chapter = itdb_chapter_new();
+    if( startpos == 0 )
+        chapter->startpos = 1; /* first chapter should have startpos of 1 */
     else
-	chapter->startpos = startpos;
-    chapter->chaptertitle = g_strdup (chaptertitle);
-    chapterdata->chapters = g_list_append (chapterdata->chapters, chapter);
+        chapter->startpos = startpos;
+    chapter->chaptertitle = g_strdup( chaptertitle );
+    chapterdata->chapters = g_list_append( chapterdata->chapters, chapter );
 
     return TRUE;
 }

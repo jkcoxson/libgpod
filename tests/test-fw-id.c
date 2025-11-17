@@ -22,7 +22,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#  include <config.h>
+#include <config.h>
 #endif
 
 #include <stdio.h>
@@ -35,33 +35,36 @@
 
 #include "itdb.h"
 
-int
-main (int argc, char *argv[])
+int main( int argc, char * argv[] )
 {
-    Itdb_Device *device;
-    char *fwid;
+    Itdb_Device * device;
+    char *        fwid;
 
-    if (argc < 2) {
-        g_print ("Usage: %s <mountpoint>\n", g_basename (argv[0]));
-        return 1;
-
-    }
- 
-    g_type_init ();
-
-    device = itdb_device_new ();
-    if (device == NULL) {
+    if( argc < 2 )
+    {
+        g_print( "Usage: %s <mountpoint>\n", g_basename( argv[ 0 ] ) );
         return 1;
     }
 
-    itdb_device_set_mountpoint (device, argv[1]);
+    g_type_init();
 
-    fwid = itdb_device_get_sysinfo (device, "FirewireGuid");
-    if (fwid == NULL) {
-        g_print ("Couldn't find firewire ID\n");
+    device = itdb_device_new();
+    if( device == NULL )
+    {
         return 1;
-    } else {
-	g_print ("FireWire ID: %s\n", fwid);
+    }
+
+    itdb_device_set_mountpoint( device, argv[ 1 ] );
+
+    fwid = itdb_device_get_sysinfo( device, "FirewireGuid" );
+    if( fwid == NULL )
+    {
+        g_print( "Couldn't find firewire ID\n" );
+        return 1;
+    }
+    else
+    {
+        g_print( "FireWire ID: %s\n", fwid );
     }
 
     return 0;

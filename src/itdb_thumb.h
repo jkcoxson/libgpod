@@ -27,7 +27,8 @@
 #include "itdb_device.h"
 
 /* Types of thumbnails in Itdb_Image */
-typedef enum {
+typedef enum
+{
     ITDB_THUMB_TYPE_INVALID,
     ITDB_THUMB_TYPE_FILE,
     ITDB_THUMB_TYPE_MEMORY,
@@ -66,66 +67,72 @@ typedef enum {
  *
  * Since: 0.3.0
  */
-struct _Itdb_Thumb {
+struct _Itdb_Thumb
+{
     ItdbThumbDataType data_type;
-    guint rotation;
+    guint             rotation;
 };
 
-struct _Itdb_Thumb_File {
+struct _Itdb_Thumb_File
+{
     struct _Itdb_Thumb parent;
-    gchar *filename;
+    gchar *            filename;
 };
 typedef struct _Itdb_Thumb_File Itdb_Thumb_File;
 
-struct _Itdb_Thumb_Memory {
+struct _Itdb_Thumb_Memory
+{
     struct _Itdb_Thumb parent;
-    guchar  *image_data;      /* holds the thumbnail data of
-				 non-transfered thumbnails when
-				 filename == NULL */
-    gsize   image_data_len;   /* length of data */
+    guchar *           image_data;     /* holds the thumbnail data of
+                                          non-transfered thumbnails when
+                                          filename == NULL */
+    gsize              image_data_len; /* length of data */
 };
 typedef struct _Itdb_Thumb_Memory Itdb_Thumb_Memory;
 
-struct _Itdb_Thumb_Pixbuf {
+struct _Itdb_Thumb_Pixbuf
+{
     struct _Itdb_Thumb parent;
-    gpointer pixbuf;
+    gpointer           pixbuf;
 };
 typedef struct _Itdb_Thumb_Pixbuf Itdb_Thumb_Pixbuf;
 
-struct _Itdb_Thumb_Ipod {
+struct _Itdb_Thumb_Ipod
+{
     struct _Itdb_Thumb parent;
-    GList *thumbs;
+    GList *            thumbs;
 };
 typedef struct _Itdb_Thumb_Ipod Itdb_Thumb_Ipod;
 
-struct _Itdb_Thumb_Ipod_Item {
-    const Itdb_ArtworkFormat *format;
-    gchar   *filename;
-    guint32 offset;
-    guint32 size;
-    gint16  width;
-    gint16  height;
-    gint16  horizontal_padding;
-    gint16  vertical_padding;
+struct _Itdb_Thumb_Ipod_Item
+{
+    const Itdb_ArtworkFormat * format;
+    gchar *                    filename;
+    guint32                    offset;
+    guint32                    size;
+    gint16                     width;
+    gint16                     height;
+    gint16                     horizontal_padding;
+    gint16                     vertical_padding;
 };
-typedef struct _Itdb_Thumb_Ipod_Item Itdb_Thumb_Ipod_Item;
+typedef struct _Itdb_Thumb_Ipod_Item   Itdb_Thumb_Ipod_Item;
 
-G_GNUC_INTERNAL Itdb_Thumb *itdb_thumb_new_from_file (const gchar *filename);
-G_GNUC_INTERNAL Itdb_Thumb *itdb_thumb_new_from_data (const guchar *data,
-                                                      gsize len);
-G_GNUC_INTERNAL Itdb_Thumb *itdb_thumb_new_from_pixbuf (gpointer pixbuf);
-G_GNUC_INTERNAL Itdb_Thumb_Ipod_Item *itdb_thumb_new_item_from_ipod (const Itdb_ArtworkFormat *format);
-G_GNUC_INTERNAL Itdb_Thumb *itdb_thumb_ipod_new (void);
-G_GNUC_INTERNAL void itdb_thumb_set_rotation (Itdb_Thumb *thumb,
-                                              guint rotation);
-G_GNUC_INTERNAL guint itdb_thumb_get_rotation (Itdb_Thumb *thumb);
-G_GNUC_INTERNAL void itdb_thumb_ipod_add (Itdb_Thumb_Ipod *thumbs,
-                                          Itdb_Thumb_Ipod_Item *thumb);
-G_GNUC_INTERNAL const GList *itdb_thumb_ipod_get_thumbs (Itdb_Thumb_Ipod *thumbs);
-G_GNUC_INTERNAL char *itdb_thumb_ipod_get_filename (Itdb_Device *device, Itdb_Thumb_Ipod_Item *thumb);
-G_GNUC_INTERNAL Itdb_Thumb_Ipod_Item *itdb_thumb_ipod_get_item_by_type (Itdb_Thumb *thumbs,
-                                                        const Itdb_ArtworkFormat *format);
+G_GNUC_INTERNAL Itdb_Thumb *           itdb_thumb_new_from_file( const gchar * filename );
+G_GNUC_INTERNAL Itdb_Thumb *           itdb_thumb_new_from_data( const guchar * data,
+                                                                 gsize          len );
+G_GNUC_INTERNAL Itdb_Thumb *           itdb_thumb_new_from_pixbuf( gpointer pixbuf );
+G_GNUC_INTERNAL Itdb_Thumb_Ipod_Item * itdb_thumb_new_item_from_ipod( const Itdb_ArtworkFormat * format );
+G_GNUC_INTERNAL Itdb_Thumb *           itdb_thumb_ipod_new( void );
+G_GNUC_INTERNAL void                   itdb_thumb_set_rotation( Itdb_Thumb * thumb,
+                                                                guint        rotation );
+G_GNUC_INTERNAL guint                  itdb_thumb_get_rotation( Itdb_Thumb * thumb );
+G_GNUC_INTERNAL void                   itdb_thumb_ipod_add( Itdb_Thumb_Ipod *      thumbs,
+                                                            Itdb_Thumb_Ipod_Item * thumb );
+G_GNUC_INTERNAL const GList *          itdb_thumb_ipod_get_thumbs( Itdb_Thumb_Ipod * thumbs );
+G_GNUC_INTERNAL char *                 itdb_thumb_ipod_get_filename( Itdb_Device * device, Itdb_Thumb_Ipod_Item * thumb );
+G_GNUC_INTERNAL Itdb_Thumb_Ipod_Item * itdb_thumb_ipod_get_item_by_type( Itdb_Thumb *               thumbs,
+                                                                         const Itdb_ArtworkFormat * format );
 G_GNUC_INTERNAL gpointer
-itdb_thumb_ipod_item_to_pixbuf (Itdb_Device *device,
-                                Itdb_Thumb_Ipod_Item *item);
+itdb_thumb_ipod_item_to_pixbuf( Itdb_Device *          device,
+                                Itdb_Thumb_Ipod_Item * item );
 #endif

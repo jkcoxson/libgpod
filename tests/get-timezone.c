@@ -18,24 +18,27 @@
 #include <itdb.h>
 #include <itdb_device.h>
 
-int main (int argc, char **argv)
+int main( int argc, char ** argv )
 {
-    char *mountpoint;
-    Itdb_Device *device;
+    char *        mountpoint;
+    Itdb_Device * device;
 
     g_type_init();
 
-    if (argc >= 2) {
-        mountpoint = argv[1];
-    } else {
-        g_print ("Usage: %s <mountpoint>\n\n", g_basename(argv[0]));
+    if( argc >= 2 )
+    {
+        mountpoint = argv[ 1 ];
+    }
+    else
+    {
+        g_print( "Usage: %s <mountpoint>\n\n", g_basename( argv[ 0 ] ) );
         return -1;
     }
 
-    device = itdb_device_new ();
-    itdb_device_set_mountpoint (device, mountpoint);
+    device = itdb_device_new();
+    itdb_device_set_mountpoint( device, mountpoint );
 
-    g_print ("Timezone: UTC%+d\n", device->timezone_shift/3600);
+    g_print( "Timezone: UTC%+d\n", device->timezone_shift / 3600 );
 
     return 0;
 }

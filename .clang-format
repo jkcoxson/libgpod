@@ -1,0 +1,52 @@
+BasedOnStyle: LLVM
+
+# Basic indentation and layout
+IndentWidth: 4
+UseTab: Never
+BreakBeforeBraces: Allman
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+NamespaceIndentation: All
+ColumnLimit: 0
+
+# Type and variable alignment
+AlignConsecutiveAssignments: AcrossEmptyLinesAndComments
+AlignConsecutiveDeclarations: AcrossEmptyLinesAndComments
+AlignTrailingComments: true
+AlignConsecutiveMacros: AcrossEmptyLinesAndComments
+AlignOperands: Align
+AlwaysBreakAfterReturnType: None
+AlwaysBreakTemplateDeclarations: Yes
+
+# Function arguments and parameters
+SpaceBeforeParens: Never
+SpacesInParentheses: true
+SpacesInSquareBrackets: true
+SpacesInCStyleCastParentheses: true
+SpaceAfterCStyleCast: false
+Cpp11BracedListStyle: false
+
+# Pointers
+PointerAlignment: Middle
+
+# Template stuff
+SpacesInAngles: Always
+
+# Comments
+CommentPragmas: "^ IWYU pragma:"
+
+# File-specific rules
+Standard: c++20
+SortIncludes: Never
+
+# Penalty settings to avoid condensing logic too tightly
+PenaltyBreakAssignment: 50
+PenaltyBreakBeforeFirstCallParameter: 19
+PenaltyBreakComment: 100
+PenaltyReturnTypeOnItsOwnLine: 60
+
+# Custom spacing hacks
+AlwaysBreakAfterDefinitionReturnType: None
+BinPackArguments: false
+BinPackParameters: false

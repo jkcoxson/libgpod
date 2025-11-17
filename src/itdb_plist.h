@@ -1,7 +1,7 @@
 /*
 |  Copyright (C) 2008 Christophe Fergeau <teuf@gnome.org>
 |  Part of the gtkpod project.
-| 
+|
 |  URL: http://www.gtkpod.org/
 |  URL: http://gtkpod.sourceforge.net/
 |
@@ -33,15 +33,16 @@
 
 G_BEGIN_DECLS
 
-typedef enum {
-	ITDB_DEVICE_ERROR_XML_PARSING
+typedef enum
+{
+    ITDB_DEVICE_ERROR_XML_PARSING
 } ItdbDeviceError;
 
-G_GNUC_INTERNAL GValue *itdb_plist_parse_from_file (const char *filename,
-						    GError **error);
-G_GNUC_INTERNAL GValue *itdb_plist_parse_from_memory (const char *data, 
-                                                      gsize len,
-						      GError **error); 
+G_GNUC_INTERNAL GValue * itdb_plist_parse_from_file( const char * filename,
+                                                     GError **    error );
+G_GNUC_INTERNAL GValue * itdb_plist_parse_from_memory( const char * data,
+                                                       gsize        len,
+                                                       GError **    error );
 
 G_END_DECLS
 

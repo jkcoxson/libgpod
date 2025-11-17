@@ -1,6 +1,6 @@
 /*
  * Minimal implementation of itdb_get_photos_dir
- * 
+ *
  * This file provides the missing itdb_get_photos_dir function that was
  * originally in itdb_photoalbum.c but gets excluded when building without
  * GdkPixbuf support.
@@ -25,21 +25,21 @@
  *
  * Since: 0.4.0
  */
-gchar *itdb_get_photos_dir (const gchar *mountpoint)
+gchar * itdb_get_photos_dir( const gchar * mountpoint )
 {
-    gchar *p_ipod[] = {"Photos", NULL};
+    gchar *   p_ipod[] = { "Photos", NULL };
     /* Use an array with all possibilities, so further extension will
        be easy */
-    gchar **paths[] = {p_ipod, NULL};
-    gchar ***ptr;
-    gchar *result = NULL;
+    gchar **  paths[]  = { p_ipod, NULL };
+    gchar *** ptr;
+    gchar *   result = NULL;
 
-    g_return_val_if_fail (mountpoint, NULL);
+    g_return_val_if_fail( mountpoint, NULL );
 
-    for (ptr=paths; *ptr && !result; ++ptr)
+    for( ptr = paths; *ptr && !result; ++ptr )
     {
-        g_free (result);
-        result = itdb_resolve_path (mountpoint, (const gchar **)*ptr);
+        g_free( result );
+        result = itdb_resolve_path( mountpoint, ( const gchar ** )*ptr );
     }
     return result;
 }

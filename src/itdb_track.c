@@ -40,132 +40,133 @@
  * Returns: the new #Itdb_Track, free it with itdb_track_free() when no
  * longer needed
  */
-Itdb_Track *itdb_track_new (void)
+Itdb_Track * itdb_track_new( void )
 {
-    Itdb_Track *track = g_new0 (Itdb_Track, 1);
+    Itdb_Track * track = g_new0( Itdb_Track, 1 );
 
-    track->artwork = itdb_artwork_new ();
-    track->chapterdata = itdb_chapterdata_new ();
-    track->priv = g_new0 (Itdb_Track_Private, 1);
+    track->artwork     = itdb_artwork_new();
+    track->chapterdata = itdb_chapterdata_new();
+    track->priv        = g_new0( Itdb_Track_Private, 1 );
 
-    track->visible = 1;
+    track->visible     = 1;
     return track;
 }
 
-static gboolean haystack (gchar *filetype, gchar **desclist)
+static gboolean haystack( gchar * filetype, gchar ** desclist )
 {
-    gchar **dlp;
-    if (!filetype || !desclist) return FALSE;
-    for (dlp=desclist; *dlp; ++dlp)
+    gchar ** dlp;
+    if( !filetype || !desclist )
+        return FALSE;
+    for( dlp = desclist; *dlp; ++dlp )
     {
-	    if (strstr (filetype, *dlp)) return TRUE;
+        if( strstr( filetype, *dlp ) )
+            return TRUE;
     }
     return FALSE;
 }
 
 /* Attempt to set some of the unknowns to reasonable defaults */
-static void itdb_track_set_defaults (Itdb_Track *tr)
+static void itdb_track_set_defaults( Itdb_Track * tr )
 {
-    gchar *mp3_desc[] = {"MPEG", "MP3", "mpeg", "mp3", NULL};
-    gchar *mp4_desc[] = {"AAC", "MP4", "aac", "mp4", NULL};
-    gchar *audible_subdesc[] = {"Audible", "audible", "Book", "book", NULL};
-    gchar *wav_desc[] = {"WAV", "wav", NULL};
-    gchar *m4v_desc[] = {"M4V", "MP4", "MP4V", "m4v", "mp4", "mp4v", NULL};
-    gchar *mov_desc[] = {"MOV", "mov", NULL};
+    gchar * mp3_desc[]        = { "MPEG", "MP3", "mpeg", "mp3", NULL };
+    gchar * mp4_desc[]        = { "AAC", "MP4", "aac", "mp4", NULL };
+    gchar * audible_subdesc[] = { "Audible", "audible", "Book", "book", NULL };
+    gchar * wav_desc[]        = { "WAV", "wav", NULL };
+    gchar * m4v_desc[]        = { "M4V", "MP4", "MP4V", "m4v", "mp4", "mp4v", NULL };
+    gchar * mov_desc[]        = { "MOV", "mov", NULL };
 
-    g_return_if_fail (tr);
-    g_return_if_fail (tr->itdb);
+    g_return_if_fail( tr );
+    g_return_if_fail( tr->itdb );
 
-    if (tr->mark_unplayed == 0)
+    if( tr->mark_unplayed == 0 )
     {
-	/* don't have the iPod mark this track with a bullet as
-	   unplayed. Should be set to 0x02 for podcasts that have not
-	   yet been played. */
-	tr->mark_unplayed = 0x01;
+        /* don't have the iPod mark this track with a bullet as
+           unplayed. Should be set to 0x02 for podcasts that have not
+           yet been played. */
+        tr->mark_unplayed = 0x01;
     }
 
     /* The exact meaning of unk126 is unknown, but always seems to be
        0xffff for MP3/AAC tracks, 0x0 for uncompressed tracks (like WAVE
        format), 0x1 for Audible. */
-    if (tr->unk126 == 0)
+    if( tr->unk126 == 0 )
     {
-	if (haystack (tr->filetype, mp3_desc))
-	{
-	    tr->unk126 = 0xffff;
-	}
-	else if (haystack (tr->filetype, mp4_desc))
-	{
-	    if (haystack (tr->filetype, audible_subdesc))
-	    {
-		tr->unk126 = 0x01;
-	    }
-		else
-	    {
-		tr->unk126 = 0xffff;
-	    }
-	}
-	else if (haystack (tr->filetype, wav_desc))
-	{
-	    tr->unk126 = 0x00;
-	}
-	else
-	{
-	    tr->unk126 = 0x00;  /* default value */
-	}
+        if( haystack( tr->filetype, mp3_desc ) )
+        {
+            tr->unk126 = 0xffff;
+        }
+        else if( haystack( tr->filetype, mp4_desc ) )
+        {
+            if( haystack( tr->filetype, audible_subdesc ) )
+            {
+                tr->unk126 = 0x01;
+            }
+            else
+            {
+                tr->unk126 = 0xffff;
+            }
+        }
+        else if( haystack( tr->filetype, wav_desc ) )
+        {
+            tr->unk126 = 0x00;
+        }
+        else
+        {
+            tr->unk126 = 0x00; /* default value */
+        }
     }
     /* The exact meaning of unk144 is unknown, but MP3 tracks appear to
        be always 0x0000000c or 0x0100000c (if played one or more times
        in iTunes), AAC tracks are always 0x01000033, Audible files are
        0x01000029, WAV files are 0x0. */
-    if (tr->unk144 == 0)
+    if( tr->unk144 == 0 )
     {
-	if (haystack (tr->filetype, mp3_desc))
-	{
-	    tr->unk144 = 0x000c;
-	}
-	else if (haystack (tr->filetype, mp4_desc))
-	{
-	    if (haystack (tr->filetype, audible_subdesc))
-	    {
-		tr->unk144 = 0x0029;
-	    }
-		else
-	    {
-		tr->unk144 = 0x0033;
-	    }
-	}
-	else if (haystack (tr->filetype, wav_desc))
-	{
-	    tr->unk144 = 0x0000;
-	}
-	else
-	{
-	    tr->unk144 = 0x0000;  /* default value */
-	}
+        if( haystack( tr->filetype, mp3_desc ) )
+        {
+            tr->unk144 = 0x000c;
+        }
+        else if( haystack( tr->filetype, mp4_desc ) )
+        {
+            if( haystack( tr->filetype, audible_subdesc ) )
+            {
+                tr->unk144 = 0x0029;
+            }
+            else
+            {
+                tr->unk144 = 0x0033;
+            }
+        }
+        else if( haystack( tr->filetype, wav_desc ) )
+        {
+            tr->unk144 = 0x0000;
+        }
+        else
+        {
+            tr->unk144 = 0x0000; /* default value */
+        }
     }
-    if (itdb_device_supports_video (tr->itdb->device))
+    if( itdb_device_supports_video( tr->itdb->device ) )
     {
-	/* The unk208 field seems to denote whether the file is a
-	   video or not.  It seems that it must be set to 0x00000002
-	   for video files. */
-	/* Only doing that for iPod videos since it remains to be
-	 * proven that setting unk208 to non-0 doesn't upset older
-	 * ipod models
-	 */
-	if (tr->mediatype == 0)
-	{
-	    if (haystack (tr->filetype, m4v_desc)
-		 || haystack (tr->filetype, mov_desc))
-	    {
-		/* set type to video (0x00000002) */
-		tr->mediatype = 0x00000002;
-	    }
-	    else
-	    {
-		/* set type to audio */
-		tr->mediatype = 0x00000001;
-	    }
-	}
+        /* The unk208 field seems to denote whether the file is a
+           video or not.  It seems that it must be set to 0x00000002
+           for video files. */
+        /* Only doing that for iPod videos since it remains to be
+         * proven that setting unk208 to non-0 doesn't upset older
+         * ipod models
+         */
+        if( tr->mediatype == 0 )
+        {
+            if( haystack( tr->filetype, m4v_desc ) || haystack( tr->filetype, mov_desc ) )
+            {
+                /* set type to video (0x00000002) */
+                tr->mediatype = 0x00000002;
+            }
+            else
+            {
+                /* set type to audio */
+                tr->mediatype = 0x00000001;
+            }
+        }
     }
     /* The sample rate of the track expressed as an IEEE 32 bit
        floating point number.  It's uncertain why this is here.  itdb
@@ -173,26 +174,28 @@ static void itdb_track_set_defaults (Itdb_Track *tr)
     tr->samplerate2 = tr->samplerate;
 
     /* set unique ID when not yet set */
-    if (tr->dbid == 0)
+    if( tr->dbid == 0 )
     {
-	GList *gl;
-	guint64 id;
-	do
-	{
-	    id = ((guint64)g_random_int () << 32) |
-		((guint64)g_random_int ());
-	    /* check if id is really unique */
-	    for (gl=tr->itdb->tracks; id && gl; gl=gl->next)
-	    {
-		Itdb_Track *g_tr = gl->data;
-		g_return_if_fail (g_tr);
-		if (id == g_tr->dbid)  id = 0;
-	    }
-	} while (id == 0);
-	tr->dbid = id;
-	tr->dbid2= id;
+        GList * gl;
+        guint64 id;
+        do
+        {
+            id = ( ( guint64 )g_random_int() << 32 ) |
+                 ( ( guint64 )g_random_int() );
+            /* check if id is really unique */
+            for( gl = tr->itdb->tracks; id && gl; gl = gl->next )
+            {
+                Itdb_Track * g_tr = gl->data;
+                g_return_if_fail( g_tr );
+                if( id == g_tr->dbid )
+                    id = 0;
+            }
+        } while( id == 0 );
+        tr->dbid  = id;
+        tr->dbid2 = id;
     }
-    if (tr->dbid2 == 0)  tr->dbid2 = tr->dbid;
+    if( tr->dbid2 == 0 )
+        tr->dbid2 = tr->dbid;
 }
 
 /**
@@ -206,17 +209,17 @@ static void itdb_track_set_defaults (Itdb_Track *tr)
  * playlist. The @itdb gets ownership of the @track and will take care of
  * freeing the memory it uses when it's no longer necessary.
  */
-void itdb_track_add (Itdb_iTunesDB *itdb, Itdb_Track *track, gint32 pos)
+void itdb_track_add( Itdb_iTunesDB * itdb, Itdb_Track * track, gint32 pos )
 {
-    g_return_if_fail (itdb);
-    g_return_if_fail (track);
-    g_return_if_fail (!track->userdata || track->userdata_duplicate);
+    g_return_if_fail( itdb );
+    g_return_if_fail( track );
+    g_return_if_fail( !track->userdata || track->userdata_duplicate );
 
     track->itdb = itdb;
 
-    itdb_track_set_defaults (track);
+    itdb_track_set_defaults( track );
 
-    itdb->tracks = g_list_insert (itdb->tracks, track, pos);
+    itdb->tracks = g_list_insert( itdb->tracks, track, pos );
 }
 
 /**
@@ -225,45 +228,45 @@ void itdb_track_add (Itdb_iTunesDB *itdb, Itdb_Track *track, gint32 pos)
  *
  * Frees the memory used by @track
  */
-void itdb_track_free (Itdb_Track *track)
+void itdb_track_free( Itdb_Track * track )
 {
-    g_return_if_fail (track);
+    g_return_if_fail( track );
 
-    g_free (track->title);
-    g_free (track->ipod_path);
-    g_free (track->album);
-    g_free (track->artist);
-    g_free (track->genre);
-    g_free (track->filetype);
-    g_free (track->comment);
-    g_free (track->category);
-    g_free (track->composer);
-    g_free (track->grouping);
-    g_free (track->description);
-    g_free (track->podcasturl);
-    g_free (track->podcastrss);
-    g_free (track->subtitle);
-    g_free (track->tvshow);
-    g_free (track->tvepisode);
-    g_free (track->tvnetwork);
-    g_free (track->albumartist);
-    g_free (track->keywords);
-    g_free (track->sort_artist);
-    g_free (track->sort_title);
-    g_free (track->sort_album);
-    g_free (track->sort_albumartist);
-    g_free (track->sort_composer);
-    g_free (track->sort_tvshow);
+    g_free( track->title );
+    g_free( track->ipod_path );
+    g_free( track->album );
+    g_free( track->artist );
+    g_free( track->genre );
+    g_free( track->filetype );
+    g_free( track->comment );
+    g_free( track->category );
+    g_free( track->composer );
+    g_free( track->grouping );
+    g_free( track->description );
+    g_free( track->podcasturl );
+    g_free( track->podcastrss );
+    g_free( track->subtitle );
+    g_free( track->tvshow );
+    g_free( track->tvepisode );
+    g_free( track->tvnetwork );
+    g_free( track->albumartist );
+    g_free( track->keywords );
+    g_free( track->sort_artist );
+    g_free( track->sort_title );
+    g_free( track->sort_album );
+    g_free( track->sort_albumartist );
+    g_free( track->sort_composer );
+    g_free( track->sort_tvshow );
 
-    itdb_chapterdata_free (track->chapterdata);
+    itdb_chapterdata_free( track->chapterdata );
 
-    itdb_artwork_free (track->artwork);
+    itdb_artwork_free( track->artwork );
 
-    if (track->userdata && track->userdata_destroy)
-	(*track->userdata_destroy) (track->userdata);
+    if( track->userdata && track->userdata_destroy )
+        ( *track->userdata_destroy )( track->userdata );
 
-    g_free (track->priv);
-    g_free (track);
+    g_free( track->priv );
+    g_free( track );
 }
 
 /**
@@ -274,16 +277,16 @@ void itdb_track_free (Itdb_Track *track)
  * memory it uses. It doesn't remove the track from the playlists it may have
  * been added to, in particular it won't be removed from the master playlist.
  */
-void itdb_track_remove (Itdb_Track *track)
+void itdb_track_remove( Itdb_Track * track )
 {
-    Itdb_iTunesDB *itdb;
+    Itdb_iTunesDB * itdb;
 
-    g_return_if_fail (track);
+    g_return_if_fail( track );
     itdb = track->itdb;
-    g_return_if_fail (itdb);
+    g_return_if_fail( itdb );
 
-    itdb->tracks = g_list_remove (itdb->tracks, track);
-    itdb_track_free (track);
+    itdb->tracks = g_list_remove( itdb->tracks, track );
+    itdb_track_free( track );
 }
 
 /**
@@ -295,16 +298,16 @@ void itdb_track_remove (Itdb_Track *track)
  * added to, in particular it won't be removed from the master playlist.
  * @track->itdb is set to NULL.
  */
-void itdb_track_unlink (Itdb_Track *track)
+void itdb_track_unlink( Itdb_Track * track )
 {
-    Itdb_iTunesDB *itdb;
+    Itdb_iTunesDB * itdb;
 
-    g_return_if_fail (track);
+    g_return_if_fail( track );
     itdb = track->itdb;
-    g_return_if_fail (itdb);
+    g_return_if_fail( itdb );
 
-    itdb->tracks = g_list_remove (itdb->tracks, track);
-    track->itdb = NULL;
+    itdb->tracks = g_list_remove( itdb->tracks, track );
+    track->itdb  = NULL;
 }
 
 /**
@@ -315,120 +318,121 @@ void itdb_track_unlink (Itdb_Track *track)
  *
  * Returns: a newly allocated #Itdb_Track
  */
-Itdb_Track *itdb_track_duplicate (Itdb_Track *tr)
+Itdb_Track * itdb_track_duplicate( Itdb_Track * tr )
 {
-    Itdb_Track *tr_dup;
+    Itdb_Track * tr_dup;
 
-    g_return_val_if_fail (tr, NULL);
+    g_return_val_if_fail( tr, NULL );
 
-    tr_dup = g_new (Itdb_Track, 1);
-    memcpy (tr_dup, tr, sizeof (Itdb_Track));
+    tr_dup = g_new( Itdb_Track, 1 );
+    memcpy( tr_dup, tr, sizeof( Itdb_Track ) );
 
     /* clear itdb pointer */
-    tr_dup->itdb = NULL;
+    tr_dup->itdb             = NULL;
 
     /* copy strings */
-    tr_dup->title = g_strdup (tr->title);
-    tr_dup->album = g_strdup (tr->album);
-    tr_dup->artist = g_strdup (tr->artist);
-    tr_dup->genre = g_strdup (tr->genre);
-    tr_dup->filetype = g_strdup (tr->filetype);
-    tr_dup->comment = g_strdup (tr->comment);
-    tr_dup->category = g_strdup (tr->category);
-    tr_dup->composer = g_strdup (tr->composer);
-    tr_dup->grouping = g_strdup (tr->grouping);
-    tr_dup->description = g_strdup (tr->description);
-    tr_dup->podcasturl = g_strdup (tr->podcasturl);
-    tr_dup->podcastrss = g_strdup (tr->podcastrss);
-    tr_dup->subtitle = g_strdup (tr->subtitle);
-    tr_dup->tvshow = g_strdup (tr->tvshow);
-    tr_dup->tvepisode = g_strdup (tr->tvepisode);
-    tr_dup->tvnetwork = g_strdup (tr->tvnetwork);
-    tr_dup->albumartist = g_strdup (tr->albumartist);
-    tr_dup->keywords = g_strdup (tr->keywords);
-    tr_dup->ipod_path = g_strdup (tr->ipod_path);
-    tr_dup->sort_artist = g_strdup (tr->sort_artist);
-    tr_dup->sort_title = g_strdup (tr->sort_title);
-    tr_dup->sort_album = g_strdup (tr->sort_album);
-    tr_dup->sort_albumartist = g_strdup (tr->sort_albumartist);
-    tr_dup->sort_composer = g_strdup (tr->sort_composer);
-    tr_dup->sort_tvshow = g_strdup (tr->sort_tvshow);
+    tr_dup->title            = g_strdup( tr->title );
+    tr_dup->album            = g_strdup( tr->album );
+    tr_dup->artist           = g_strdup( tr->artist );
+    tr_dup->genre            = g_strdup( tr->genre );
+    tr_dup->filetype         = g_strdup( tr->filetype );
+    tr_dup->comment          = g_strdup( tr->comment );
+    tr_dup->category         = g_strdup( tr->category );
+    tr_dup->composer         = g_strdup( tr->composer );
+    tr_dup->grouping         = g_strdup( tr->grouping );
+    tr_dup->description      = g_strdup( tr->description );
+    tr_dup->podcasturl       = g_strdup( tr->podcasturl );
+    tr_dup->podcastrss       = g_strdup( tr->podcastrss );
+    tr_dup->subtitle         = g_strdup( tr->subtitle );
+    tr_dup->tvshow           = g_strdup( tr->tvshow );
+    tr_dup->tvepisode        = g_strdup( tr->tvepisode );
+    tr_dup->tvnetwork        = g_strdup( tr->tvnetwork );
+    tr_dup->albumartist      = g_strdup( tr->albumartist );
+    tr_dup->keywords         = g_strdup( tr->keywords );
+    tr_dup->ipod_path        = g_strdup( tr->ipod_path );
+    tr_dup->sort_artist      = g_strdup( tr->sort_artist );
+    tr_dup->sort_title       = g_strdup( tr->sort_title );
+    tr_dup->sort_album       = g_strdup( tr->sort_album );
+    tr_dup->sort_albumartist = g_strdup( tr->sort_albumartist );
+    tr_dup->sort_composer    = g_strdup( tr->sort_composer );
+    tr_dup->sort_tvshow      = g_strdup( tr->sort_tvshow );
 
     /* Copy private data too */
-    tr_dup->priv = g_memdup (tr->priv, sizeof (Itdb_Track_Private));
+    tr_dup->priv             = g_memdup( tr->priv, sizeof( Itdb_Track_Private ) );
 
     /* Copy chapterdata */
-    tr_dup->chapterdata = itdb_chapterdata_duplicate (tr->chapterdata);
+    tr_dup->chapterdata      = itdb_chapterdata_duplicate( tr->chapterdata );
 
     /* Copy thumbnail data */
-    if (tr->artwork != NULL) {
-        tr_dup->artwork = itdb_artwork_duplicate (tr->artwork);
+    if( tr->artwork != NULL )
+    {
+        tr_dup->artwork = itdb_artwork_duplicate( tr->artwork );
     }
 
     /* Copy userdata */
-    if (tr->userdata && tr->userdata_duplicate)
-	tr_dup->userdata = tr->userdata_duplicate (tr->userdata);
+    if( tr->userdata && tr->userdata_duplicate )
+        tr_dup->userdata = tr->userdata_duplicate( tr->userdata );
 
     return tr_dup;
 }
 
-
 /* called by itdb_track_set_thumbnails() and
    itdb_track_set_thumbnails_from_data() */
-static gboolean itdb_track_set_thumbnails_internal (Itdb_Track *track,
-						    const gchar *filename,
-						    const guchar *image_data,
-						    gsize image_data_len,
-                                                    gpointer *pixbuf,
-						    gint rotation,
-						    GError **error)
+static gboolean itdb_track_set_thumbnails_internal( Itdb_Track *   track,
+                                                    const gchar *  filename,
+                                                    const guchar * image_data,
+                                                    gsize          image_data_len,
+                                                    gpointer *     pixbuf,
+                                                    gint           rotation,
+                                                    GError **      error )
 {
     gboolean result = FALSE;
 
-    g_return_val_if_fail (track, FALSE);
-    g_return_val_if_fail (filename || image_data || pixbuf, FALSE);
+    g_return_val_if_fail( track, FALSE );
+    g_return_val_if_fail( filename || image_data || pixbuf, FALSE );
 
-    itdb_artwork_remove_thumbnails (track->artwork);
+    itdb_artwork_remove_thumbnails( track->artwork );
     /* clear artwork id */
     track->artwork->id = 0;
 
-    if (filename)
+    if( filename )
     {
-        result = itdb_artwork_set_thumbnail (track->artwork, filename,
-                                             rotation, error);
+        result = itdb_artwork_set_thumbnail( track->artwork, filename, rotation, error );
     }
-    if (image_data)
+    if( image_data )
     {
-        result = itdb_artwork_set_thumbnail_from_data (track->artwork,
+        result = itdb_artwork_set_thumbnail_from_data( track->artwork,
                                                        image_data,
                                                        image_data_len,
-                                                       rotation, error);
+                                                       rotation,
+                                                       error );
     }
-    if (pixbuf)
+    if( pixbuf )
     {
-        result = itdb_artwork_set_thumbnail_from_pixbuf (track->artwork,
-                                                         pixbuf, rotation,
-                                                         error);
+        result = itdb_artwork_set_thumbnail_from_pixbuf( track->artwork,
+                                                         pixbuf,
+                                                         rotation,
+                                                         error );
     }
 
-    if (result == TRUE)
+    if( result == TRUE )
     {
-	/* some black magic :-( */
-	/* track->artwork_size should actually be the total size of
-	   artwork packed into MP3 tags. We don't write mp3 tags... */
-	track->artwork_size = track->artwork->artwork_size;
-	/* track->artwork_count should actually be the number of
-	   images packed into MP3 tags. */
-	track->artwork_count = 1;
-	/* for some reason artwork->artwork_size is always
-	   track->artwork_size + track->artwork_count */
-	track->artwork->artwork_size += track->artwork_count;
-	/* indicate artwork is present */
-	track->has_artwork = 0x01;
+        /* some black magic :-( */
+        /* track->artwork_size should actually be the total size of
+           artwork packed into MP3 tags. We don't write mp3 tags... */
+        track->artwork_size  = track->artwork->artwork_size;
+        /* track->artwork_count should actually be the number of
+           images packed into MP3 tags. */
+        track->artwork_count = 1;
+        /* for some reason artwork->artwork_size is always
+           track->artwork_size + track->artwork_count */
+        track->artwork->artwork_size += track->artwork_count;
+        /* indicate artwork is present */
+        track->has_artwork = 0x01;
     }
     else
     {
-	itdb_track_remove_thumbnails (track);
+        itdb_track_remove_thumbnails( track );
     }
 
     return result;
@@ -448,14 +452,13 @@ static gboolean itdb_track_set_thumbnails_internal (Itdb_Track *track,
  *
  * Since: 0.3.0
  */
-gboolean itdb_track_set_thumbnails (Itdb_Track *track,
-				    const gchar *filename)
+gboolean itdb_track_set_thumbnails( Itdb_Track *  track,
+                                    const gchar * filename )
 {
-    g_return_val_if_fail (track, FALSE);
-    g_return_val_if_fail (filename, FALSE);
+    g_return_val_if_fail( track, FALSE );
+    g_return_val_if_fail( filename, FALSE );
 
-    return itdb_track_set_thumbnails_internal (track, filename, NULL, 0, NULL,
-					       0, NULL);
+    return itdb_track_set_thumbnails_internal( track, filename, NULL, 0, NULL, 0, NULL );
 }
 
 /**
@@ -474,16 +477,14 @@ gboolean itdb_track_set_thumbnails (Itdb_Track *track,
  *
  * Since: 0.4.0
  */
-gboolean itdb_track_set_thumbnails_from_data (Itdb_Track *track,
-					      const guchar *image_data,
-					      gsize image_data_len)
+gboolean itdb_track_set_thumbnails_from_data( Itdb_Track *   track,
+                                              const guchar * image_data,
+                                              gsize          image_data_len )
 {
-    g_return_val_if_fail (track, FALSE);
-    g_return_val_if_fail (image_data, FALSE);
+    g_return_val_if_fail( track, FALSE );
+    g_return_val_if_fail( image_data, FALSE );
 
-    return itdb_track_set_thumbnails_internal (track, NULL,
-					       image_data, image_data_len,
-                                               NULL, 0, NULL);
+    return itdb_track_set_thumbnails_internal( track, NULL, image_data, image_data_len, NULL, 0, NULL );
 }
 
 /**
@@ -499,14 +500,13 @@ gboolean itdb_track_set_thumbnails_from_data (Itdb_Track *track,
  *
  * Since: 0.5.0
  */
-gboolean itdb_track_set_thumbnails_from_pixbuf (Itdb_Track *track,
-                                                gpointer pixbuf)
+gboolean itdb_track_set_thumbnails_from_pixbuf( Itdb_Track * track,
+                                                gpointer     pixbuf )
 {
-    g_return_val_if_fail (track, FALSE);
-    g_return_val_if_fail (pixbuf, FALSE);
+    g_return_val_if_fail( track, FALSE );
+    g_return_val_if_fail( pixbuf, FALSE );
 
-    return itdb_track_set_thumbnails_internal (track, NULL, NULL, 0,
-                                               pixbuf, 0, NULL);
+    return itdb_track_set_thumbnails_internal( track, NULL, NULL, 0, pixbuf, 0, NULL );
 }
 
 /**
@@ -517,15 +517,15 @@ gboolean itdb_track_set_thumbnails_from_pixbuf (Itdb_Track *track,
  *
  * Since: 0.3.0
  */
-void itdb_track_remove_thumbnails (Itdb_Track *track)
+void itdb_track_remove_thumbnails( Itdb_Track * track )
 {
-    g_return_if_fail (track);
-    itdb_artwork_remove_thumbnails (track->artwork);
-    track->artwork_size = 0;
+    g_return_if_fail( track );
+    itdb_artwork_remove_thumbnails( track->artwork );
+    track->artwork_size  = 0;
     track->artwork_count = 0;
-    track->mhii_link = 0;
+    track->mhii_link     = 0;
     /* indicate no artwork is present */
-    track->has_artwork = 0x02;
+    track->has_artwork   = 0x02;
 }
 
 /**
@@ -548,26 +548,27 @@ void itdb_track_remove_thumbnails (Itdb_Track *track)
  * Returns: #Itdb_Track with the ID @id or NULL if the ID cannot be
  * found.
  */
-Itdb_Track *itdb_track_by_id (Itdb_iTunesDB *itdb, guint32 id)
+Itdb_Track * itdb_track_by_id( Itdb_iTunesDB * itdb, guint32 id )
 {
-    GList *gl;
+    GList * gl;
 
-    g_return_val_if_fail (itdb, NULL);
+    g_return_val_if_fail( itdb, NULL );
 
-    for (gl=itdb->tracks; gl; gl=gl->next)
+    for( gl = itdb->tracks; gl; gl = gl->next )
     {
-	Itdb_Track *track = gl->data;
-	if (track->id == id)  return track;
+        Itdb_Track * track = gl->data;
+        if( track->id == id )
+            return track;
     }
     return NULL;
 }
 
-static gint track_id_compare (gconstpointer a, gconstpointer b)
+static gint track_id_compare( gconstpointer a, gconstpointer b )
 {
-    if (*(guint32*) a == *(guint32*) b)
-	return 0;
-    if (*(guint32*) a > *(guint32*) b)
-	return 1;
+    if( *( guint32 * )a == *( guint32 * )b )
+        return 0;
+    if( *( guint32 * )a > *( guint32 * )b )
+        return 1;
     return -1;
 }
 
@@ -581,20 +582,20 @@ static gint track_id_compare (gconstpointer a, gconstpointer b)
  * Returns: a #GTree indexed by track IDs to be freed with
  * itdb_track_id_tree_destroy() when no longer used
  */
-GTree *itdb_track_id_tree_create (Itdb_iTunesDB *itdb)
+GTree * itdb_track_id_tree_create( Itdb_iTunesDB * itdb )
 {
-    GTree *idtree;
-    GList *gl;
+    GTree * idtree;
+    GList * gl;
 
-    g_return_val_if_fail (itdb, NULL);
+    g_return_val_if_fail( itdb, NULL );
 
-    idtree = g_tree_new (track_id_compare);
+    idtree = g_tree_new( track_id_compare );
 
-    for (gl=itdb->tracks; gl; gl=gl->next)
+    for( gl = itdb->tracks; gl; gl = gl->next )
     {
-	Itdb_Track *tr = gl->data;
-	g_return_val_if_fail (tr, NULL);
-	g_tree_insert (idtree, &tr->id, tr);
+        Itdb_Track * tr = gl->data;
+        g_return_val_if_fail( tr, NULL );
+        g_tree_insert( idtree, &tr->id, tr );
     }
     return idtree;
 }
@@ -605,11 +606,11 @@ GTree *itdb_track_id_tree_create (Itdb_iTunesDB *itdb)
  *
  * Frees the memory used by @idtree
  */
-void itdb_track_id_tree_destroy (GTree *idtree)
+void itdb_track_id_tree_destroy( GTree * idtree )
 {
-    g_return_if_fail (idtree);
+    g_return_if_fail( idtree );
 
-    g_tree_destroy (idtree);
+    g_tree_destroy( idtree );
 }
 
 /**
@@ -623,11 +624,11 @@ void itdb_track_id_tree_destroy (GTree *idtree)
  * Returns: the #Itdb_Track whose ID is @id, or NULL if such a track
  * couldn't be found
  */
-Itdb_Track *itdb_track_id_tree_by_id (GTree *idtree, guint32 id)
+Itdb_Track * itdb_track_id_tree_by_id( GTree * idtree, guint32 id )
 {
-    g_return_val_if_fail (idtree, NULL);
+    g_return_val_if_fail( idtree, NULL );
 
-    return (Itdb_Track *)g_tree_lookup (idtree, &id);
+    return ( Itdb_Track * )g_tree_lookup( idtree, &id );
 }
 
 /**
@@ -640,10 +641,10 @@ Itdb_Track *itdb_track_id_tree_by_id (GTree *idtree, guint32 id)
  *
  * Since: 0.7.0
  */
-gboolean itdb_track_has_thumbnails (Itdb_Track *track)
+gboolean itdb_track_has_thumbnails( Itdb_Track * track )
 {
-    g_return_val_if_fail (track != NULL, FALSE);
-    return ((track->artwork) && (track->artwork->thumbnail));
+    g_return_val_if_fail( track != NULL, FALSE );
+    return ( ( track->artwork ) && ( track->artwork->thumbnail ) );
 }
 
 /**
@@ -664,19 +665,22 @@ gboolean itdb_track_has_thumbnails (Itdb_Track *track)
  *
  * Since: 0.7.0
  */
-gpointer itdb_track_get_thumbnail (Itdb_Track *track, gint width, gint height)
+gpointer itdb_track_get_thumbnail( Itdb_Track * track, gint width, gint height )
 {
-    g_return_val_if_fail (track != NULL, NULL);
-    if (!itdb_track_has_thumbnails (track)) {
+    g_return_val_if_fail( track != NULL, NULL );
+    if( !itdb_track_has_thumbnails( track ) )
+    {
         return NULL;
     }
-    if (track->itdb != NULL) {
-        return itdb_thumb_to_pixbuf_at_size (track->itdb->device,
+    if( track->itdb != NULL )
+    {
+        return itdb_thumb_to_pixbuf_at_size( track->itdb->device,
                                              track->artwork->thumbnail,
-                                             width, height);
-    } else {
-        return itdb_thumb_to_pixbuf_at_size (NULL, track->artwork->thumbnail,
-                                             width, height);
+                                             width,
+                                             height );
+    }
+    else
+    {
+        return itdb_thumb_to_pixbuf_at_size( NULL, track->artwork->thumbnail, width, height );
     }
 }
-

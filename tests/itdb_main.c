@@ -30,7 +30,7 @@
  */
 
 #ifdef HAVE_CONFIG_H
-#  include <config.h>
+#include <config.h>
 #endif
 
 #include <stdio.h>
@@ -40,53 +40,52 @@
 
 #include "itdb.h"
 
-int
-main (int argc, char *argv[])
+int main( int argc, char * argv[] )
 {
-  GError *error=NULL;
-  Itdb_iTunesDB *itdb;
-  gchar *infile = NULL;
-  gchar *outfile = NULL;
+    GError *        error = NULL;
+    Itdb_iTunesDB * itdb;
+    gchar *         infile  = NULL;
+    gchar *         outfile = NULL;
 
-  if (argc >= 2)
-      infile = argv[1];
-  if (argc >= 3)
-      outfile = argv[2];
+    if( argc >= 2 )
+        infile = argv[ 1 ];
+    if( argc >= 3 )
+        outfile = argv[ 2 ];
 
-  if (infile == 0)
-  {
-      printf ("Usage: %s <infile> [<outfile>]\n",  g_basename(argv[0]));
-      exit (0);
-  }
+    if( infile == 0 )
+    {
+        printf( "Usage: %s <infile> [<outfile>]\n", g_basename( argv[ 0 ] ) );
+        exit( 0 );
+    }
 
-  itdb = itdb_parse_file (infile, &error);
-  printf ("%p\n", itdb);
+    itdb = itdb_parse_file( infile, &error );
+    printf( "%p\n", itdb );
 
-  if (error)
-  {
-      if (error->message)
-	  puts (error->message);
-      g_error_free (error);
-      error = NULL;
-  }
+    if( error )
+    {
+        if( error->message )
+            puts( error->message );
+        g_error_free( error );
+        error = NULL;
+    }
 
-  if (itdb)
-  {
-      printf ("tracks: %d\n", g_list_length (itdb->tracks));
-      printf ("playlists: %d\n", g_list_length (itdb->playlists));
+    if( itdb )
+    {
+        printf( "tracks: %d\n", g_list_length( itdb->tracks ) );
+        printf( "playlists: %d\n", g_list_length( itdb->playlists ) );
 
-      if (outfile)
-	  itdb_write_file (itdb, outfile, &error);
-      if (error)
-      {
-	  if (error->message)
-	      puts (error->message);
-	  g_error_free (error);
-	  error = NULL;
-      }
-  }
+        if( outfile )
+            itdb_write_file( itdb, outfile, &error );
+        if( error )
+        {
+            if( error->message )
+                puts( error->message );
+            g_error_free( error );
+            error = NULL;
+        }
+    }
 
-  itdb_free (itdb);
+    itdb_free( itdb );
 
-  return 0;
+    return 0;
 }

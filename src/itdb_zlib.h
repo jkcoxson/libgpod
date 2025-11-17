@@ -1,7 +1,7 @@
 /*
 |  Copyright (C) 2009 Christophe Fergeau <teuf@gnome.org>
 |  Part of the gtkpod project.
-| 
+|
 |  URL: http://www.gtkpod.org/
 |  URL: http://gtkpod.sourceforge.net/
 |
@@ -32,8 +32,8 @@ G_BEGIN_DECLS
 #include <glib.h>
 #include <itdb_private.h>
 
-G_GNUC_INTERNAL gboolean itdb_zlib_check_decompress_fimp (FImport *fimp);
-G_GNUC_INTERNAL gboolean itdb_zlib_check_compress_fexp (FExport *fexp);
+G_GNUC_INTERNAL gboolean itdb_zlib_check_decompress_fimp( FImport * fimp );
+G_GNUC_INTERNAL gboolean itdb_zlib_check_compress_fexp( FExport * fexp );
 
 G_END_DECLS
 

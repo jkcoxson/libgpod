@@ -36,7 +36,7 @@
 #define __ITDB_DEVICE_H__
 
 #ifdef HAVE_CONFIG_H
-#  include <config.h>
+#include <config.h>
 #endif
 
 #include "itdb.h"
@@ -75,12 +75,13 @@ enum _ItdbThumbFormat
 };
 
 typedef enum _ItdbChecksumType ItdbChecksumType;
-enum _ItdbChecksumType {
-    ITDB_CHECKSUM_UNKNOWN	= -1,
-    ITDB_CHECKSUM_NONE		= 0,
-    ITDB_CHECKSUM_HASH58	= 1,
-    ITDB_CHECKSUM_HASH72	= 2,
-    ITDB_CHECKSUM_HASHAB	= 3
+enum _ItdbChecksumType
+{
+    ITDB_CHECKSUM_UNKNOWN = -1,
+    ITDB_CHECKSUM_NONE    = 0,
+    ITDB_CHECKSUM_HASH58  = 1,
+    ITDB_CHECKSUM_HASH72  = 2,
+    ITDB_CHECKSUM_HASHAB  = 3
 };
 
 /**
@@ -96,7 +97,7 @@ enum _ItdbChecksumType {
  *                      otherwise.  (see itdb_set_sysinfo())
  * @timezone_shift:     The difference in seconds between the current timezone
  *                      and UTC
- * @iphone_sync_context:Private data passed as is to libimobiledevice by 
+ * @iphone_sync_context:Private data passed as is to libimobiledevice by
  *                      itdb_start/stop_sync
  * @iphone_sync_nest_level: Nesting count for itdb_start/stop_sync calls
  *                      itdb_start/stop_sync
@@ -107,15 +108,15 @@ enum _ItdbChecksumType {
  */
 struct _Itdb_Device
 {
-    gchar *mountpoint;
-    gint   musicdirs;
-    guint  byte_order;
-    GHashTable *sysinfo;
-    SysInfoIpodProperties *sysinfo_extended;
-    gboolean sysinfo_changed;
-    gint timezone_shift;
-    void *iphone_sync_context;
-    int iphone_sync_nest_level;
+    gchar *                 mountpoint;
+    gint                    musicdirs;
+    guint                   byte_order;
+    GHashTable *            sysinfo;
+    SysInfoIpodProperties * sysinfo_extended;
+    gboolean                sysinfo_changed;
+    gint                    timezone_shift;
+    void *                  iphone_sync_context;
+    int                     iphone_sync_nest_level;
 };
 
 /**
@@ -145,51 +146,52 @@ struct _Itdb_Device
  * write to a given .ithmb file. The format of the structure is based
  * on the way artwork formats are written to SysInfoExtended.
  */
-struct _Itdb_ArtworkFormat {
-        gint format_id;
-        gint width;
-        gint height;
-        ItdbThumbFormat format;
-        gint32 padding;
-        gboolean crop;
-        gint rotation;
-        guchar back_color[4];
+struct _Itdb_ArtworkFormat
+{
+    gint            format_id;
+    gint            width;
+    gint            height;
+    ItdbThumbFormat format;
+    gint32          padding;
+    gboolean        crop;
+    gint            rotation;
+    guchar          back_color[ 4 ];
 
-        gint display_width;
-        gboolean interlaced;
-        gint color_adjustment;
-        gdouble gamma;
-        gint associated_format;
-        gint row_bytes_alignment;
+    gint            display_width;
+    gboolean        interlaced;
+    gint            color_adjustment;
+    gdouble         gamma;
+    gint            associated_format;
+    gint            row_bytes_alignment;
 };
 
 /* Error domain */
-#define ITDB_DEVICE_ERROR itdb_device_error_quark ()
-GQuark     itdb_device_error_quark      (void);
+#define ITDB_DEVICE_ERROR itdb_device_error_quark()
+GQuark                                   itdb_device_error_quark( void );
 
-G_GNUC_INTERNAL GList *itdb_device_get_photo_formats (const Itdb_Device *device);
-G_GNUC_INTERNAL GList *itdb_device_get_cover_art_formats (const Itdb_Device *device);
-G_GNUC_INTERNAL GList *itdb_device_get_chapter_image_formats (const Itdb_Device *device);
-G_GNUC_INTERNAL gint itdb_device_musicdirs_number (Itdb_Device *device);
-G_GNUC_INTERNAL void itdb_device_autodetect_endianess (Itdb_Device *device);
-G_GNUC_INTERNAL const char *itdb_device_get_firewire_id (const Itdb_Device *device);
-G_GNUC_INTERNAL gboolean itdb_device_supports_sparse_artwork (const Itdb_Device *device);
-G_GNUC_INTERNAL gboolean itdb_device_supports_compressed_itunesdb (const Itdb_Device *device);
-G_GNUC_INTERNAL gboolean itdb_device_supports_sqlite_db (const Itdb_Device *device);
-G_GNUC_INTERNAL gboolean itdb_device_get_storage_info (Itdb_Device *device, guint64 *capacity, guint64 *free);
-G_GNUC_INTERNAL gboolean itdb_device_write_checksum (Itdb_Device *device,
-						     unsigned char *itdb_data,
-						     gsize itdb_len,
-						     GError **error);
-G_GNUC_INTERNAL void itdb_device_set_timezone_info (Itdb_Device *device);
-G_GNUC_INTERNAL gboolean itdb_device_is_iphone_family (const Itdb_Device *device);
-G_GNUC_INTERNAL gboolean itdb_device_is_shuffle (const Itdb_Device *device);
-G_GNUC_INTERNAL ItdbChecksumType itdb_device_get_checksum_type (const Itdb_Device *device);
-G_GNUC_INTERNAL enum ItdbShadowDBVersion itdb_device_get_shadowdb_version (const Itdb_Device *device);
-G_GNUC_INTERNAL gboolean itdb_device_get_hex_uuid (const Itdb_Device *device, unsigned char uuid[20]);
+G_GNUC_INTERNAL GList *                  itdb_device_get_photo_formats( const Itdb_Device * device );
+G_GNUC_INTERNAL GList *                  itdb_device_get_cover_art_formats( const Itdb_Device * device );
+G_GNUC_INTERNAL GList *                  itdb_device_get_chapter_image_formats( const Itdb_Device * device );
+G_GNUC_INTERNAL gint                     itdb_device_musicdirs_number( Itdb_Device * device );
+G_GNUC_INTERNAL void                     itdb_device_autodetect_endianess( Itdb_Device * device );
+G_GNUC_INTERNAL const char *             itdb_device_get_firewire_id( const Itdb_Device * device );
+G_GNUC_INTERNAL gboolean                 itdb_device_supports_sparse_artwork( const Itdb_Device * device );
+G_GNUC_INTERNAL gboolean                 itdb_device_supports_compressed_itunesdb( const Itdb_Device * device );
+G_GNUC_INTERNAL gboolean                 itdb_device_supports_sqlite_db( const Itdb_Device * device );
+G_GNUC_INTERNAL gboolean                 itdb_device_get_storage_info( Itdb_Device * device, guint64 * capacity, guint64 * free );
+G_GNUC_INTERNAL gboolean                 itdb_device_write_checksum( Itdb_Device *   device,
+                                                                     unsigned char * itdb_data,
+                                                                     gsize           itdb_len,
+                                                                     GError **       error );
+G_GNUC_INTERNAL void                     itdb_device_set_timezone_info( Itdb_Device * device );
+G_GNUC_INTERNAL gboolean                 itdb_device_is_iphone_family( const Itdb_Device * device );
+G_GNUC_INTERNAL gboolean                 itdb_device_is_shuffle( const Itdb_Device * device );
+G_GNUC_INTERNAL ItdbChecksumType         itdb_device_get_checksum_type( const Itdb_Device * device );
+G_GNUC_INTERNAL enum ItdbShadowDBVersion itdb_device_get_shadowdb_version( const Itdb_Device * device );
+G_GNUC_INTERNAL gboolean                 itdb_device_get_hex_uuid( const Itdb_Device * device, unsigned char uuid[ 20 ] );
 
 const Itdb_IpodInfo *
-itdb_ipod_info_from_serial (const char *serial);
+itdb_ipod_info_from_serial( const char * serial );
 
 G_END_DECLS
 

@@ -1,7 +1,7 @@
 /*
 |  Copyright (C) 2002-2007 Jorg Schuler <jcsjcs at users sourceforge net>
 |  Part of the gtkpod project.
-| 
+|
 |  URL: http://www.gtkpod.org/
 |  URL: http://gtkpod.sourceforge.net/
 |
@@ -36,7 +36,7 @@
 #define __ITUNESDB_H__
 
 #ifdef HAVE_CONFIG_H
-#  include <config.h>
+#include <config.h>
 #endif
 
 #include <sys/types.h>
@@ -48,7 +48,7 @@ G_BEGIN_DECLS
 /* G_GNUC_INTERNAL is defined in glib 2.6 */
 #ifndef G_GNUC_INTERNAL
 #define G_GNUC_INTERNAL
-#endif 
+#endif
 
 /**
  * ItdbUserDataDestroyFunc:
@@ -56,7 +56,7 @@ G_BEGIN_DECLS
  *
  * Function called to free userdata
  */
-typedef void (* ItdbUserDataDestroyFunc) (gpointer userdata);
+typedef void ( *ItdbUserDataDestroyFunc )( gpointer userdata );
 
 /**
  * ItdbUserDataDuplicateFunc:
@@ -66,25 +66,24 @@ typedef void (* ItdbUserDataDestroyFunc) (gpointer userdata);
  *
  * Returns: A #gpointer
  */
-typedef gpointer (* ItdbUserDataDuplicateFunc) (gpointer userdata);
+typedef gpointer ( *ItdbUserDataDuplicateFunc )( gpointer userdata );
 
 /* public structures */
-typedef struct _Itdb_Device Itdb_Device;
-typedef struct _Itdb_IpodInfo Itdb_IpodInfo;
-typedef struct _Itdb_Artwork Itdb_Artwork;
+typedef struct _Itdb_Device        Itdb_Device;
+typedef struct _Itdb_IpodInfo      Itdb_IpodInfo;
+typedef struct _Itdb_Artwork       Itdb_Artwork;
 typedef struct _Itdb_ArtworkFormat Itdb_ArtworkFormat;
-typedef struct _Itdb_Thumb Itdb_Thumb;
-typedef struct _Itdb_SPLPref Itdb_SPLPref;
-typedef struct _Itdb_SPLRule Itdb_SPLRule;
-typedef struct _Itdb_SPLRules Itdb_SPLRules;
-typedef struct _Itdb_iTunesDB Itdb_iTunesDB;
-typedef struct _Itdb_PhotoDB Itdb_PhotoDB;
-typedef struct _Itdb_Playlist Itdb_Playlist;
-typedef struct _Itdb_PhotoAlbum Itdb_PhotoAlbum;
-typedef struct _Itdb_Track Itdb_Track;
-typedef struct _Itdb_Chapter Itdb_Chapter;
-typedef struct _Itdb_Chapterdata Itdb_Chapterdata;
-
+typedef struct _Itdb_Thumb         Itdb_Thumb;
+typedef struct _Itdb_SPLPref       Itdb_SPLPref;
+typedef struct _Itdb_SPLRule       Itdb_SPLRule;
+typedef struct _Itdb_SPLRules      Itdb_SPLRules;
+typedef struct _Itdb_iTunesDB      Itdb_iTunesDB;
+typedef struct _Itdb_PhotoDB       Itdb_PhotoDB;
+typedef struct _Itdb_Playlist      Itdb_Playlist;
+typedef struct _Itdb_PhotoAlbum    Itdb_PhotoAlbum;
+typedef struct _Itdb_Track         Itdb_Track;
+typedef struct _Itdb_Chapter       Itdb_Chapter;
+typedef struct _Itdb_Chapterdata   Itdb_Chapterdata;
 
 /* ------------------------------------------------------------ *\
  *
@@ -133,7 +132,8 @@ typedef struct _Itdb_Chapterdata Itdb_Chapterdata;
  *
  * Since: 0.4.0
  */
-typedef enum {
+typedef enum
+{
     ITDB_IPOD_GENERATION_UNKNOWN,
     ITDB_IPOD_GENERATION_FIRST,
     ITDB_IPOD_GENERATION_SECOND,
@@ -216,7 +216,8 @@ typedef enum {
  *
  * Since: 0.4.0
  */
-typedef enum {
+typedef enum
+{
     ITDB_IPOD_MODEL_INVALID,
     ITDB_IPOD_MODEL_UNKNOWN,
     ITDB_IPOD_MODEL_COLOR,
@@ -285,26 +286,25 @@ typedef enum {
  *
  * Since: 0.4.0
  */
-struct _Itdb_IpodInfo {
-    const gchar *model_number;
-    const double capacity;
-    const Itdb_IpodModel ipod_model;
+struct _Itdb_IpodInfo
+{
+    const gchar *             model_number;
+    const double              capacity;
+    const Itdb_IpodModel      ipod_model;
     const Itdb_IpodGeneration ipod_generation;
-    const guint musicdirs;
+    const guint               musicdirs;
     /* reserved for future use */
-    const gint32 reserved_int1;
-    const gint32 reserved_int2;
-    gconstpointer reserved1;
-    gconstpointer reserved2;
+    const gint32              reserved_int1;
+    const gint32              reserved_int2;
+    gconstpointer             reserved1;
+    gconstpointer             reserved2;
 };
-
 
 /* ------------------------------------------------------------ *\
  *
  * Smart Playlists (Rules)
  *
 \* ------------------------------------------------------------ */
-
 
 /* Most of the knowledge about smart playlists has been provided by
    Samuel "Otto" Wood (sam dot wood at gmail dot com) who let me dig
@@ -319,7 +319,7 @@ struct _Itdb_IpodInfo {
  *
  * Since: 0.5.0
  */
-#define ITDB_SPL_STRING_MAXLEN 255
+#define ITDB_SPL_STRING_MAXLEN   255
 
 /**
  * ITDB_SPL_DATE_IDENTIFIER:
@@ -328,7 +328,7 @@ struct _Itdb_IpodInfo {
  *
  * Since: 0.5.0
  */
-#define ITDB_SPL_DATE_IDENTIFIER (G_GINT64_CONSTANT (0x2dae2dae2dae2daeU))
+#define ITDB_SPL_DATE_IDENTIFIER ( G_GINT64_CONSTANT( 0x2dae2dae2dae2daeU ) )
 
 /* Definitions for smart playlists */
 
@@ -340,9 +340,10 @@ struct _Itdb_IpodInfo {
  *
  * Types for smart playlist rules match_operator
  */
-typedef enum {
+typedef enum
+{
     ITDB_SPLMATCH_AND = 0,
-    ITDB_SPLMATCH_OR = 1
+    ITDB_SPLMATCH_OR  = 1
 } ItdbSPLMatch;
 
 /**
@@ -357,7 +358,8 @@ typedef enum {
  *
  * Since: 0.5.0
  */
-typedef enum {
+typedef enum
+{
     ITDB_LIMITTYPE_MINUTES = 0x01,
     ITDB_LIMITTYPE_MB      = 0x02,
     ITDB_LIMITTYPE_SONGS   = 0x03,
@@ -398,20 +400,21 @@ typedef enum {
  *
  * Since: 0.5.0
  */
-typedef enum {
-    ITDB_LIMITSORT_RANDOM = 0x02,
-    ITDB_LIMITSORT_SONG_NAME = 0x03,
-    ITDB_LIMITSORT_ALBUM = 0x04,
-    ITDB_LIMITSORT_ARTIST = 0x05,
-    ITDB_LIMITSORT_GENRE = 0x07,
-    ITDB_LIMITSORT_MOST_RECENTLY_ADDED = 0x10,
-    ITDB_LIMITSORT_LEAST_RECENTLY_ADDED = 0x80000010, /* See note above */
-    ITDB_LIMITSORT_MOST_OFTEN_PLAYED = 0x14,
-    ITDB_LIMITSORT_LEAST_OFTEN_PLAYED = 0x80000014,   /* See note above */
-    ITDB_LIMITSORT_MOST_RECENTLY_PLAYED = 0x15,
-    ITDB_LIMITSORT_LEAST_RECENTLY_PLAYED = 0x80000015,/* See note above */
-    ITDB_LIMITSORT_HIGHEST_RATING = 0x17,
-    ITDB_LIMITSORT_LOWEST_RATING = 0x80000017,        /* See note above */
+typedef enum
+{
+    ITDB_LIMITSORT_RANDOM                = 0x02,
+    ITDB_LIMITSORT_SONG_NAME             = 0x03,
+    ITDB_LIMITSORT_ALBUM                 = 0x04,
+    ITDB_LIMITSORT_ARTIST                = 0x05,
+    ITDB_LIMITSORT_GENRE                 = 0x07,
+    ITDB_LIMITSORT_MOST_RECENTLY_ADDED   = 0x10,
+    ITDB_LIMITSORT_LEAST_RECENTLY_ADDED  = 0x80000010, /* See note above */
+    ITDB_LIMITSORT_MOST_OFTEN_PLAYED     = 0x14,
+    ITDB_LIMITSORT_LEAST_OFTEN_PLAYED    = 0x80000014, /* See note above */
+    ITDB_LIMITSORT_MOST_RECENTLY_PLAYED  = 0x15,
+    ITDB_LIMITSORT_LEAST_RECENTLY_PLAYED = 0x80000015, /* See note above */
+    ITDB_LIMITSORT_HIGHEST_RATING        = 0x17,
+    ITDB_LIMITSORT_LOWEST_RATING         = 0x80000017, /* See note above */
 } ItdbLimitSort;
 
 /**
@@ -462,47 +465,47 @@ typedef enum {
  * </informalexample>
  *
  * Since: 0.5.0
-*/
-typedef enum {
-    ITDB_SPLACTION_IS_INT = 0x00000001,
-    ITDB_SPLACTION_IS_GREATER_THAN = 0x00000010,
-    ITDB_SPLACTION_IS_LESS_THAN = 0x00000040,
-    ITDB_SPLACTION_IS_IN_THE_RANGE = 0x00000100,
-    ITDB_SPLACTION_IS_IN_THE_LAST = 0x00000200,
-    ITDB_SPLACTION_BINARY_AND = 0x00000400,
+ */
+typedef enum
+{
+    ITDB_SPLACTION_IS_INT              = 0x00000001,
+    ITDB_SPLACTION_IS_GREATER_THAN     = 0x00000010,
+    ITDB_SPLACTION_IS_LESS_THAN        = 0x00000040,
+    ITDB_SPLACTION_IS_IN_THE_RANGE     = 0x00000100,
+    ITDB_SPLACTION_IS_IN_THE_LAST      = 0x00000200,
+    ITDB_SPLACTION_BINARY_AND          = 0x00000400,
     /* This action has been seen in the smart playlists stored in mhsd5
-     * on recent ipods. It operates on the "video kind" field. 
+     * on recent ipods. It operates on the "video kind" field.
      * It uses integer values, and the from/to values are different.
      * The "from" value might be the list of bits that are allowed to be set
      * in the value we are matching, and the "to" value might be a value
-     * that must be set in the value we are matching. For example, there's 
-     * a TVShow playlist using that action, from is 0x208044, to is 0x40. 
+     * that must be set in the value we are matching. For example, there's
+     * a TVShow playlist using that action, from is 0x208044, to is 0x40.
      * "video kind" is a bitfield so the 1st value let us filter out
      * entries with unwanted bits, and the second one ensures we have a
      * TVShow. A match could be tested with:
      * is_match = (((val & from) == val) && (val & to))
      * I'm not sure what this becomes when this action is negated...
      */
-    ITDB_SPLACTION_BINARY_UNKNOWN1 = 0x00000800,
+    ITDB_SPLACTION_BINARY_UNKNOWN1     = 0x00000800,
 
-    ITDB_SPLACTION_IS_STRING = 0x01000001,
-    ITDB_SPLACTION_CONTAINS = 0x01000002,
-    ITDB_SPLACTION_STARTS_WITH = 0x01000004,
-    ITDB_SPLACTION_ENDS_WITH = 0x01000008,
+    ITDB_SPLACTION_IS_STRING           = 0x01000001,
+    ITDB_SPLACTION_CONTAINS            = 0x01000002,
+    ITDB_SPLACTION_STARTS_WITH         = 0x01000004,
+    ITDB_SPLACTION_ENDS_WITH           = 0x01000008,
 
-    ITDB_SPLACTION_IS_NOT_INT = 0x02000001,
+    ITDB_SPLACTION_IS_NOT_INT          = 0x02000001,
     ITDB_SPLACTION_IS_NOT_GREATER_THAN = 0x02000010,
-    ITDB_SPLACTION_IS_NOT_LESS_THAN = 0x02000040,
+    ITDB_SPLACTION_IS_NOT_LESS_THAN    = 0x02000040,
     ITDB_SPLACTION_IS_NOT_IN_THE_RANGE = 0x02000100,
-    ITDB_SPLACTION_IS_NOT_IN_THE_LAST = 0x02000200,
-    ITDB_SPLACTION_NOT_BINARY_AND = 0x02000400,
-    ITDB_SPLACTION_BINARY_UNKNOWN2 = 0x02000800,
+    ITDB_SPLACTION_IS_NOT_IN_THE_LAST  = 0x02000200,
+    ITDB_SPLACTION_NOT_BINARY_AND      = 0x02000400,
+    ITDB_SPLACTION_BINARY_UNKNOWN2     = 0x02000800,
 
-
-    ITDB_SPLACTION_IS_NOT = 0x03000001,
-    ITDB_SPLACTION_DOES_NOT_CONTAIN = 0x03000002,
+    ITDB_SPLACTION_IS_NOT              = 0x03000001,
+    ITDB_SPLACTION_DOES_NOT_CONTAIN    = 0x03000002,
     ITDB_SPLACTION_DOES_NOT_START_WITH = 0x03000004,
-    ITDB_SPLACTION_DOES_NOT_END_WITH = 0x03000008,
+    ITDB_SPLACTION_DOES_NOT_END_WITH   = 0x03000008,
 } ItdbSPLAction;
 
 /**
@@ -563,7 +566,6 @@ typedef enum
     ITDB_SPLAT_BINARY_AND
 } ItdbSPLActionType;
 
-
 /**
  * ItdbSPLActionLast:
  * @ITDB_SPLACTION_LAST_DAYS_VALUE:   Seconds in 24 hours
@@ -576,30 +578,31 @@ typedef enum
  *
  * Since: 0.5.0
  */
-typedef enum {
-    ITDB_SPLACTION_LAST_DAYS_VALUE = 86400,    /* nr of secs in 24 hours */
-    ITDB_SPLACTION_LAST_WEEKS_VALUE = 604800,  /* nr of secs in 7 days   */
-    ITDB_SPLACTION_LAST_MONTHS_VALUE = 2628000,/* nr of secs in 30.4167
-						  days ~= 1 month */
+typedef enum
+{
+    ITDB_SPLACTION_LAST_DAYS_VALUE   = 86400,   /* nr of secs in 24 hours */
+    ITDB_SPLACTION_LAST_WEEKS_VALUE  = 604800,  /* nr of secs in 7 days   */
+    ITDB_SPLACTION_LAST_MONTHS_VALUE = 2628000, /* nr of secs in 30.4167
+                                                   days ~= 1 month */
 } ItdbSPLActionLast;
 
 #if 0
 // Hey, why limit ourselves to what iTunes can do? If the iPod can deal with it, excellent!
-#define ITDB_SPLACTION_LAST_HOURS_VALUE		3600		// number of seconds in 1 hour
-#define ITDB_SPLACTION_LAST_MINUTES_VALUE	60			// number of seconds in 1 minute
-#define ITDB_SPLACTION_LAST_YEARS_VALUE		31536000 	// number of seconds in 365 days
+#define ITDB_SPLACTION_LAST_HOURS_VALUE      3600     // number of seconds in 1 hour
+#define ITDB_SPLACTION_LAST_MINUTES_VALUE    60       // number of seconds in 1 minute
+#define ITDB_SPLACTION_LAST_YEARS_VALUE      31536000 // number of seconds in 365 days
 
 /* fun ones.. Near as I can tell, all of these work. It's open like that. :)*/
-#define ITDB_SPLACTION_LAST_LUNARCYCLE_VALUE	2551443		// a "lunar cycle" is the time it takes the moon to circle the earth
-#define ITDB_SPLACTION_LAST_SIDEREAL_DAY		86164		// a "sidereal day" is time in one revolution of earth on its axis
-#define ITDB_SPLACTION_LAST_SWATCH_BEAT		86			// a "swatch beat" is 1/1000th of a day.. search for "internet time" on google
-#define ITDB_SPLACTION_LAST_MOMENT			90			// a "moment" is 1/40th of an hour, or 1.5 minutes
-#define ITDB_SPLACTION_LAST_OSTENT			600			// an "ostent" is 1/10th of an hour, or 6 minutes
-#define ITDB_SPLACTION_LAST_FORTNIGHT		1209600 	// a "fortnight" is 14 days
-#define ITDB_SPLACTION_LAST_VINAL			1728000 	// a "vinal" is 20 days
-#define ITDB_SPLACTION_LAST_QUARTER			7889231		// a "quarter" is a quarter year
-#define ITDB_SPLACTION_LAST_SOLAR_YEAR       31556926 	// a "solar year" is the time it takes the earth to go around the sun
-#define ITDB_SPLACTION_LAST_SIDEREAL_YEAR 	31558150	// a "sidereal year" is the time it takes the earth to reach the same point in space again, compared to the stars
+#define ITDB_SPLACTION_LAST_LUNARCYCLE_VALUE 2551443  // a "lunar cycle" is the time it takes the moon to circle the earth
+#define ITDB_SPLACTION_LAST_SIDEREAL_DAY     86164    // a "sidereal day" is time in one revolution of earth on its axis
+#define ITDB_SPLACTION_LAST_SWATCH_BEAT      86       // a "swatch beat" is 1/1000th of a day.. search for "internet time" on google
+#define ITDB_SPLACTION_LAST_MOMENT           90       // a "moment" is 1/40th of an hour, or 1.5 minutes
+#define ITDB_SPLACTION_LAST_OSTENT           600      // an "ostent" is 1/10th of an hour, or 6 minutes
+#define ITDB_SPLACTION_LAST_FORTNIGHT        1209600  // a "fortnight" is 14 days
+#define ITDB_SPLACTION_LAST_VINAL            1728000  // a "vinal" is 20 days
+#define ITDB_SPLACTION_LAST_QUARTER          7889231  // a "quarter" is a quarter year
+#define ITDB_SPLACTION_LAST_SOLAR_YEAR       31556926 // a "solar year" is the time it takes the earth to go around the sun
+#define ITDB_SPLACTION_LAST_SIDEREAL_YEAR    31558150 // a "sidereal year" is the time it takes the earth to reach the same point in space again, compared to the stars
 #endif
 
 /**
@@ -650,47 +653,48 @@ typedef enum {
  *
  * Since: 0.5.0
  */
-typedef enum {
-    ITDB_SPLFIELD_SONG_NAME = 0x02,
-    ITDB_SPLFIELD_ALBUM = 0x03,
-    ITDB_SPLFIELD_ARTIST = 0x04,
-    ITDB_SPLFIELD_BITRATE = 0x05,
-    ITDB_SPLFIELD_SAMPLE_RATE = 0x06,
-    ITDB_SPLFIELD_YEAR = 0x07,
-    ITDB_SPLFIELD_GENRE = 0x08,
-    ITDB_SPLFIELD_KIND = 0x09,
-    ITDB_SPLFIELD_DATE_MODIFIED = 0x0a,
-    ITDB_SPLFIELD_TRACKNUMBER = 0x0b,
-    ITDB_SPLFIELD_SIZE = 0x0c,
-    ITDB_SPLFIELD_TIME = 0x0d,
-    ITDB_SPLFIELD_COMMENT = 0x0e,
-    ITDB_SPLFIELD_DATE_ADDED = 0x10,
-    ITDB_SPLFIELD_COMPOSER = 0x12,
-    ITDB_SPLFIELD_PLAYCOUNT = 0x16,
-    ITDB_SPLFIELD_LAST_PLAYED = 0x17,
-    ITDB_SPLFIELD_DISC_NUMBER = 0x18,
-    ITDB_SPLFIELD_RATING = 0x19,
-    ITDB_SPLFIELD_COMPILATION = 0x1f,
-    ITDB_SPLFIELD_BPM = 0x23,
-    ITDB_SPLFIELD_GROUPING = 0x27,
-    ITDB_SPLFIELD_PLAYLIST = 0x28,
-    ITDB_SPLFIELD_PURCHASE = 0x29,
-    ITDB_SPLFIELD_DESCRIPTION = 0x36,
-    ITDB_SPLFIELD_CATEGORY = 0x37,
-    ITDB_SPLFIELD_PODCAST = 0x39,
-    ITDB_SPLFIELD_VIDEO_KIND = 0x3c,
-    ITDB_SPLFIELD_TVSHOW = 0x3e,
-    ITDB_SPLFIELD_SEASON_NR = 0x3f,
-    ITDB_SPLFIELD_SKIPCOUNT = 0x44,
-    ITDB_SPLFIELD_LAST_SKIPPED = 0x45,
-    ITDB_SPLFIELD_ALBUMARTIST = 0x47,
-    ITDB_SPLFIELD_SORT_SONG_NAME = 0x4e,
-    ITDB_SPLFIELD_SORT_ALBUM = 0x4f,
-    ITDB_SPLFIELD_SORT_ARTIST = 0x50,
+typedef enum
+{
+    ITDB_SPLFIELD_SONG_NAME        = 0x02,
+    ITDB_SPLFIELD_ALBUM            = 0x03,
+    ITDB_SPLFIELD_ARTIST           = 0x04,
+    ITDB_SPLFIELD_BITRATE          = 0x05,
+    ITDB_SPLFIELD_SAMPLE_RATE      = 0x06,
+    ITDB_SPLFIELD_YEAR             = 0x07,
+    ITDB_SPLFIELD_GENRE            = 0x08,
+    ITDB_SPLFIELD_KIND             = 0x09,
+    ITDB_SPLFIELD_DATE_MODIFIED    = 0x0a,
+    ITDB_SPLFIELD_TRACKNUMBER      = 0x0b,
+    ITDB_SPLFIELD_SIZE             = 0x0c,
+    ITDB_SPLFIELD_TIME             = 0x0d,
+    ITDB_SPLFIELD_COMMENT          = 0x0e,
+    ITDB_SPLFIELD_DATE_ADDED       = 0x10,
+    ITDB_SPLFIELD_COMPOSER         = 0x12,
+    ITDB_SPLFIELD_PLAYCOUNT        = 0x16,
+    ITDB_SPLFIELD_LAST_PLAYED      = 0x17,
+    ITDB_SPLFIELD_DISC_NUMBER      = 0x18,
+    ITDB_SPLFIELD_RATING           = 0x19,
+    ITDB_SPLFIELD_COMPILATION      = 0x1f,
+    ITDB_SPLFIELD_BPM              = 0x23,
+    ITDB_SPLFIELD_GROUPING         = 0x27,
+    ITDB_SPLFIELD_PLAYLIST         = 0x28,
+    ITDB_SPLFIELD_PURCHASE         = 0x29,
+    ITDB_SPLFIELD_DESCRIPTION      = 0x36,
+    ITDB_SPLFIELD_CATEGORY         = 0x37,
+    ITDB_SPLFIELD_PODCAST          = 0x39,
+    ITDB_SPLFIELD_VIDEO_KIND       = 0x3c,
+    ITDB_SPLFIELD_TVSHOW           = 0x3e,
+    ITDB_SPLFIELD_SEASON_NR        = 0x3f,
+    ITDB_SPLFIELD_SKIPCOUNT        = 0x44,
+    ITDB_SPLFIELD_LAST_SKIPPED     = 0x45,
+    ITDB_SPLFIELD_ALBUMARTIST      = 0x47,
+    ITDB_SPLFIELD_SORT_SONG_NAME   = 0x4e,
+    ITDB_SPLFIELD_SORT_ALBUM       = 0x4f,
+    ITDB_SPLFIELD_SORT_ARTIST      = 0x50,
     ITDB_SPLFIELD_SORT_ALBUMARTIST = 0x51,
-    ITDB_SPLFIELD_SORT_COMPOSER = 0x52,
-    ITDB_SPLFIELD_SORT_TVSHOW = 0x53,
-    ITDB_SPLFIELD_ALBUM_RATING = 0x5a
+    ITDB_SPLFIELD_SORT_COMPOSER    = 0x52,
+    ITDB_SPLFIELD_SORT_TVSHOW      = 0x53,
+    ITDB_SPLFIELD_ALBUM_RATING     = 0x5a
 } ItdbSPLField;
 
 /**
@@ -714,15 +718,15 @@ typedef enum {
  */
 struct _Itdb_SPLPref
 {
-    guint8  liveupdate;
-    guint8  checkrules;
-    guint8  checklimits;
-    guint32 limittype;
-    guint32 limitsort;
-    guint32 limitvalue;
-    guint8  matchcheckedonly;
-    gint32 reserved_int1;
-    gint32 reserved_int2;
+    guint8   liveupdate;
+    guint8   checkrules;
+    guint8   checklimits;
+    guint32  limittype;
+    guint32  limitsort;
+    guint32  limitvalue;
+    guint8   matchcheckedonly;
+    gint32   reserved_int1;
+    gint32   reserved_int2;
     gpointer reserved1;
     gpointer reserved2;
 };
@@ -765,23 +769,23 @@ struct _Itdb_SPLPref
  */
 struct _Itdb_SPLRule
 {
-    guint32 field;
-    guint32 action;
-    gchar *string;
-    guint64 fromvalue;
-    gint64 fromdate;
-    guint64 fromunits;
-    guint64 tovalue;
-    gint64 todate;
-    guint64 tounits;
-    guint32 unk052;
-    guint32 unk056;
-    guint32 unk060;
-    guint32 unk064;
-    guint32 unk068;
+    guint32  field;
+    guint32  action;
+    gchar *  string;
+    guint64  fromvalue;
+    gint64   fromdate;
+    guint64  fromunits;
+    guint64  tovalue;
+    gint64   todate;
+    guint64  tounits;
+    guint32  unk052;
+    guint32  unk056;
+    guint32  unk060;
+    guint32  unk064;
+    guint32  unk068;
     /* reserved for future use */
-    gint32 reserved_int1;
-    gint32 reserved_int2;
+    gint32   reserved_int1;
+    gint32   reserved_int2;
     gpointer reserved1;
     gpointer reserved2;
 };
@@ -803,16 +807,15 @@ struct _Itdb_SPLRule
  */
 struct _Itdb_SPLRules
 {
-    guint32 unk004;
-    guint32 match_operator;
-    GList *rules;
+    guint32  unk004;
+    guint32  match_operator;
+    GList *  rules;
     /* reserved for future use */
-    gint32 reserved_int1;
-    gint32 reserved_int2;
+    gint32   reserved_int1;
+    gint32   reserved_int2;
     gpointer reserved1;
     gpointer reserved2;
 };
-
 
 /* ------------------------------------------------------------ *\
  *
@@ -836,11 +839,11 @@ struct _Itdb_SPLRules
  */
 struct _Itdb_Chapter
 {
-    guint32 startpos;
-    gchar *chaptertitle;
+    guint32  startpos;
+    gchar *  chaptertitle;
     /* reserved for future use */
-    gint32 reserved_int1;
-    gint32 reserved_int2;
+    gint32   reserved_int1;
+    gint32   reserved_int2;
     gpointer reserved1;
     gpointer reserved2;
 };
@@ -862,17 +865,16 @@ struct _Itdb_Chapter
  */
 struct _Itdb_Chapterdata
 {
-    GList *chapters;
-    guint32 unk024;
-    guint32 unk028;
-    guint32 unk032;
+    GList *  chapters;
+    guint32  unk024;
+    guint32  unk028;
+    guint32  unk032;
     /* reserved for future use */
-    gint32 reserved_int1;
-    gint32 reserved_int2;
+    gint32   reserved_int1;
+    gint32   reserved_int2;
     gpointer reserved1;
     gpointer reserved2;
 };
-
 
 /* ------------------------------------------------------------ *\
  *
@@ -916,27 +918,28 @@ struct _Itdb_Chapterdata
  *
  * Since: 0.3.0
  */
-struct _Itdb_Artwork {
-    Itdb_Thumb *thumbnail;
-    guint32 id;
-    guint64 dbid;
-    gint32  unk028;
-    guint32 rating;
-    gint32  unk036;
-    time_t  creation_date;
-    time_t  digitized_date;
-    guint32 artwork_size;
+struct _Itdb_Artwork
+{
+    Itdb_Thumb *              thumbnail;
+    guint32                   id;
+    guint64                   dbid;
+    gint32                    unk028;
+    guint32                   rating;
+    gint32                    unk036;
+    time_t                    creation_date;
+    time_t                    digitized_date;
+    guint32                   artwork_size;
     /* reserved for future use */
-    gint32 reserved_int1;
-    gint32 reserved_int2;
-    gpointer reserved1;
-    gpointer reserved2;
+    gint32                    reserved_int1;
+    gint32                    reserved_int2;
+    gpointer                  reserved1;
+    gpointer                  reserved2;
     /* below is for use by application */
-    guint64 usertype;
-    gpointer userdata;
+    guint64                   usertype;
+    gpointer                  userdata;
     /* functions called to duplicate/free userdata */
     ItdbUserDataDuplicateFunc userdata_duplicate;
-    ItdbUserDataDestroyFunc userdata_destroy;
+    ItdbUserDataDestroyFunc   userdata_destroy;
 };
 
 /**
@@ -959,20 +962,20 @@ struct _Itdb_Artwork {
  */
 struct _Itdb_PhotoDB
 {
-    GList *photos;
-    GList *photoalbums;
-    Itdb_Device *device;
+    GList *                   photos;
+    GList *                   photoalbums;
+    Itdb_Device *             device;
     /* reserved for future use */
-    gint32 reserved_int1;
-    gint32 reserved_int2;
-    gpointer reserved1;
-    gpointer reserved2;
+    gint32                    reserved_int1;
+    gint32                    reserved_int2;
+    gpointer                  reserved1;
+    gpointer                  reserved2;
     /* below is for use by application */
-    guint64 usertype;
-    gpointer userdata;
+    guint64                   usertype;
+    gpointer                  userdata;
     /* functions called to duplicate/free userdata */
     ItdbUserDataDuplicateFunc userdata_duplicate;
-    ItdbUserDataDestroyFunc userdata_destroy;
+    ItdbUserDataDestroyFunc   userdata_destroy;
 };
 
 typedef struct _Itdb_iTunesDB_Private Itdb_iTunesDB_Private;
@@ -997,23 +1000,23 @@ typedef struct _Itdb_iTunesDB_Private Itdb_iTunesDB_Private;
  */
 struct _Itdb_iTunesDB
 {
-    GList *tracks;
-    GList *playlists;
-    gchar *filename;
-    Itdb_Device *device;
-    guint32 version;
-    guint64 id;
-    gint32 tzoffset;
+    GList *                   tracks;
+    GList *                   playlists;
+    gchar *                   filename;
+    Itdb_Device *             device;
+    guint32                   version;
+    guint64                   id;
+    gint32                    tzoffset;
     /* reserved for future use */
-    gint32 reserved_int2;
-    Itdb_iTunesDB_Private *priv;
-    gpointer reserved2;
+    gint32                    reserved_int2;
+    Itdb_iTunesDB_Private *   priv;
+    gpointer                  reserved2;
     /* below is for use by application */
-    guint64 usertype;
-    gpointer userdata;
+    guint64                   usertype;
+    gpointer                  userdata;
     /* functions called to duplicate/free userdata */
     ItdbUserDataDuplicateFunc userdata_duplicate;
-    ItdbUserDataDestroyFunc userdata_destroy;
+    ItdbUserDataDestroyFunc   userdata_destroy;
 };
 
 /**
@@ -1056,36 +1059,36 @@ struct _Itdb_iTunesDB
  */
 struct _Itdb_PhotoAlbum
 {
-    Itdb_PhotoDB *photodb;
-    gchar *name;
-    GList *members;
-    guint8 album_type;
-    guint8 playmusic;
-    guint8 repeat;
-    guint8 random;
-    guint8 show_titles;
-    guint8 transition_direction;
-    gint32 slide_duration;
-    gint32 transition_duration;
-    gint64 song_id;
-    gint32 unk024;
-    gint16 unk028;
-    gint32 unk044;
-    gint32 unk048;
+    Itdb_PhotoDB *            photodb;
+    gchar *                   name;
+    GList *                   members;
+    guint8                    album_type;
+    guint8                    playmusic;
+    guint8                    repeat;
+    guint8                    random;
+    guint8                    show_titles;
+    guint8                    transition_direction;
+    gint32                    slide_duration;
+    gint32                    transition_duration;
+    gint64                    song_id;
+    gint32                    unk024;
+    gint16                    unk028;
+    gint32                    unk044;
+    gint32                    unk048;
     /* set automatically at time of writing the PhotoDB */
-    gint32  album_id;
-    gint32  prev_album_id;
+    gint32                    album_id;
+    gint32                    prev_album_id;
     /* reserved for future use */
-    gint32 reserved_int1;
-    gint32 reserved_int2;
-    gpointer reserved1;
-    gpointer reserved2;
+    gint32                    reserved_int1;
+    gint32                    reserved_int2;
+    gpointer                  reserved1;
+    gpointer                  reserved2;
     /* below is for use by application */
-    guint64 usertype;
-    gpointer userdata;
+    guint64                   usertype;
+    gpointer                  userdata;
     /* functions called to duplicate/free userdata */
     ItdbUserDataDuplicateFunc userdata_duplicate;
-    ItdbUserDataDestroyFunc userdata_destroy;
+    ItdbUserDataDestroyFunc   userdata_destroy;
 };
 
 typedef struct _Itdb_Playlist_Private Itdb_Playlist_Private;
@@ -1127,36 +1130,35 @@ typedef struct _Itdb_Playlist_Private Itdb_Playlist_Private;
  */
 struct _Itdb_Playlist
 {
-    Itdb_iTunesDB *itdb;
-    gchar *name;
-    guint8 type;
-    guint8 flag1;
-    guint8 flag2;
-    guint8 flag3;
-    gint  num;
-    GList *members;
-    gboolean is_spl;
-    time_t timestamp;
-    guint64 id;
-    guint32 sortorder;
-    guint32 podcastflag;
-    Itdb_SPLPref splpref;
-    Itdb_SPLRules splrules;
-    gpointer reserved100;
-    gpointer reserved101;
+    Itdb_iTunesDB *           itdb;
+    gchar *                   name;
+    guint8                    type;
+    guint8                    flag1;
+    guint8                    flag2;
+    guint8                    flag3;
+    gint                      num;
+    GList *                   members;
+    gboolean                  is_spl;
+    time_t                    timestamp;
+    guint64                   id;
+    guint32                   sortorder;
+    guint32                   podcastflag;
+    Itdb_SPLPref              splpref;
+    Itdb_SPLRules             splrules;
+    gpointer                  reserved100;
+    gpointer                  reserved101;
     /* reserved for future use */
-    gint32 reserved_int1;
-    gint32 reserved_int2;
-    Itdb_Playlist_Private *priv;
-    gpointer reserved2;
+    gint32                    reserved_int1;
+    gint32                    reserved_int2;
+    Itdb_Playlist_Private *   priv;
+    gpointer                  reserved2;
     /* below is for use by application */
-    guint64 usertype;
-    gpointer userdata;
+    guint64                   usertype;
+    gpointer                  userdata;
     /* functions called to duplicate/free userdata */
     ItdbUserDataDuplicateFunc userdata_duplicate;
-    ItdbUserDataDestroyFunc userdata_destroy;
+    ItdbUserDataDestroyFunc   userdata_destroy;
 };
-
 
 /**
  * ItdbPlaylistSortOrder:
@@ -1193,41 +1195,40 @@ struct _Itdb_Playlist
  */
 typedef enum
 {
-    ITDB_PSO_MANUAL = 1,
-/*    ITDB_PSO_UNKNOWN = 2, */
-    ITDB_PSO_TITLE = 3,
-    ITDB_PSO_ALBUM = 4,
-    ITDB_PSO_ARTIST = 5,
-    ITDB_PSO_BITRATE = 6,
-    ITDB_PSO_GENRE = 7,
-    ITDB_PSO_FILETYPE = 8,
+    ITDB_PSO_MANUAL        = 1,
+    /*    ITDB_PSO_UNKNOWN = 2, */
+    ITDB_PSO_TITLE         = 3,
+    ITDB_PSO_ALBUM         = 4,
+    ITDB_PSO_ARTIST        = 5,
+    ITDB_PSO_BITRATE       = 6,
+    ITDB_PSO_GENRE         = 7,
+    ITDB_PSO_FILETYPE      = 8,
     ITDB_PSO_TIME_MODIFIED = 9,
-    ITDB_PSO_TRACK_NR = 10,
-    ITDB_PSO_SIZE = 11,
-    ITDB_PSO_TIME = 12,  /* ? */
-    ITDB_PSO_YEAR = 13,
-    ITDB_PSO_SAMPLERATE = 14,
-    ITDB_PSO_COMMENT = 15,
-    ITDB_PSO_TIME_ADDED = 16,
-    ITDB_PSO_EQUALIZER = 17, /* ? */
-    ITDB_PSO_COMPOSER = 18,
-/*    ITDB_PSO_UNKNOWN = 19, */
-    ITDB_PSO_PLAYCOUNT = 20,
-    ITDB_PSO_TIME_PLAYED = 21,
-    ITDB_PSO_CD_NR = 22,
-    ITDB_PSO_RATING = 23,
-    ITDB_PSO_RELEASE_DATE = 24, /* used by podcasts */
-    ITDB_PSO_BPM = 25,
-    ITDB_PSO_GROUPING = 26,
-    ITDB_PSO_CATEGORY = 27,
-    ITDB_PSO_DESCRIPTION = 28
+    ITDB_PSO_TRACK_NR      = 10,
+    ITDB_PSO_SIZE          = 11,
+    ITDB_PSO_TIME          = 12, /* ? */
+    ITDB_PSO_YEAR          = 13,
+    ITDB_PSO_SAMPLERATE    = 14,
+    ITDB_PSO_COMMENT       = 15,
+    ITDB_PSO_TIME_ADDED    = 16,
+    ITDB_PSO_EQUALIZER     = 17, /* ? */
+    ITDB_PSO_COMPOSER      = 18,
+    /*    ITDB_PSO_UNKNOWN = 19, */
+    ITDB_PSO_PLAYCOUNT     = 20,
+    ITDB_PSO_TIME_PLAYED   = 21,
+    ITDB_PSO_CD_NR         = 22,
+    ITDB_PSO_RATING        = 23,
+    ITDB_PSO_RELEASE_DATE  = 24, /* used by podcasts */
+    ITDB_PSO_BPM           = 25,
+    ITDB_PSO_GROUPING      = 26,
+    ITDB_PSO_CATEGORY      = 27,
+    ITDB_PSO_DESCRIPTION   = 28
 } ItdbPlaylistSortOrder;
 /* libgpod 0.7.90 and earlier had a typo in ITDB_PSO_BITRATE, workaround
- * that typo and avoid breaking the API (even if I doubt there are users 
+ * that typo and avoid breaking the API (even if I doubt there are users
  * of this)
  */
 #define ITDB_PSO_BIRATE ITDB_PSO_BITRATE
-
 
 /**
  * Itdb_Mediatype:
@@ -1259,27 +1260,27 @@ typedef enum
  */
 typedef enum
 {
-    ITDB_MEDIATYPE_AUDIO        = (1 << 0),
-    ITDB_MEDIATYPE_MOVIE        = (1 << 1),
-    ITDB_MEDIATYPE_PODCAST      = (1 << 2),
-    ITDB_MEDIATYPE_AUDIOBOOK    = (1 << 3),
-    ITDB_MEDIATYPE_MUSICVIDEO   = (1 << 5),
-    ITDB_MEDIATYPE_TVSHOW       = (1 << 6),
-    ITDB_MEDIATYPE_RINGTONE     = (1 << 14),
-    ITDB_MEDIATYPE_RENTAL       = (1 << 15),
-    ITDB_MEDIATYPE_ITUNES_EXTRA = (1 << 16),
-    ITDB_MEDIATYPE_MEMO         = (1 << 20),
-    ITDB_MEDIATYPE_ITUNES_U     = (1 << 21),
-    ITDB_MEDIATYPE_EPUB_BOOK    = (1 << 22),
-    ITDB_MEDIATYPE_PDF_BOOK     = (1 << 23)
+    ITDB_MEDIATYPE_AUDIO        = ( 1 << 0 ),
+    ITDB_MEDIATYPE_MOVIE        = ( 1 << 1 ),
+    ITDB_MEDIATYPE_PODCAST      = ( 1 << 2 ),
+    ITDB_MEDIATYPE_AUDIOBOOK    = ( 1 << 3 ),
+    ITDB_MEDIATYPE_MUSICVIDEO   = ( 1 << 5 ),
+    ITDB_MEDIATYPE_TVSHOW       = ( 1 << 6 ),
+    ITDB_MEDIATYPE_RINGTONE     = ( 1 << 14 ),
+    ITDB_MEDIATYPE_RENTAL       = ( 1 << 15 ),
+    ITDB_MEDIATYPE_ITUNES_EXTRA = ( 1 << 16 ),
+    ITDB_MEDIATYPE_MEMO         = ( 1 << 20 ),
+    ITDB_MEDIATYPE_ITUNES_U     = ( 1 << 21 ),
+    ITDB_MEDIATYPE_EPUB_BOOK    = ( 1 << 22 ),
+    ITDB_MEDIATYPE_PDF_BOOK     = ( 1 << 23 )
 } Itdb_Mediatype;
 
 /* Known compound media types which have been observed in iPod databases.
  * This list is in no way exhaustive, and these constants are only helpers,
  * there's nothing wrong with not using them.
  */
-#define ITDB_MEDIATYPE_VIDEO_PODCAST (ITDB_MEDIATYPE_MOVIE | ITDB_MEDIATYPE_PODCAST)
-#define ITDB_MEDIATYPE_MUSIC_TVSHOW (ITDB_MEDIATYPE_MUSICVIDEO | ITDB_MEDIATYPE_TVSHOW)
+#define ITDB_MEDIATYPE_VIDEO_PODCAST ( ITDB_MEDIATYPE_MOVIE | ITDB_MEDIATYPE_PODCAST )
+#define ITDB_MEDIATYPE_MUSIC_TVSHOW  ( ITDB_MEDIATYPE_MUSICVIDEO | ITDB_MEDIATYPE_TVSHOW )
 typedef struct _Itdb_Track_Private Itdb_Track_Private;
 /**
  * Itdb_Track:
@@ -1587,154 +1588,154 @@ typedef struct _Itdb_Track_Private Itdb_Track_Private;
  */
 struct _Itdb_Track
 {
-  Itdb_iTunesDB *itdb;
-  gchar   *title;
-  gchar   *ipod_path;
-  gchar   *album;
-  gchar   *artist;
-  gchar   *genre;
-  gchar   *filetype;
-  gchar   *comment;
-  gchar   *category;
-  gchar   *composer;
-  gchar   *grouping;
-  gchar   *description;
-  gchar   *podcasturl;
-  gchar   *podcastrss;
-  Itdb_Chapterdata *chapterdata;
-  gchar   *subtitle;
-/* the following 5 are new in libgpod 0.4.2... */
-  gchar   *tvshow;
-  gchar   *tvepisode;
-  gchar   *tvnetwork;
-  gchar   *albumartist;
-  gchar   *keywords;
-/* the following 6 are new in libgpod 0.5.0... */
-  /* You can set these strings to override the standard
-     sortorder. When set they take precedence over the default
-     'artist', 'album'... fields.
+    Itdb_iTunesDB *           itdb;
+    gchar *                   title;
+    gchar *                   ipod_path;
+    gchar *                   album;
+    gchar *                   artist;
+    gchar *                   genre;
+    gchar *                   filetype;
+    gchar *                   comment;
+    gchar *                   category;
+    gchar *                   composer;
+    gchar *                   grouping;
+    gchar *                   description;
+    gchar *                   podcasturl;
+    gchar *                   podcastrss;
+    Itdb_Chapterdata *        chapterdata;
+    gchar *                   subtitle;
+    /* the following 5 are new in libgpod 0.4.2... */
+    gchar *                   tvshow;
+    gchar *                   tvepisode;
+    gchar *                   tvnetwork;
+    gchar *                   albumartist;
+    gchar *                   keywords;
+    /* the following 6 are new in libgpod 0.5.0... */
+    /* You can set these strings to override the standard
+       sortorder. When set they take precedence over the default
+       'artist', 'album'... fields.
 
-     For example, in the case of an artist name like "The Artist",
-     iTunes will set sort_artist to "Artist, The" followed by five
-     0x01 characters. Why five 0x01 characters are added is not
-     completely understood.
+       For example, in the case of an artist name like "The Artist",
+       iTunes will set sort_artist to "Artist, The" followed by five
+       0x01 characters. Why five 0x01 characters are added is not
+       completely understood.
 
-     If you do not set the sort_artist field, libgpod will pre-sort
-     the lists displayed by the iPod according to "Artist, The",
-     without setting the field.
-  */
-  gchar   *sort_artist;
-  gchar   *sort_title;
-  gchar   *sort_album;
-  gchar   *sort_albumartist;
-  gchar   *sort_composer;
-  gchar   *sort_tvshow;
-/* end of new fields in libgpod 0.5.0 */
-  guint32 id;
-  gint32  size;
-  gint32  tracklen;
-  gint32  cd_nr;
-  gint32  cds;
-  gint32  track_nr;
-  gint32  tracks;
-  gint32  bitrate;
-  guint16 samplerate;
-  guint16 samplerate_low;
-  gint32  year;
-  gint32  volume;
-  guint32 soundcheck;
-  time_t  time_added;
-  time_t  time_modified;
-  time_t  time_played;
-  guint32 bookmark_time;
-  guint32 rating;
-  guint32 playcount;
-  guint32 playcount2;
-  guint32 recent_playcount;
-  gboolean transferred;
-  gint16  BPM;
-  guint8  app_rating;
-  guint8  type1;
-  guint8  type2;
-  guint8  compilation;
-  guint32 starttime;
-  guint32 stoptime;
-  guint8  checked;
-  guint64 dbid;
-  guint32 drm_userid;
-  guint32 visible;
-  guint32 filetype_marker;
-  guint16 artwork_count;
-  guint32 artwork_size;
-  float samplerate2;
-  guint16 unk126;
-  guint32 unk132;
-  time_t  time_released;
-  guint16 unk144;
-  guint16 explicit_flag;
-  guint32 unk148;
-  guint32 unk152;
-  guint32 skipcount;
-  guint32 recent_skipcount;
-  guint32 last_skipped;
-  guint8 has_artwork;
-  guint8 skip_when_shuffling;
-  guint8 remember_playback_position;
-  guint8 flag4;
-  guint64 dbid2;
-  guint8 lyrics_flag;
-  guint8 movie_flag;
-  guint8 mark_unplayed;
-  guint8 unk179;
-  guint32 unk180;
-  guint32 pregap;
-  guint64 samplecount;
-  guint32 unk196;
-  guint32 postgap;
-  guint32 unk204;
-  guint32 mediatype;
-  guint32 season_nr;
-  guint32 episode_nr;
-  guint32 unk220;
-  guint32 unk224;
-  guint32 unk228, unk232, unk236, unk240, unk244;
-  guint32 gapless_data;
-  guint32 unk252;
-  guint16 gapless_track_flag;
-  guint16 gapless_album_flag;
-  guint16 obsolete;
+       If you do not set the sort_artist field, libgpod will pre-sort
+       the lists displayed by the iPod according to "Artist, The",
+       without setting the field.
+    */
+    gchar *                   sort_artist;
+    gchar *                   sort_title;
+    gchar *                   sort_album;
+    gchar *                   sort_albumartist;
+    gchar *                   sort_composer;
+    gchar *                   sort_tvshow;
+    /* end of new fields in libgpod 0.5.0 */
+    guint32                   id;
+    gint32                    size;
+    gint32                    tracklen;
+    gint32                    cd_nr;
+    gint32                    cds;
+    gint32                    track_nr;
+    gint32                    tracks;
+    gint32                    bitrate;
+    guint16                   samplerate;
+    guint16                   samplerate_low;
+    gint32                    year;
+    gint32                    volume;
+    guint32                   soundcheck;
+    time_t                    time_added;
+    time_t                    time_modified;
+    time_t                    time_played;
+    guint32                   bookmark_time;
+    guint32                   rating;
+    guint32                   playcount;
+    guint32                   playcount2;
+    guint32                   recent_playcount;
+    gboolean                  transferred;
+    gint16                    BPM;
+    guint8                    app_rating;
+    guint8                    type1;
+    guint8                    type2;
+    guint8                    compilation;
+    guint32                   starttime;
+    guint32                   stoptime;
+    guint8                    checked;
+    guint64                   dbid;
+    guint32                   drm_userid;
+    guint32                   visible;
+    guint32                   filetype_marker;
+    guint16                   artwork_count;
+    guint32                   artwork_size;
+    float                     samplerate2;
+    guint16                   unk126;
+    guint32                   unk132;
+    time_t                    time_released;
+    guint16                   unk144;
+    guint16                   explicit_flag;
+    guint32                   unk148;
+    guint32                   unk152;
+    guint32                   skipcount;
+    guint32                   recent_skipcount;
+    guint32                   last_skipped;
+    guint8                    has_artwork;
+    guint8                    skip_when_shuffling;
+    guint8                    remember_playback_position;
+    guint8                    flag4;
+    guint64                   dbid2;
+    guint8                    lyrics_flag;
+    guint8                    movie_flag;
+    guint8                    mark_unplayed;
+    guint8                    unk179;
+    guint32                   unk180;
+    guint32                   pregap;
+    guint64                   samplecount;
+    guint32                   unk196;
+    guint32                   postgap;
+    guint32                   unk204;
+    guint32                   mediatype;
+    guint32                   season_nr;
+    guint32                   episode_nr;
+    guint32                   unk220;
+    guint32                   unk224;
+    guint32                   unk228, unk232, unk236, unk240, unk244;
+    guint32                   gapless_data;
+    guint32                   unk252;
+    guint16                   gapless_track_flag;
+    guint16                   gapless_album_flag;
+    guint16                   obsolete;
 
-  /* This is for Cover Art support */
-  struct _Itdb_Artwork *artwork;
+    /* This is for Cover Art support */
+    struct _Itdb_Artwork *    artwork;
 
-  /* This is for sparse artwork support, new in libgpod-0.7.0 */
-  guint32 mhii_link;
+    /* This is for sparse artwork support, new in libgpod-0.7.0 */
+    guint32                   mhii_link;
 
-  /* reserved for future use */
-  gint32 reserved_int1;
-  gint32 reserved_int2;
-  gint32 reserved_int3;
-  gint32 reserved_int4;
-  gint32 reserved_int5;
-  gint32 reserved_int6;
-  Itdb_Track_Private *priv;
-  gpointer reserved2;
-  gpointer reserved3;
-  gpointer reserved4;
-  gpointer reserved5;
-  gpointer reserved6;
+    /* reserved for future use */
+    gint32                    reserved_int1;
+    gint32                    reserved_int2;
+    gint32                    reserved_int3;
+    gint32                    reserved_int4;
+    gint32                    reserved_int5;
+    gint32                    reserved_int6;
+    Itdb_Track_Private *      priv;
+    gpointer                  reserved2;
+    gpointer                  reserved3;
+    gpointer                  reserved4;
+    gpointer                  reserved5;
+    gpointer                  reserved6;
 
-  /* +++***+++***+++***+++***+++***+++***+++***+++***+++***+++***
-     When adding string fields don't forget to add them in
-     itdb_track_duplicate as well
-     +++***+++***+++***+++***+++***+++***+++***+++***+++***+++*** */
+    /* +++***+++***+++***+++***+++***+++***+++***+++***+++***+++***
+       When adding string fields don't forget to add them in
+       itdb_track_duplicate as well
+       +++***+++***+++***+++***+++***+++***+++***+++***+++***+++*** */
 
-  /* below is for use by application */
-  guint64 usertype;
-  gpointer userdata;
-  /* functions called to duplicate/free userdata */
-  ItdbUserDataDuplicateFunc userdata_duplicate;
-  ItdbUserDataDestroyFunc userdata_destroy;
+    /* below is for use by application */
+    guint64                   usertype;
+    gpointer                  userdata;
+    /* functions called to duplicate/free userdata */
+    ItdbUserDataDuplicateFunc userdata_duplicate;
+    ItdbUserDataDestroyFunc   userdata_destroy;
 };
 /* (gtkpod note: don't forget to add fields read from the file to
  * copy_new_info() in file.c!) */
@@ -1774,12 +1775,10 @@ typedef enum
     ITDB_ERROR_SQLITE
 } ItdbError;
 
-
 /* Error domain */
-#define ITDB_ERROR itdb_file_error_quark ()
+#define ITDB_ERROR      itdb_file_error_quark()
 #define ITDB_FILE_ERROR ITDB_ERROR
-GQuark     itdb_file_error_quark      (void);
-
+GQuark                itdb_file_error_quark( void );
 
 /* ------------------------------------------------------------ *\
  *
@@ -1788,257 +1787,257 @@ GQuark     itdb_file_error_quark      (void);
 \* ------------------------------------------------------------ */
 
 /* functions for reading/writing database, general itdb functions */
-Itdb_iTunesDB *itdb_parse (const gchar *mp, GError **error);
-Itdb_iTunesDB *itdb_parse_file (const gchar *filename, GError **error);
-gboolean itdb_write (Itdb_iTunesDB *itdb, GError **error);
-gboolean itdb_write_file (Itdb_iTunesDB *itdb, const gchar *filename,
-			  GError **error);
-gboolean itdb_shuffle_write (Itdb_iTunesDB *itdb, GError **error);
-gboolean itdb_shuffle_write_file (Itdb_iTunesDB *itdb,
-				  const gchar *filename, GError **error);
-gboolean itdb_start_sync (Itdb_iTunesDB *itdb);
-gboolean itdb_stop_sync (Itdb_iTunesDB *itdb);
-Itdb_iTunesDB *itdb_new (void);
-void itdb_free (Itdb_iTunesDB *itdb);
-Itdb_iTunesDB *itdb_duplicate (Itdb_iTunesDB *itdb); /* not implemented */
-guint32 itdb_tracks_number (Itdb_iTunesDB *itdb);
-guint32 itdb_tracks_number_nontransferred (Itdb_iTunesDB *itdb);
-guint32 itdb_playlists_number (Itdb_iTunesDB *itdb);
+Itdb_iTunesDB *       itdb_parse( const gchar * mp, GError ** error );
+Itdb_iTunesDB *       itdb_parse_file( const gchar * filename, GError ** error );
+gboolean              itdb_write( Itdb_iTunesDB * itdb, GError ** error );
+gboolean              itdb_write_file( Itdb_iTunesDB * itdb, const gchar * filename, GError ** error );
+gboolean              itdb_shuffle_write( Itdb_iTunesDB * itdb, GError ** error );
+gboolean              itdb_shuffle_write_file( Itdb_iTunesDB * itdb,
+                                               const gchar *   filename,
+                                               GError **       error );
+gboolean              itdb_start_sync( Itdb_iTunesDB * itdb );
+gboolean              itdb_stop_sync( Itdb_iTunesDB * itdb );
+Itdb_iTunesDB *       itdb_new( void );
+void                  itdb_free( Itdb_iTunesDB * itdb );
+Itdb_iTunesDB *       itdb_duplicate( Itdb_iTunesDB * itdb ); /* not implemented */
+guint32               itdb_tracks_number( Itdb_iTunesDB * itdb );
+guint32               itdb_tracks_number_nontransferred( Itdb_iTunesDB * itdb );
+guint32               itdb_playlists_number( Itdb_iTunesDB * itdb );
 
 /* general file functions */
-gint itdb_musicdirs_number (Itdb_iTunesDB *itdb);
-gchar *itdb_resolve_path (const gchar *root,
-			  const gchar * const * components);
-gboolean itdb_rename_files (const gchar *mp, GError **error);
-gchar *itdb_cp_get_dest_filename (Itdb_Track *track,
-                                  const gchar *mountpoint,
-				  const gchar *filename,
-				  GError **error);
-gboolean itdb_cp (const gchar *from_file, const gchar *to_file,
-		  GError **error);
-Itdb_Track *itdb_cp_finalize (Itdb_Track *track,
-			      const gchar *mountpoint,
-			      const gchar *dest_filename,
-			      GError **error);
-gboolean itdb_cp_track_to_ipod (Itdb_Track *track,
-				const gchar *filename, GError **error);
-void itdb_filename_fs2ipod (gchar *filename);
-void itdb_filename_ipod2fs (gchar *ipod_file);
-gchar *itdb_filename_on_ipod (Itdb_Track *track);
-void itdb_set_mountpoint (Itdb_iTunesDB *itdb, const gchar *mp);
-const gchar *itdb_get_mountpoint (Itdb_iTunesDB *itdb);
-gchar *itdb_get_control_dir (const gchar *mountpoint);
-gchar *itdb_get_itunes_dir (const gchar *mountpoint);
-gchar *itdb_get_music_dir (const gchar *mountpoint);
-gchar *itdb_get_artwork_dir (const gchar *mountpoint);
-gchar *itdb_get_photos_dir (const gchar *mountpoint);
-gchar *itdb_get_photos_thumb_dir (const gchar *mountpoint);
-gchar *itdb_get_device_dir (const gchar *mountpoint);
-gchar *itdb_get_itunesdb_path (const gchar *mountpoint);
-gchar *itdb_get_itunescdb_path (const gchar *mountpoint);
-gchar *itdb_get_itunessd_path (const gchar *mountpoint);
-gchar *itdb_get_artworkdb_path (const gchar *mountpoint);
-gchar *itdb_get_photodb_path (const gchar *mountpoint);
-gchar *itdb_get_path (const gchar *dir, const gchar *file);
+gint                  itdb_musicdirs_number( Itdb_iTunesDB * itdb );
+gchar *               itdb_resolve_path( const gchar *         root,
+                                         const gchar * const * components );
+gboolean              itdb_rename_files( const gchar * mp, GError ** error );
+gchar *               itdb_cp_get_dest_filename( Itdb_Track *  track,
+                                                 const gchar * mountpoint,
+                                                 const gchar * filename,
+                                                 GError **     error );
+gboolean              itdb_cp( const gchar * from_file, const gchar * to_file, GError ** error );
+Itdb_Track *          itdb_cp_finalize( Itdb_Track *  track,
+                                        const gchar * mountpoint,
+                                        const gchar * dest_filename,
+                                        GError **     error );
+gboolean              itdb_cp_track_to_ipod( Itdb_Track *  track,
+                                             const gchar * filename,
+                                             GError **     error );
+void                  itdb_filename_fs2ipod( gchar * filename );
+void                  itdb_filename_ipod2fs( gchar * ipod_file );
+gchar *               itdb_filename_on_ipod( Itdb_Track * track );
+void                  itdb_set_mountpoint( Itdb_iTunesDB * itdb, const gchar * mp );
+const gchar *         itdb_get_mountpoint( Itdb_iTunesDB * itdb );
+gchar *               itdb_get_control_dir( const gchar * mountpoint );
+gchar *               itdb_get_itunes_dir( const gchar * mountpoint );
+gchar *               itdb_get_music_dir( const gchar * mountpoint );
+gchar *               itdb_get_artwork_dir( const gchar * mountpoint );
+gchar *               itdb_get_photos_dir( const gchar * mountpoint );
+gchar *               itdb_get_photos_thumb_dir( const gchar * mountpoint );
+gchar *               itdb_get_device_dir( const gchar * mountpoint );
+gchar *               itdb_get_itunesdb_path( const gchar * mountpoint );
+gchar *               itdb_get_itunescdb_path( const gchar * mountpoint );
+gchar *               itdb_get_itunessd_path( const gchar * mountpoint );
+gchar *               itdb_get_artworkdb_path( const gchar * mountpoint );
+gchar *               itdb_get_photodb_path( const gchar * mountpoint );
+gchar *               itdb_get_path( const gchar * dir, const gchar * file );
 
 /* itdb_device functions */
-Itdb_Device *itdb_device_new (void);
-void itdb_device_free (Itdb_Device *device);
-void itdb_device_set_mountpoint (Itdb_Device *device, const gchar *mp);
-gboolean itdb_device_read_sysinfo (Itdb_Device *device);
-gboolean itdb_device_write_sysinfo (Itdb_Device *device, GError **error);
-gchar *itdb_device_get_sysinfo (const Itdb_Device *device, const gchar *field);
-void itdb_device_set_sysinfo (Itdb_Device *device,
-			      const gchar *field, const gchar *value);
-const Itdb_IpodInfo *itdb_device_get_ipod_info (const Itdb_Device *device);
-const Itdb_IpodInfo *itdb_info_get_ipod_info_table (void);
-gboolean itdb_device_supports_artwork (const Itdb_Device *device);
-gboolean itdb_device_supports_chapter_image (const Itdb_Device *device);
-gboolean itdb_device_supports_video (const Itdb_Device *device);
-gboolean itdb_device_supports_photo (const Itdb_Device *device);
-gboolean itdb_device_supports_podcast (const Itdb_Device *device);
-const gchar *itdb_info_get_ipod_model_name_string (Itdb_IpodModel model);
-const gchar *itdb_info_get_ipod_generation_string (Itdb_IpodGeneration generation);
-gchar *itdb_device_get_uuid(const Itdb_Device *device);
+Itdb_Device *         itdb_device_new( void );
+void                  itdb_device_free( Itdb_Device * device );
+void                  itdb_device_set_mountpoint( Itdb_Device * device, const gchar * mp );
+gboolean              itdb_device_read_sysinfo( Itdb_Device * device );
+gboolean              itdb_device_write_sysinfo( Itdb_Device * device, GError ** error );
+gchar *               itdb_device_get_sysinfo( const Itdb_Device * device, const gchar * field );
+void                  itdb_device_set_sysinfo( Itdb_Device * device,
+                                               const gchar * field,
+                                               const gchar * value );
+const Itdb_IpodInfo * itdb_device_get_ipod_info( const Itdb_Device * device );
+const Itdb_IpodInfo * itdb_info_get_ipod_info_table( void );
+gboolean              itdb_device_supports_artwork( const Itdb_Device * device );
+gboolean              itdb_device_supports_chapter_image( const Itdb_Device * device );
+gboolean              itdb_device_supports_video( const Itdb_Device * device );
+gboolean              itdb_device_supports_photo( const Itdb_Device * device );
+gboolean              itdb_device_supports_podcast( const Itdb_Device * device );
+const gchar *         itdb_info_get_ipod_model_name_string( Itdb_IpodModel model );
+const gchar *         itdb_info_get_ipod_generation_string( Itdb_IpodGeneration generation );
+gchar *               itdb_device_get_uuid( const Itdb_Device * device );
 
 /* track functions */
-Itdb_Track *itdb_track_new (void);
-void itdb_track_free (Itdb_Track *track);
-void itdb_track_add (Itdb_iTunesDB *itdb, Itdb_Track *track, gint32 pos);
-void itdb_track_remove (Itdb_Track *track);
-void itdb_track_unlink (Itdb_Track *track);
-Itdb_Track *itdb_track_duplicate (Itdb_Track *tr);
-Itdb_Track *itdb_track_by_id (Itdb_iTunesDB *itdb, guint32 id);
-GTree *itdb_track_id_tree_create (Itdb_iTunesDB *itdb);
-void itdb_track_id_tree_destroy (GTree *idtree);
-Itdb_Track *itdb_track_id_tree_by_id (GTree *idtree, guint32 id);
+Itdb_Track *          itdb_track_new( void );
+void                  itdb_track_free( Itdb_Track * track );
+void                  itdb_track_add( Itdb_iTunesDB * itdb, Itdb_Track * track, gint32 pos );
+void                  itdb_track_remove( Itdb_Track * track );
+void                  itdb_track_unlink( Itdb_Track * track );
+Itdb_Track *          itdb_track_duplicate( Itdb_Track * tr );
+Itdb_Track *          itdb_track_by_id( Itdb_iTunesDB * itdb, guint32 id );
+GTree *               itdb_track_id_tree_create( Itdb_iTunesDB * itdb );
+void                  itdb_track_id_tree_destroy( GTree * idtree );
+Itdb_Track *          itdb_track_id_tree_by_id( GTree * idtree, guint32 id );
 
 /* playlist functions */
-Itdb_Playlist *itdb_playlist_new (const gchar *title, gboolean spl);
-void itdb_playlist_free (Itdb_Playlist *pl);
-void itdb_playlist_add (Itdb_iTunesDB *itdb, Itdb_Playlist *pl, gint32 pos);
-void itdb_playlist_move (Itdb_Playlist *pl, gint32 pos);
-void itdb_playlist_remove (Itdb_Playlist *pl);
-void itdb_playlist_unlink (Itdb_Playlist *pl);
-Itdb_Playlist *itdb_playlist_duplicate (Itdb_Playlist *pl);
-gboolean itdb_playlist_exists (Itdb_iTunesDB *itdb, Itdb_Playlist *pl);
-void itdb_playlist_add_track (Itdb_Playlist *pl,
-			      Itdb_Track *track, gint32 pos);
-Itdb_Playlist *itdb_playlist_by_id (Itdb_iTunesDB *itdb, guint64 id);
-Itdb_Playlist *itdb_playlist_by_nr (Itdb_iTunesDB *itdb, guint32 num);
-Itdb_Playlist *itdb_playlist_by_name (Itdb_iTunesDB *itdb, gchar *name);
-gboolean itdb_playlist_contains_track (Itdb_Playlist *pl, Itdb_Track *track);
-guint32 itdb_playlist_contain_track_number (Itdb_Track *tr);
-void itdb_playlist_remove_track (Itdb_Playlist *pl, Itdb_Track *track);
-guint32 itdb_playlist_tracks_number (Itdb_Playlist *pl);
-void itdb_playlist_randomize (Itdb_Playlist *pl);
+Itdb_Playlist *       itdb_playlist_new( const gchar * title, gboolean spl );
+void                  itdb_playlist_free( Itdb_Playlist * pl );
+void                  itdb_playlist_add( Itdb_iTunesDB * itdb, Itdb_Playlist * pl, gint32 pos );
+void                  itdb_playlist_move( Itdb_Playlist * pl, gint32 pos );
+void                  itdb_playlist_remove( Itdb_Playlist * pl );
+void                  itdb_playlist_unlink( Itdb_Playlist * pl );
+Itdb_Playlist *       itdb_playlist_duplicate( Itdb_Playlist * pl );
+gboolean              itdb_playlist_exists( Itdb_iTunesDB * itdb, Itdb_Playlist * pl );
+void                  itdb_playlist_add_track( Itdb_Playlist * pl,
+                                               Itdb_Track *    track,
+                                               gint32          pos );
+Itdb_Playlist *       itdb_playlist_by_id( Itdb_iTunesDB * itdb, guint64 id );
+Itdb_Playlist *       itdb_playlist_by_nr( Itdb_iTunesDB * itdb, guint32 num );
+Itdb_Playlist *       itdb_playlist_by_name( Itdb_iTunesDB * itdb, gchar * name );
+gboolean              itdb_playlist_contains_track( Itdb_Playlist * pl, Itdb_Track * track );
+guint32               itdb_playlist_contain_track_number( Itdb_Track * tr );
+void                  itdb_playlist_remove_track( Itdb_Playlist * pl, Itdb_Track * track );
+guint32               itdb_playlist_tracks_number( Itdb_Playlist * pl );
+void                  itdb_playlist_randomize( Itdb_Playlist * pl );
 
 /* playlist functions for master playlist */
-Itdb_Playlist *itdb_playlist_mpl (Itdb_iTunesDB *itdb);
-gboolean itdb_playlist_is_mpl (Itdb_Playlist *pl);
-void itdb_playlist_set_mpl (Itdb_Playlist *pl);
+Itdb_Playlist *       itdb_playlist_mpl( Itdb_iTunesDB * itdb );
+gboolean              itdb_playlist_is_mpl( Itdb_Playlist * pl );
+void                  itdb_playlist_set_mpl( Itdb_Playlist * pl );
 
 /* playlist functions for podcasts playlist */
-Itdb_Playlist *itdb_playlist_podcasts (Itdb_iTunesDB *itdb);
-gboolean itdb_playlist_is_podcasts (Itdb_Playlist *pl);
-void itdb_playlist_set_podcasts (Itdb_Playlist *pl);
+Itdb_Playlist *       itdb_playlist_podcasts( Itdb_iTunesDB * itdb );
+gboolean              itdb_playlist_is_podcasts( Itdb_Playlist * pl );
+void                  itdb_playlist_set_podcasts( Itdb_Playlist * pl );
 
 /* playlist functions for audiobooks playlist */
-gboolean itdb_playlist_is_audiobooks (Itdb_Playlist *pl);
+gboolean              itdb_playlist_is_audiobooks( Itdb_Playlist * pl );
 
 /* smart playlist functions */
-ItdbSPLFieldType itdb_splr_get_field_type (const Itdb_SPLRule *splr);
-ItdbSPLActionType itdb_splr_get_action_type (const Itdb_SPLRule *splr);
-void itdb_splr_validate (Itdb_SPLRule *splr);
-void itdb_splr_remove (Itdb_Playlist *pl, Itdb_SPLRule *splr);
-Itdb_SPLRule *itdb_splr_new (void);
-void itdb_splr_add (Itdb_Playlist *pl, Itdb_SPLRule *splr, gint pos);
-Itdb_SPLRule *itdb_splr_add_new (Itdb_Playlist *pl, gint pos);
-void itdb_spl_copy_rules (Itdb_Playlist *dest, Itdb_Playlist *src);
-gboolean itdb_splr_eval (Itdb_SPLRule *splr, Itdb_Track *track);
-void itdb_spl_update (Itdb_Playlist *spl);
-void itdb_spl_update_all (Itdb_iTunesDB *itdb);
-void itdb_spl_update_live (Itdb_iTunesDB *itdb);
+ItdbSPLFieldType      itdb_splr_get_field_type( const Itdb_SPLRule * splr );
+ItdbSPLActionType     itdb_splr_get_action_type( const Itdb_SPLRule * splr );
+void                  itdb_splr_validate( Itdb_SPLRule * splr );
+void                  itdb_splr_remove( Itdb_Playlist * pl, Itdb_SPLRule * splr );
+Itdb_SPLRule *        itdb_splr_new( void );
+void                  itdb_splr_add( Itdb_Playlist * pl, Itdb_SPLRule * splr, gint pos );
+Itdb_SPLRule *        itdb_splr_add_new( Itdb_Playlist * pl, gint pos );
+void                  itdb_spl_copy_rules( Itdb_Playlist * dest, Itdb_Playlist * src );
+gboolean              itdb_splr_eval( Itdb_SPLRule * splr, Itdb_Track * track );
+void                  itdb_spl_update( Itdb_Playlist * spl );
+void                  itdb_spl_update_all( Itdb_iTunesDB * itdb );
+void                  itdb_spl_update_live( Itdb_iTunesDB * itdb );
 
 /* thumbnails functions for coverart */
 /* itdb_track_... */
-gboolean itdb_track_set_thumbnails (Itdb_Track *track,
-				    const gchar *filename);
-gboolean itdb_track_set_thumbnails_from_data (Itdb_Track *track,
-					      const guchar *image_data,
-					      gsize image_data_len);
-gboolean itdb_track_set_thumbnails_from_pixbuf (Itdb_Track *track,
-                                                gpointer pixbuf);
-gboolean itdb_track_has_thumbnails (Itdb_Track *track);
-void itdb_track_remove_thumbnails (Itdb_Track *track);
-gpointer itdb_track_get_thumbnail (Itdb_Track *track, gint width, gint height);
+gboolean              itdb_track_set_thumbnails( Itdb_Track *  track,
+                                                 const gchar * filename );
+gboolean              itdb_track_set_thumbnails_from_data( Itdb_Track *   track,
+                                                           const guchar * image_data,
+                                                           gsize          image_data_len );
+gboolean              itdb_track_set_thumbnails_from_pixbuf( Itdb_Track * track,
+                                                             gpointer     pixbuf );
+gboolean              itdb_track_has_thumbnails( Itdb_Track * track );
+void                  itdb_track_remove_thumbnails( Itdb_Track * track );
+gpointer              itdb_track_get_thumbnail( Itdb_Track * track, gint width, gint height );
 
 /* photoalbum functions -- see itdb_photoalbum.c for instructions on
  * how to use. */
-Itdb_PhotoDB *itdb_photodb_parse (const gchar *mp, GError **error);
-Itdb_Artwork *itdb_photodb_add_photo (Itdb_PhotoDB *db, const gchar *filename,
-				      gint position, gint rotation,
-				      GError **error);
-Itdb_Artwork *itdb_photodb_add_photo_from_data (Itdb_PhotoDB *db,
-						const guchar *image_data,
-						gsize image_data_len,
-						gint position,
-						gint rotation,
-						GError **error);
-Itdb_Artwork *itdb_photodb_add_photo_from_pixbuf (Itdb_PhotoDB *db,
-						  gpointer pixbuf,
-						  gint position,
-						  gint rotation,
-						  GError **error);
-void itdb_photodb_photoalbum_add_photo (Itdb_PhotoDB *db,
-					Itdb_PhotoAlbum *album,
-					Itdb_Artwork *photo,
-					gint position);
-Itdb_PhotoAlbum *itdb_photodb_photoalbum_create (Itdb_PhotoDB *db,
-						 const gchar *albumname,
-						 gint pos);
-Itdb_PhotoDB *itdb_photodb_create (const gchar *mountpoint);
-Itdb_PhotoAlbum *itdb_photodb_photoalbum_new (const gchar *albumname);
-void itdb_photodb_photoalbum_free (Itdb_PhotoAlbum *album);
-void itdb_photodb_photoalbum_add (Itdb_PhotoDB *db, Itdb_PhotoAlbum *album, gint pos);
-void itdb_photodb_free (Itdb_PhotoDB *photodb);
-gboolean itdb_photodb_write (Itdb_PhotoDB *photodb, GError **error);
-void itdb_photodb_remove_photo (Itdb_PhotoDB *db,
-				Itdb_PhotoAlbum *album,
-				Itdb_Artwork *photo);
-void itdb_photodb_photoalbum_remove (Itdb_PhotoDB *db,
-				     Itdb_PhotoAlbum *album,
-				     gboolean remove_pics);
-void itdb_photodb_photoalbum_unlink (Itdb_PhotoAlbum *album);
-Itdb_PhotoAlbum *itdb_photodb_photoalbum_by_name(Itdb_PhotoDB *db,
-						 const gchar *albumname );
+Itdb_PhotoDB *        itdb_photodb_parse( const gchar * mp, GError ** error );
+Itdb_Artwork *        itdb_photodb_add_photo( Itdb_PhotoDB * db, const gchar * filename, gint position, gint rotation, GError ** error );
+Itdb_Artwork *        itdb_photodb_add_photo_from_data( Itdb_PhotoDB * db,
+                                                        const guchar * image_data,
+                                                        gsize          image_data_len,
+                                                        gint           position,
+                                                        gint           rotation,
+                                                        GError **      error );
+Itdb_Artwork *        itdb_photodb_add_photo_from_pixbuf( Itdb_PhotoDB * db,
+                                                          gpointer       pixbuf,
+                                                          gint           position,
+                                                          gint           rotation,
+                                                          GError **      error );
+void                  itdb_photodb_photoalbum_add_photo( Itdb_PhotoDB *    db,
+                                                         Itdb_PhotoAlbum * album,
+                                                         Itdb_Artwork *    photo,
+                                                         gint              position );
+Itdb_PhotoAlbum *     itdb_photodb_photoalbum_create( Itdb_PhotoDB * db,
+                                                      const gchar *  albumname,
+                                                      gint           pos );
+Itdb_PhotoDB *        itdb_photodb_create( const gchar * mountpoint );
+Itdb_PhotoAlbum *     itdb_photodb_photoalbum_new( const gchar * albumname );
+void                  itdb_photodb_photoalbum_free( Itdb_PhotoAlbum * album );
+void                  itdb_photodb_photoalbum_add( Itdb_PhotoDB * db, Itdb_PhotoAlbum * album, gint pos );
+void                  itdb_photodb_free( Itdb_PhotoDB * photodb );
+gboolean              itdb_photodb_write( Itdb_PhotoDB * photodb, GError ** error );
+void                  itdb_photodb_remove_photo( Itdb_PhotoDB *    db,
+                                                 Itdb_PhotoAlbum * album,
+                                                 Itdb_Artwork *    photo );
+void                  itdb_photodb_photoalbum_remove( Itdb_PhotoDB *    db,
+                                                      Itdb_PhotoAlbum * album,
+                                                      gboolean          remove_pics );
+void                  itdb_photodb_photoalbum_unlink( Itdb_PhotoAlbum * album );
+Itdb_PhotoAlbum *     itdb_photodb_photoalbum_by_name( Itdb_PhotoDB * db,
+                                                       const gchar *  albumname );
 
 /* itdb_artwork_... -- you probably won't need many of these (with
  * the exception of itdb_artwork_get_pixbuf() probably). Use the
  * itdb_photodb_...() functions when adding photos, and the
  * itdb_track_...() functions when adding coverart to audio. */
-Itdb_Artwork *itdb_artwork_new (void);
-Itdb_Artwork *itdb_artwork_duplicate (Itdb_Artwork *artwork);
-void itdb_artwork_free (Itdb_Artwork *artwork);
-gboolean itdb_artwork_set_thumbnail (Itdb_Artwork *artwork,
-				     const gchar *filename,
-				     gint rotation, GError **error);
-gboolean itdb_artwork_set_thumbnail_from_data (Itdb_Artwork *artwork,
-					       const guchar *image_data,
-					       gsize image_data_len,
-					       gint rotation, GError **error);
-gboolean itdb_artwork_set_thumbnail_from_pixbuf (Itdb_Artwork *artwork,
-                                                 gpointer pixbuf,
-                                                 gint rotation,
-                                                 GError **error);
-void itdb_artwork_remove_thumbnails (Itdb_Artwork *artwork);
+Itdb_Artwork *        itdb_artwork_new( void );
+Itdb_Artwork *        itdb_artwork_duplicate( Itdb_Artwork * artwork );
+void                  itdb_artwork_free( Itdb_Artwork * artwork );
+gboolean              itdb_artwork_set_thumbnail( Itdb_Artwork * artwork,
+                                                  const gchar *  filename,
+                                                  gint           rotation,
+                                                  GError **      error );
+gboolean              itdb_artwork_set_thumbnail_from_data( Itdb_Artwork * artwork,
+                                                            const guchar * image_data,
+                                                            gsize          image_data_len,
+                                                            gint           rotation,
+                                                            GError **      error );
+gboolean              itdb_artwork_set_thumbnail_from_pixbuf( Itdb_Artwork * artwork,
+                                                              gpointer       pixbuf,
+                                                              gint           rotation,
+                                                              GError **      error );
+void                  itdb_artwork_remove_thumbnails( Itdb_Artwork * artwork );
 /* the following function returns a pointer to a GdkPixbuf if
    gdk-pixbuf is installed -- a NULL pointer otherwise. */
-gpointer itdb_artwork_get_pixbuf (Itdb_Device *device, Itdb_Artwork *artwork,
-                                  gint width, gint height);
+gpointer              itdb_artwork_get_pixbuf( Itdb_Device * device, Itdb_Artwork * artwork, gint width, gint height );
 
 /* itdb_thumb_... */
-Itdb_Thumb *itdb_thumb_duplicate (Itdb_Thumb *thumb);
-gpointer itdb_thumb_to_pixbuf_at_size (Itdb_Device *device, Itdb_Thumb *thumb,
-                                       gint width, gint height);
-GList *itdb_thumb_to_pixbufs (Itdb_Device *device, Itdb_Thumb *thumb);
-void itdb_thumb_free (Itdb_Thumb *thumb);
+Itdb_Thumb *          itdb_thumb_duplicate( Itdb_Thumb * thumb );
+gpointer              itdb_thumb_to_pixbuf_at_size( Itdb_Device * device, Itdb_Thumb * thumb, gint width, gint height );
+GList *               itdb_thumb_to_pixbufs( Itdb_Device * device, Itdb_Thumb * thumb );
+void                  itdb_thumb_free( Itdb_Thumb * thumb );
 
 /* itdb_chapterdata_... */
-Itdb_Chapterdata *itdb_chapterdata_new (void);
-void itdb_chapterdata_free (Itdb_Chapterdata *chapterdata);
-Itdb_Chapterdata *itdb_chapterdata_duplicate (Itdb_Chapterdata *chapterdata);
-void itdb_chapterdata_remove_chapter (Itdb_Chapterdata *chapterdata, Itdb_Chapter *chapter);
-void itdb_chapterdata_unlink_chapter (Itdb_Chapterdata *chapterdata, Itdb_Chapter *chapter);
-void itdb_chapterdata_remove_chapters (Itdb_Chapterdata *chapterdata);
-Itdb_Chapter *itdb_chapter_new (void);
-void itdb_chapter_free (Itdb_Chapter *chapter);
-Itdb_Chapter *itdb_chapter_duplicate (Itdb_Chapter *chapter);
-gboolean itdb_chapterdata_add_chapter (Itdb_Chapterdata *chapterdata,
-				       guint32 startpos,
-				       gchar *chaptertitle);
+Itdb_Chapterdata *    itdb_chapterdata_new( void );
+void                  itdb_chapterdata_free( Itdb_Chapterdata * chapterdata );
+Itdb_Chapterdata *    itdb_chapterdata_duplicate( Itdb_Chapterdata * chapterdata );
+void                  itdb_chapterdata_remove_chapter( Itdb_Chapterdata * chapterdata, Itdb_Chapter * chapter );
+void                  itdb_chapterdata_unlink_chapter( Itdb_Chapterdata * chapterdata, Itdb_Chapter * chapter );
+void                  itdb_chapterdata_remove_chapters( Itdb_Chapterdata * chapterdata );
+Itdb_Chapter *        itdb_chapter_new( void );
+void                  itdb_chapter_free( Itdb_Chapter * chapter );
+Itdb_Chapter *        itdb_chapter_duplicate( Itdb_Chapter * chapter );
+gboolean              itdb_chapterdata_add_chapter( Itdb_Chapterdata * chapterdata,
+                                                    guint32            startpos,
+                                                    gchar *            chaptertitle );
 
 #ifndef LIBGPOD_DISABLE_DEPRECATED
 /* time functions */
-time_t itdb_time_get_mac_time (void);
-time_t itdb_time_mac_to_host (time_t time);
-time_t itdb_time_host_to_mac (time_t time);
+time_t itdb_time_get_mac_time( void );
+time_t itdb_time_mac_to_host( time_t time );
+time_t itdb_time_host_to_mac( time_t time );
 #endif
 
 /* Initialize a blank ipod */
-gboolean itdb_init_ipod (const gchar *mountpoint,
-			 const gchar *model_number,
-			 const gchar *ipod_name,
-			 GError **error);
+gboolean itdb_init_ipod( const gchar * mountpoint,
+                         const gchar * model_number,
+                         const gchar * ipod_name,
+                         GError **     error );
 
 /* Additional third party integration points */
 
 /* Allows third party applications to store device directory
  * in a different location. If you set the resolution function,
  * make sure it ruturns a string that can be freed with g_free. */
-typedef gchar *(* ItdbDeviceDirResolutionFunc) (const gchar *mountpoint);
-void itdb_set_device_dir_resolution (ItdbDeviceDirResolutionFunc func);
-ItdbDeviceDirResolutionFunc itdb_get_device_dir_resolution (void);
+typedef gchar * ( *ItdbDeviceDirResolutionFunc )( const gchar * mountpoint );
+void                        itdb_set_device_dir_resolution( ItdbDeviceDirResolutionFunc func );
+ItdbDeviceDirResolutionFunc itdb_get_device_dir_resolution( void );
 
 G_END_DECLS
 

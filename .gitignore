@@ -7,7 +7,6 @@
 *~
 .deps
 .libs
-Makefile
 Makefile.in
 cscope.out
 
@@ -18,6 +17,7 @@ cscope.out
 /TODO_local
 /aclocal.m4
 /autom4te.cache
+/build
 /compile
 /config.guess
 /config.h
