@@ -51,3 +51,17 @@ target_compile_options(gpod PRIVATE ${GLIB_CFLAGS_OTHER})
 # --- Installation ---
 install(TARGETS gpod LIBRARY DESTINATION lib)
 install(FILES ${HEADERS} DESTINATION include/gpod)
+
+add_executable(pls ${CMAKE_CURRENT_SOURCE_DIR}/tests/itdb_main.c)
+
+target_include_directories(pls
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+    PRIVATE
+        ${GLIB_INCLUDE_DIRS}
+        ${PLIST_INCLUDE_DIRS}
+        ${ZLIB_INCLUDE_DIRS}
+        ${SQLite3_INCLUDE_DIRS}
+)
+target_link_directories(pls PRIVATE ${GLIB_LIBRARY_DIRS})
+target_link_libraries(pls gpod ${GLIB_LIBRARIES} ${GOBJECT_LIBRARIES} ${GMODULE_LIBRARIES} ${INTL_LIBRARIES})

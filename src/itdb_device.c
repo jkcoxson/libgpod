@@ -1365,7 +1365,10 @@ itdb_device_supports_sqlite_db( const Itdb_Device * device )
 G_GNUC_INTERNAL gboolean
 itdb_device_supports_compressed_itunesdb( const Itdb_Device * device )
 {
-    return itdb_device_supports_sqlite_db( device );
+    // return itdb_device_supports_sqlite_db( device );
+    // TODO: remove this, this is just to test if we can round trip at all
+    // (spoiler, we can't)
+    return TRUE;
 }
 
 G_GNUC_INTERNAL gboolean

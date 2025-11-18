@@ -58,7 +58,7 @@ int main( int argc, char * argv[] )
         exit( 0 );
     }
 
-    itdb = itdb_parse_file( infile, &error );
+    itdb = itcdb_parse_file( infile, &error );
     printf( "%p\n", itdb );
 
     if( error )
@@ -85,7 +85,8 @@ int main( int argc, char * argv[] )
         }
     }
 
-    itdb_free( itdb );
+    // segfault?? freeing non-allocated pointer
+    // itdb_free( itdb );
 
     return 0;
 }

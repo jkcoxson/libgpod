@@ -3374,6 +3374,26 @@ Itdb_iTunesDB * itdb_parse_file( const gchar * filename, GError ** error )
     return itdb;
 }
 
+Itdb_iTunesDB * itcdb_parse_file( const gchar * filename, GError ** error )
+{
+    Itdb_iTunesDB * itdb;
+    gboolean        success;
+
+    g_return_val_if_fail( filename, NULL );
+
+    itdb           = itdb_new();
+    itdb->filename = g_strdup( filename );
+
+    success        = itdb_parse_internal( itdb, TRUE, error );
+    if( !success )
+    {
+        itdb_free( itdb );
+        itdb = NULL;
+    }
+
+    return itdb;
+}
+
 /* up to here we had the functions for reading the iTunesDB               */
 /* ---------------------------------------------------------------------- */
 /* from here on we have the functions for writing the iTunesDB            */
